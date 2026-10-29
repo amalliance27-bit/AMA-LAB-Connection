@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern 11 — Open Source — Ask Morpheus Alliance</title>
+<meta name="description" content="Lantern 11 — Open Source. 100 free and open-source tools in 5 rooms, from the Ask Morpheus Alliance, AMA LABS, Education.">
+<style>
+  :root {
+    --gold:#F59E0B; --cyan:#22D3EE; --cyan-soft:#67e8f9;
+    --heading:#F8F7FF; --text:#C7C2D9; --muted:#A9A3C7;
+    --card:rgba(24,16,54,.55); --line:rgba(148,163,184,.28);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+    color:var(--text); line-height:1.6; padding:26px 26px 40px;
+    background-color:#0F172A;
+    background-image:
+      radial-gradient(1px 1px at 12% 22%, rgba(255,255,255,.9), transparent 60%),
+      radial-gradient(1px 1px at 28% 68%, rgba(255,255,255,.7), transparent 60%),
+      radial-gradient(1.5px 1.5px at 45% 12%, rgba(255,255,255,.8), transparent 60%),
+      radial-gradient(1px 1px at 62% 38%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1.5px 1.5px at 78% 18%, rgba(255,255,255,.9), transparent 60%),
+      radial-gradient(1px 1px at 88% 55%, rgba(255,255,255,.7), transparent 60%),
+      radial-gradient(1px 1px at 8% 82%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1.5px 1.5px at 36% 88%, rgba(255,255,255,.8), transparent 60%),
+      radial-gradient(1px 1px at 68% 82%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1px 1px at 94% 30%, rgba(255,255,255,.8), transparent 60%),
+      radial-gradient(220px 220px at 82% 8%, rgba(45,212,191,.14), transparent 70%),
+      radial-gradient(300px 300px at 12% 30%, rgba(167,139,250,.16), transparent 70%),
+      radial-gradient(260px 260px at 70% 75%, rgba(34,211,238,.10), transparent 70%),
+      linear-gradient(160deg, #2E1065 0%, #1E0A3C 42%, #0F172A 100%);
+    background-attachment:fixed;
+  }
+  header { text-align:center; padding:56px 16px 30px; }
+  .ama-logo { font-family:Georgia, 'Times New Roman', serif; font-size:34px; letter-spacing:.45em;
+    color:var(--heading); text-indent:.45em; }
+  .ama-sub { font-size:13px; letter-spacing:.18em; color:var(--muted); margin-top:2px; }
+  .eyebrow { display:inline-block; margin-top:22px; color:var(--gold); border:1px solid rgba(245,158,11,.65);
+    border-radius:999px; padding:5px 16px; font-size:12px; letter-spacing:.32em; text-transform:uppercase; }
+  h1 { font-family:Georgia, 'Times New Roman', serif; font-weight:700;
+    font-size:clamp(34px, 6vw, 60px); line-height:1.18; margin:20px 0 12px;
+    background:linear-gradient(90deg, #38BDF8 0%, #A78BFA 50%, #EC4899 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .subtitle { color:var(--cyan-soft); letter-spacing:.28em; text-transform:uppercase; font-size:13px; }
+  .domain { color:var(--muted); font-size:15px; margin-top:8px; letter-spacing:.12em; }
+  .intro { max-width:760px; margin:18px auto 0; color:var(--text); font-size:17px; }
+  .search-wrap { max-width:560px; margin:30px auto 0; }
+  .search-wrap input { width:100%; background:rgba(15,23,42,.7); border:1px solid var(--line); color:var(--heading);
+    font-family:inherit; font-size:17px; padding:12px 20px; border-radius:999px; outline:none; }
+  .search-wrap input:focus { border-color:var(--cyan); }
+  .search-wrap input::placeholder { color:#777; }
+  .room-links { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:980px; margin:26px auto 0; }
+  .room-nav { color:var(--heading); text-decoration:none; border:1px solid rgba(248,247,255,.35);
+    border-radius:999px; padding:8px 16px; font-size:14px; letter-spacing:.03em; }
+  .room-nav:hover { border-color:var(--cyan); color:var(--cyan-soft); }
+  main { max-width:1180px; margin:0 auto; }
+  .room { padding:52px 8px 10px; }
+  .room-head { text-align:center; margin-bottom:28px; }
+  .room-no { color:var(--cyan); letter-spacing:.4em; text-transform:uppercase; font-size:12px; }
+  .room h2 { font-family:Georgia, 'Times New Roman', serif; color:var(--heading);
+    font-size:clamp(26px, 4vw, 36px); font-weight:700; margin:6px 0 8px; }
+  .room-blurb { max-width:720px; margin:0 auto; color:var(--muted); font-size:16px; font-style:italic; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:20px 20px 16px; display:flex; flex-direction:column;
+    box-shadow:0 8px 30px rgba(0,0,0,.35); }
+  .card:hover { border-color:rgba(34,211,238,.55); box-shadow:0 8px 34px rgba(34,211,238,.12); }
+  .card h3 { font-family:Georgia, 'Times New Roman', serif; color:var(--heading); font-size:20px; font-weight:700; margin-bottom:6px; }
+  .card p { font-size:15px; color:var(--text); flex:1; }
+  .card .note { font-size:13px; color:var(--muted); font-style:italic; margin-top:8px; }
+  .card-foot { display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:10px; border-top:1px solid rgba(148,163,184,.18); font-size:14px; }
+  .visit { color:var(--cyan); text-decoration:none; letter-spacing:.06em; font-weight:600; }
+  .visit:hover { color:var(--cyan-soft); text-decoration:underline; }
+  .tag { color:var(--muted); font-size:13px; }
+  .stars { color:var(--gold); }
+  .pending { color:#8a7a4a; font-style:italic; font-size:14px; }
+  .no-results { display:none; text-align:center; color:var(--muted); padding:40px 0; font-style:italic; }
+  footer { text-align:center; padding:56px 16px 20px; color:var(--muted); }
+  footer .motto { font-family:Georgia, 'Times New Roman', serif; color:var(--gold); font-size:20px; letter-spacing:.08em; }
+  footer p { margin-top:8px; font-size:14px; }
+  footer a { color:var(--cyan); text-decoration:none; }
+  @media (max-width:640px) {
+    body { padding:16px 14px 30px; }
+    header { padding-top:40px; }
+    .room { padding-top:36px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="ama-logo">AMA</div>
+  <div class="ama-sub">AskMorpheus247.com</div>
+  <span class="eyebrow">Time is Master</span>
+  <h1>Welcome to Lantern 11 — Open Source</h1>
+  <p class="subtitle">EDUCATION · AMA LABS · Ask Morpheus Alliance</p>
+  <p class="domain">askmorpheus247.com</p>
+  <p class="intro">One hundred free and open-source tools in five rooms — cloners, scrapers,
+  agentic browsers, website makers, and hosting &amp; code platforms. Every link
+  verified at the source. Open source, for the AMA LABS education mission:
+  study, create, pass it on.</p>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search all 100 tools&hellip;" aria-label="Search tools">
+  </div>
+  <nav class="room-links">
+<a class="room-nav" href="#cloners">Room 1 · Website &amp; App Cloners</a>
+<a class="room-nav" href="#scrapers">Room 2 · Scrapers &amp; Crawlers</a>
+<a class="room-nav" href="#agentic-browsers">Room 3 · Agentic Browsers</a>
+<a class="room-nav" href="#website-makers">Room 4 · Website Makers</a>
+<a class="room-nav" href="#hosting">Room 5 · Hosting &amp; Code Platforms</a>
+  </nav>
+</header>
+<main>
+<section class="room" id="cloners">
+  <div class="room-head">
+    <span class="room-no">Room 1</span>
+    <h2>Website &amp; App Cloners</h2>
+    <p class="room-blurb">Free and open-source tools for cloning, recreating, remixing, and rapidly building websites and web apps — the standalone-site workflow.</p>
+  </div>
+  <div class="grid">
+<article class="card" data-search="uncage give it a live framer, webflow, react or static site and it captures it into portable html/css/javascript. runs locally.">
+  <h3>Uncage</h3>
+  <p>Give it a live Framer, Webflow, React or static site and it captures it into portable HTML/CSS/JavaScript. Runs locally.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/Nightteye/uncage" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 41</span></span></div>
+</article>
+<article class="card" data-search="website cloner takes a website url and reconstructs its layout, typography, colors, components, animations and responsive behavior into editable html/css.">
+  <h3>Website Cloner</h3>
+  <p>Takes a website URL and reconstructs its layout, typography, colors, components, animations and responsive behavior into editable HTML/CSS.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/JCodesMore/ai-website-cloner-template" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 37.5k</span></span></div>
+</article>
+<article class="card" data-search="siteagent website cloner url to recreated next.js website. works with ai coding agents including gemini, codex and cursor.">
+  <h3>SiteAgent Website Cloner</h3>
+  <p>URL to recreated Next.js website. Works with AI coding agents including Gemini, Codex and Cursor.</p>
+  <p class="note">Same project as Website Cloner — the list carries it under two names.</p>
+  <div class="card-foot"><a class="visit" href="https://github.com/JCodesMore/ai-website-cloner-template" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 37.5k</span></span></div>
+</article>
+<article class="card" data-search="screenshot-to-html give it a screenshot and it produces a self-contained interactive html page.">
+  <h3>Screenshot-to-HTML</h3>
+  <p>Give it a screenshot and it produces a self-contained interactive HTML page.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/abi/screenshot-to-code" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 80.8k</span></span></div>
+</article>
+<article class="card" data-search="screenshot-to-code screenshot or video to html, react, vue and more. its experimental screen-recording can watch an app being used and create a functional prototype.">
+  <h3>Screenshot-to-Code</h3>
+  <p>Screenshot or video to HTML, React, Vue and more. Its experimental screen-recording can watch an app being used and create a functional prototype.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/abi/screenshot-to-code" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 80.8k</span></span></div>
+</article>
+<article class="card" data-search="calque screenshot to html/css. can work without a vision-model api call; measures the screenshot and can compare the rebuilt page against the original.">
+  <h3>Calque</h3>
+  <p>Screenshot to HTML/CSS. Can work without a vision-model API call; measures the screenshot and can compare the rebuilt page against the original.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/openwarehq/calque" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 1</span></span></div>
+</article>
+<article class="card" data-search="dyad local ai app builder; open-source alternative to lovable, v0, replit and bolt. bring your own model and api.">
+  <h3>Dyad</h3>
+  <p>Local AI app builder; open-source alternative to Lovable, v0, Replit and Bolt. Bring your own model and API.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/dyad-sh/dyad" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 22.1k</span></span></div>
+</article>
+<article class="card" data-search="bolt.diy official open-source bolt variant. supports gemini, openai, ollama, deepseek, groq, openrouter, mistral, hugging face. mit licensed.">
+  <h3>bolt.diy</h3>
+  <p>Official open-source Bolt variant. Supports Gemini, OpenAI, Ollama, DeepSeek, Groq, OpenRouter, Mistral, Hugging Face. MIT licensed.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/stackblitz-labs/bolt.diy" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 20k</span></span></div>
+</article>
+<article class="card" data-search="openthorn free byok website and app builder against lovable, bolt and v0. live browser preview and deploy; gemini free tier or local ollama.">
+  <h3>OpenThorn</h3>
+  <p>Free BYOK website and app builder against Lovable, Bolt and v0. Live browser preview and deploy; Gemini free tier or local Ollama.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/BuildingTechAlternatives/OpenThorn" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 26</span></span></div>
+</article>
+<article class="card" data-search="singulary self-hosted lovable and v0-style builder. projects run in isolated docker; the agent builds, edits, runs and debugs full-stack applications. mit.">
+  <h3>Singulary</h3>
+  <p>Self-hosted Lovable and v0-style builder. Projects run in isolated Docker; the agent builds, edits, runs and debugs full-stack applications. MIT.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/sammwyy/singulary" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 71</span></span></div>
+</article>
+<article class="card" data-search="ai app builder open prompt to full-stack next.js application with live preview, code editor, database, authentication, github integration and deployment. mit front end.">
+  <h3>AI App Builder Open</h3>
+  <p>Prompt to full-stack Next.js application with live preview, code editor, database, authentication, GitHub integration and deployment. MIT front end.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/totalumlabs/ai-app-builder-open" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 87</span></span></div>
+</article>
+<article class="card" data-search="onlook open-source visual ai editor for react and next.js. start from text or an image, visually edit elements, use components, work with the actual code and deploy.">
+  <h3>Onlook</h3>
+  <p>Open-source visual AI editor for React and Next.js. Start from text or an image, visually edit elements, use components, work with the actual code and deploy.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/onlook-dev/onlook" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 27k</span></span></div>
+</article>
+<article class="card" data-search="webstudio open-source webflow alternative. visual website construction, headless cms connections, extensive css control and self-hosting.">
+  <h3>Webstudio</h3>
+  <p>Open-source Webflow alternative. Visual website construction, headless CMS connections, extensive CSS control and self-hosting.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/webstudio-is/webstudio" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 9.1k</span></span></div>
+</article>
+<article class="card" data-search="nocobase open-source ai and no-code business application builder with a wysiwyg interface. better for the business machinery behind ama than cloning landing pages.">
+  <h3>NocoBase</h3>
+  <p>Open-source AI and no-code business application builder with a WYSIWYG interface. Better for the business machinery behind AMA than cloning landing pages.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/nocobase/nocobase" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 24.7k</span></span></div>
+</article>
+<article class="card" data-search="appsmith open-source low-code app builder. admin panels, databases, customer dashboards and internal ama control systems; connects to 25+ databases plus apis.">
+  <h3>Appsmith</h3>
+  <p>Open-source low-code app builder. Admin panels, databases, customer dashboards and internal AMA control systems; connects to 25+ databases plus APIs.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/appsmithorg/appsmith" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 41.1k</span></span></div>
+</article>
+<article class="card" data-search="tooljet open-source visual application builder for dashboards, internal applications and workflows. prompt-driven building and mcp coding agents.">
+  <h3>ToolJet</h3>
+  <p>Open-source visual application builder for dashboards, internal applications and workflows. Prompt-driven building and MCP coding agents.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/ToolJet/ToolJet" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 41.1k</span></span></div>
+</article>
+<article class="card" data-search="budibase low-code application builder. intake forms, client portals, databases, crm-type systems and administration.">
+  <h3>Budibase</h3>
+  <p>Low-code application builder. Intake forms, client portals, databases, CRM-type systems and administration.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/Budibase/budibase" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 28.4k</span></span></div>
+</article>
+<article class="card" data-search="grapesjs long-established open-source visual web builder framework. ama could put a customized website editor inside itself.">
+  <h3>GrapesJS</h3>
+  <p>Long-established open-source visual web builder framework. AMA could put a customized website editor inside itself.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/GrapesJS/grapesjs" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 26.3k</span></span></div>
+</article>
+<article class="card" data-search="openhands autonomous coding agent for existing codebases. give it a cloned or remixed site and use an agent to keep modifying the application.">
+  <h3>OpenHands</h3>
+  <p>Autonomous coding agent for existing codebases. Give it a cloned or remixed site and use an agent to keep modifying the application.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/OpenHands/OpenHands" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 92k</span></span></div>
+</article>
+<article class="card" data-search="openui ai-driven ui generation. describe an interface and iterate visually and in code; quickly construct components before incorporating them into a larger site.">
+  <h3>OpenUI</h3>
+  <p>AI-driven UI generation. Describe an interface and iterate visually and in code; quickly construct components before incorporating them into a larger site.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/wandb/openui" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 22.7k</span></span></div>
+</article>
+  </div>
+</section>
+<section class="room" id="scrapers">
+  <div class="room-head">
+    <span class="room-no">Room 2</span>
+    <h2>Scrapers &amp; Crawlers</h2>
+    <p class="room-blurb">Free and open-source web scrapers and crawlers AMA can self-host or connect to AI agents — the harvesting layer.</p>
+  </div>
+  <div class="grid">
+<article class="card" data-search="crawl4ai ai and llm-focused crawler. clean markdown and structured data, docker and mcp support. one of the strongest ama candidates.">
+  <h3>Crawl4AI</h3>
+  <p>AI and LLM-focused crawler. Clean Markdown and structured data, Docker and MCP support. One of the strongest AMA candidates.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/unclecode/crawl4ai" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 86.4k</span></span></div>
+</article>
+<article class="card" data-search="firecrawl website to markdown and json, crawling, site mapping and structured extraction. self-hostable core.">
+  <h3>Firecrawl</h3>
+  <p>Website to Markdown and JSON, crawling, site mapping and structured extraction. Self-hostable core.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 196.1k</span></span></div>
+</article>
+<article class="card" data-search="scrapy mature python crawling framework. excellent for building custom large-scale scrapers.">
+  <h3>Scrapy</h3>
+  <p>Mature Python crawling framework. Excellent for building custom large-scale scrapers.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/scrapy/scrapy" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 65.1k</span></span></div>
+</article>
+<article class="card" data-search="crawlee javascript and typescript crawler supporting playwright, puppeteer, cheerio and raw http. excellent for modern js websites.">
+  <h3>Crawlee</h3>
+  <p>JavaScript and TypeScript crawler supporting Playwright, Puppeteer, Cheerio and raw HTTP. Excellent for modern JS websites.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/apify/crawlee" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 26.3k</span></span></div>
+</article>
+<article class="card" data-search="scrapling modern python scraping framework with adaptive selectors, spiders, cli, mcp and docker support.">
+  <h3>Scrapling</h3>
+  <p>Modern Python scraping framework with adaptive selectors, spiders, CLI, MCP and Docker support.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/D4Vinci/Scrapling" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 90.1k</span></span></div>
+</article>
+<article class="card" data-search="scrapegraphai uses llms to extract information based on natural-language requests.">
+  <h3>ScrapeGraphAI</h3>
+  <p>Uses LLMs to extract information based on natural-language requests.</p>
+  <p class="note">Main library repo (the org/repo name in the search was wrong).</p>
+  <div class="card-foot"><a class="visit" href="https://github.com/ScrapeGraphAI/Scrapegraph-ai" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub</span></div>
+</article>
+<article class="card" data-search="playwright browser automation that renders javascript sites, clicks, navigates, captures content and automates web workflows.">
+  <h3>Playwright</h3>
+  <p>Browser automation that renders JavaScript sites, clicks, navigates, captures content and automates web workflows.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/microsoft/playwright" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 98.7k</span></span></div>
+</article>
+<article class="card" data-search="puppeteer chrome and firefox browser automation from javascript and typescript. strong foundation for custom scraping systems.">
+  <h3>Puppeteer</h3>
+  <p>Chrome and Firefox browser automation from JavaScript and TypeScript. Strong foundation for custom scraping systems.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/puppeteer/puppeteer" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 95.8k</span></span></div>
+</article>
+<article class="card" data-search="beautiful soup python html and xml extraction library. lightweight and easy to combine with requests.">
+  <h3>Beautiful Soup</h3>
+  <p>Python HTML and XML extraction library. Lightweight and easy to combine with requests.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://www.crummy.com/software/BeautifulSoup/" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">Official site</span></div>
+</article>
+<article class="card" data-search="colly extremely fast go scraping and crawling framework with concurrency, delays, cookies and session handling.">
+  <h3>Colly</h3>
+  <p>Extremely fast Go scraping and crawling framework with concurrency, delays, cookies and session handling.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/gocolly/colly" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 25.6k</span></span></div>
+</article>
+<article class="card" data-search="apache stormcrawler heavy-duty scalable crawler built around apache storm. better suited to massive crawling operations.">
+  <h3>Apache StormCrawler</h3>
+  <p>Heavy-duty scalable crawler built around Apache Storm. Better suited to massive crawling operations.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/apache/stormcrawler" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 1k</span></span></div>
+</article>
+<article class="card" data-search="mechanicalsoup python library combining requests and beautiful soup for automated website interaction.">
+  <h3>MechanicalSoup</h3>
+  <p>Python library combining Requests and Beautiful Soup for automated website interaction.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/MechanicalSoup/MechanicalSoup" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 4.9k</span></span></div>
+</article>
+<article class="card" data-search="selenium full browser automation. older approach than playwright, yet useful where real browser interaction is required.">
+  <h3>Selenium</h3>
+  <p>Full browser automation. Older approach than Playwright, yet useful where real browser interaction is required.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/SeleniumHQ/selenium" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 34.6k</span></span></div>
+</article>
+<article class="card" data-search="goquery go library bringing jquery-style html querying to scraping applications.">
+  <h3>goquery</h3>
+  <p>Go library bringing jQuery-style HTML querying to scraping applications.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/PuerkitoBio/goquery" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 15k</span></span></div>
+</article>
+<article class="card" data-search="node-crawler node.js crawling and scraping framework for straightforward javascript projects.">
+  <h3>node-crawler</h3>
+  <p>Node.js crawling and scraping framework for straightforward JavaScript projects.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/bda-research/node-crawler" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 6.8k</span></span></div>
+</article>
+<article class="card" data-search="trafilatura excellent at extracting the useful article and text content from messy web pages.">
+  <h3>Trafilatura</h3>
+  <p>Excellent at extracting the useful article and text content from messy web pages.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/adbar/trafilatura" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 7k</span></span></div>
+</article>
+<article class="card" data-search="newspaper4k article and news extraction. useful for an ama news and research collector.">
+  <h3>Newspaper4k</h3>
+  <p>Article and news extraction. Useful for an AMA news and research collector.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/AndyTheFactory/newspaper4k" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 1.2k</span></span></div>
+</article>
+<article class="card" data-search="browser use more agent than traditional scraper: lets ai operate a browser, navigate pages and gather information.">
+  <h3>Browser Use</h3>
+  <p>More agent than traditional scraper: lets AI operate a browser, navigate pages and gather information.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 119.3k</span></span></div>
+</article>
+<article class="card" data-search="fastcrw lightweight rust scraper, crawler and search api with mcp and firecrawl-compatible endpoints. a small self-hosted binary for a vps.">
+  <h3>fastCRW</h3>
+  <p>Lightweight Rust scraper, crawler and search API with MCP and Firecrawl-compatible endpoints. A small self-hosted binary for a VPS.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/fastcrw/crw" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub</span></div>
+</article>
+<article class="card" data-search="llm scraper extract structured information from webpages using an llm; useful when page structure varies and css selectors get cumbersome.">
+  <h3>LLM Scraper</h3>
+  <p>Extract structured information from webpages using an LLM; useful when page structure varies and CSS selectors get cumbersome.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/mishushakov/llm-scraper" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 6.9k</span></span></div>
+</article>
+  </div>
+</section>
+<section class="room" id="agentic-browsers">
+  <div class="room-head">
+    <span class="room-no">Room 3</span>
+    <h2>Agentic Browsers</h2>
+    <p class="room-blurb">Free and open-source browsers and browser agents in the Perplexity Comet class — AI that browses, clicks, types, fills forms and carries out multi-step web work.</p>
+  </div>
+  <div class="grid">
+<article class="card" data-search="browseros full open-source chromium agentic browser. runs agents locally, supports your own api keys and local ollama models. open-source alternative to comet, dia and atlas.">
+  <h3>BrowserOS</h3>
+  <p>Full open-source Chromium agentic browser. Runs agents locally, supports your own API keys and local Ollama models. Open-source alternative to Comet, Dia and Atlas.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/browseros-ai/BrowserOS" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 14.1k</span></span></div>
+</article>
+<article class="card" data-search="openbrowse open-source browser agent positioned directly against comet. reads pages, clicks, navigates, executes javascript and python, writes files.">
+  <h3>OpenBrowse</h3>
+  <p>Open-source browser agent positioned directly against Comet. Reads pages, clicks, navigates, executes JavaScript and Python, writes files.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/ntegrals/openbrowser" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 9.6k</span></span></div>
+</article>
+<article class="card" data-search="openbrowser full chromium-based ai-native browser. mit licensed, local agents, byok and local-model support.">
+  <h3>OpenBrowser</h3>
+  <p>Full Chromium-based AI-native browser. MIT licensed, local agents, BYOK and local-model support.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/OpenBrowserAI/openbrowser" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 72</span></span></div>
+</article>
+<article class="card" data-search="milo open-source ai-native desktop browser. tabs become agent context, pages become tools, workflows become reusable memory.">
+  <h3>Milo</h3>
+  <p>Open-source AI-native desktop browser. Tabs become agent context, pages become tools, workflows become reusable memory.</p>
+  <p class="note">No distinct Milo AI-browser project could be verified — link to be confirmed.</p>
+  <div class="card-foot"><span class="pending">Link to be confirmed</span></div>
+</article>
+<article class="card" data-search="webbrain chrome and firefox ai browser agent. chat with pages or give it multi-step jobs involving clicking, typing and navigation. ollama and local models.">
+  <h3>WebBrain</h3>
+  <p>Chrome and Firefox AI browser agent. Chat with pages or give it multi-step jobs involving clicking, typing and navigation. Ollama and local models.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 1.6k</span></span></div>
+</article>
+<article class="card" data-search="browser agent chrome extension and runtime that puts an ai agent directly inside the browser. dom verification, reusable skills, mcp tools, risk controls and audit logs.">
+  <h3>Browser Agent</h3>
+  <p>Chrome extension and runtime that puts an AI agent directly inside the browser. DOM verification, reusable skills, MCP tools, risk controls and audit logs.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/vercel-labs/agent-browser" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 44.7k</span></span></div>
+</article>
+<article class="card" data-search="browser use major open-source browser-agent framework. give it a goal and an llm navigates, clicks, fills forms and extracts information.">
+  <h3>Browser Use</h3>
+  <p>Major open-source browser-agent framework. Give it a goal and an LLM navigates, clicks, fills forms and extracts information.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 119.3k</span></span></div>
+</article>
+<article class="card" data-search="browserable self-hostable browser-agent system with dashboard. supports gemini, openai and claude; navigates sites, fills forms, clicks and extracts information.">
+  <h3>Browserable</h3>
+  <p>Self-hostable browser-agent system with dashboard. Supports Gemini, OpenAI and Claude; navigates sites, fills forms, clicks and extracts information.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/browserable/browserable" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 1.2k</span></span></div>
+</article>
+<article class="card" data-search="agentbrowser can give openclaw, hermes or another llm a real browser. rest api, dashboard, vision, persistent sessions and playwright.">
+  <h3>AgentBrowser</h3>
+  <p>Can give OpenClaw, Hermes or another LLM a real browser. REST API, dashboard, vision, persistent sessions and Playwright.</p>
+  <p class="note">Browser Use Browser Harness — the tool the description names.</p>
+  <div class="card-foot"><a class="visit" href="https://browser-use.com/browser-harness" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">Official site</span></div>
+</article>
+<article class="card" data-search="agentic browser rust-based headless chromium server built for ai agents. mcp-native, structured page snapshots, multiple sessions and real-time browser events.">
+  <h3>Agentic Browser</h3>
+  <p>Rust-based headless Chromium server built for AI agents. MCP-native, structured page snapshots, multiple sessions and real-time browser events.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/kitewright/kitewright" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 24</span></span></div>
+</article>
+<article class="card" data-search="skyvern ai web automation for changing websites, portals and complicated workflows. useful when hard-coded automation becomes brittle.">
+  <h3>Skyvern</h3>
+  <p>AI web automation for changing websites, portals and complicated workflows. Useful when hard-coded automation becomes brittle.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/Skyvern-AI/skyvern" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 23.3k</span></span></div>
+</article>
+<article class="card" data-search="stagehand code-first ai browser automation. mix predictable playwright-style operations with ai decisions.">
+  <h3>Stagehand</h3>
+  <p>Code-first AI browser automation. Mix predictable Playwright-style operations with AI decisions.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/browserbase/stagehand" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 25.8k</span></span></div>
+</article>
+<article class="card" data-search="playwright mcp microsoft&#x27;s mcp server for playwright. gives an ai agent structured browser control rather than screenshots alone.">
+  <h3>Playwright MCP</h3>
+  <p>Microsoft&#x27;s MCP server for Playwright. Gives an AI agent structured browser control rather than screenshots alone.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 38.7k</span></span></div>
+</article>
+<article class="card" data-search="playwright the underlying browser automation powerhouse. chromium, firefox and webkit automation; combine it with an llm and agent for your own browser-control engine.">
+  <h3>Playwright</h3>
+  <p>The underlying browser automation powerhouse. Chromium, Firefox and WebKit automation; combine it with an LLM and agent for your own browser-control engine.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/microsoft/playwright" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 98.7k</span></span></div>
+</article>
+<article class="card" data-search="lavague open-source framework for building web agents that understand natural-language objectives and operate browsers.">
+  <h3>LaVague</h3>
+  <p>Open-source framework for building web agents that understand natural-language objectives and operate browsers.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/lavague-ai/LaVague" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 6.4k</span></span></div>
+</article>
+<article class="card" data-search="steel browser browser infrastructure designed for ai agents and automation. self-hosting available, useful for many independent browser sessions.">
+  <h3>Steel Browser</h3>
+  <p>Browser infrastructure designed for AI agents and automation. Self-hosting available, useful for many independent browser sessions.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/steel-dev/steel-browser" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 7.9k</span></span></div>
+</article>
+<article class="card" data-search="browsergym browser environment and framework for building and evaluating web agents. more research and development oriented than a daily browser.">
+  <h3>BrowserGym</h3>
+  <p>Browser environment and framework for building and evaluating web agents. More research and development oriented than a daily browser.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/ServiceNow/BrowserGym" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 1.4k</span></span></div>
+</article>
+<article class="card" data-search="webarena realistic web environment for autonomous agents. more useful for developing and testing an ama agent than as a daily browser.">
+  <h3>WebArena</h3>
+  <p>Realistic web environment for autonomous agents. More useful for developing and testing an AMA agent than as a daily browser.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/web-arena-x/webarena" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 1.6k</span></span></div>
+</article>
+<article class="card" data-search="browsergym/agentlab framework for building, running and evaluating web agents. useful for developing jarvis as an autonomous browser operator.">
+  <h3>BrowserGym/AgentLab</h3>
+  <p>Framework for building, running and evaluating web agents. Useful for developing Jarvis as an autonomous browser operator.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/ServiceNow/AgentLab" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 659</span></span></div>
+</article>
+<article class="card" data-search="astro combines an answer engine with browseros so the agent can operate the browser, perform research and compare models.">
+  <h3>Astro</h3>
+  <p>Combines an answer engine with BrowserOS so the agent can operate the browser, perform research and compare models.</p>
+  <p class="note">The Agentic Browsers entry describes a browser agent, not the Astro web framework — link to be confirmed.</p>
+  <div class="card-foot"><span class="pending">Link to be confirmed</span></div>
+</article>
+  </div>
+</section>
+<section class="room" id="website-makers">
+  <div class="room-head">
+    <span class="room-no">Room 4</span>
+    <h2>Website Makers</h2>
+    <p class="room-blurb">Free and open-source website makers and builders — self-hosted, AI and BYOK — that let you keep the source code.</p>
+  </div>
+  <div class="grid">
+<article class="card" data-search="dyad local ai website and app builder; similar idea to lovable, bolt and v0. byok and apache-2.0.">
+  <h3>Dyad</h3>
+  <p>Local AI website and app builder; similar idea to Lovable, Bolt and v0. BYOK and Apache-2.0.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/dyad-sh/dyad" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 22.1k</span></span></div>
+</article>
+<article class="card" data-search="bolt.diy prompt to full-stack website and app. supports gemini, ollama, openai, deepseek, groq, openrouter and others.">
+  <h3>bolt.diy</h3>
+  <p>Prompt to full-stack website and app. Supports Gemini, Ollama, OpenAI, DeepSeek, Groq, OpenRouter and others.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/stackblitz-labs/bolt.diy" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 20k</span></span></div>
+</article>
+<article class="card" data-search="openthorn free byok ai website builder with live preview and deployment. can use gemini free tier or local ollama.">
+  <h3>OpenThorn</h3>
+  <p>Free BYOK AI website builder with live preview and deployment. Can use Gemini free tier or local Ollama.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/BuildingTechAlternatives/OpenThorn" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 26</span></span></div>
+</article>
+<article class="card" data-search="onlook ai and visual website designer. start from text or an image and visually edit the resulting next.js and tailwind site.">
+  <h3>Onlook</h3>
+  <p>AI and visual website designer. Start from text or an image and visually edit the resulting Next.js and Tailwind site.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/onlook-dev/onlook" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 27k</span></span></div>
+</article>
+<article class="card" data-search="singulary self-hosted ai builder. agent can build, edit, execute and debug full-stack applications inside docker. mit.">
+  <h3>Singulary</h3>
+  <p>Self-hosted AI builder. Agent can build, edit, execute and debug full-stack applications inside Docker. MIT.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/sammwyy/singulary" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 71</span></span></div>
+</article>
+<article class="card" data-search="ai app builder open prompt to next.js application with preview, database, authentication, github sync and deployment. mit front end.">
+  <h3>AI App Builder Open</h3>
+  <p>Prompt to Next.js application with preview, database, authentication, GitHub sync and deployment. MIT front end.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/totalumlabs/ai-app-builder-open" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 87</span></span></div>
+</article>
+<article class="card" data-search="silex visual builder that exports standard html and css you can host anywhere. free and libre, self-hostable. the standalone-site fit.">
+  <h3>Silex</h3>
+  <p>Visual builder that exports standard HTML and CSS you can host anywhere. Free and libre, self-hostable. The standalone-site fit.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/silexlabs/Silex" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 3k</span></span></div>
+</article>
+<article class="card" data-search="webstudio open-source visual website builder and webflow-style alternative.">
+  <h3>Webstudio</h3>
+  <p>Open-source visual website builder and Webflow-style alternative.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/webstudio-is/webstudio" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 9.1k</span></span></div>
+</article>
+<article class="card" data-search="grapesjs open-source drag-and-drop web builder framework. ama could build its own website maker around this.">
+  <h3>GrapesJS</h3>
+  <p>Open-source drag-and-drop web builder framework. AMA could build its own website maker around this.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/GrapesJS/grapesjs" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 26.3k</span></span></div>
+</article>
+<article class="card" data-search="puck open-source visual editor for react. good foundation for putting drag-and-drop editing inside your own application.">
+  <h3>Puck</h3>
+  <p>Open-source visual editor for React. Good foundation for putting drag-and-drop editing inside your own application.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/puckeditor/puck" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 13.5k</span></span></div>
+</article>
+<article class="card" data-search="plasmic visual website and application builder aimed at react development.">
+  <h3>Plasmic</h3>
+  <p>Visual website and application builder aimed at React development.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/plasmicapp/plasmic" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 7.1k</span></span></div>
+</article>
+<article class="card" data-search="vvvebjs drag-and-drop website builder written in javascript. useful for direct visual html editing.">
+  <h3>VvvebJs</h3>
+  <p>Drag-and-drop website builder written in JavaScript. Useful for direct visual HTML editing.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/givanz/VvvebJs" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 8.7k</span></span></div>
+</article>
+<article class="card" data-search="vvveb cms full website and cms system built around visual page editing.">
+  <h3>Vvveb CMS</h3>
+  <p>Full website and CMS system built around visual page editing.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/givanz/Vvveb" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 1.2k</span></span></div>
+</article>
+<article class="card" data-search="wordpress gutenberg open-source block-based website and page creation system underlying modern wordpress editing.">
+  <h3>WordPress Gutenberg</h3>
+  <p>Open-source block-based website and page creation system underlying modern WordPress editing.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/WordPress/gutenberg" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 11.8k</span></span></div>
+</article>
+<article class="card" data-search="publii desktop static-site builder. useful for blogs, information sites and sites that need simple portable deployment.">
+  <h3>Publii</h3>
+  <p>Desktop static-site builder. Useful for blogs, information sites and sites that need simple portable deployment.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/GetPublii/Publii" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 7.4k</span></span></div>
+</article>
+<article class="card" data-search="hugo extremely fast open-source static website generator. strong for ama books, articles, knowledge libraries and content-heavy sites.">
+  <h3>Hugo</h3>
+  <p>Extremely fast open-source static website generator. Strong for AMA books, articles, knowledge libraries and content-heavy sites.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/gohugoio/hugo" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 90.3k</span></span></div>
+</article>
+<article class="card" data-search="astro modern website framework for fast content sites. the name also fits nicely beside the astro 6 system.">
+  <h3>Astro</h3>
+  <p>Modern website framework for fast content sites. The name also fits nicely beside the Astro 6 system.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/withastro/astro" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 63.5k</span></span></div>
+</article>
+<article class="card" data-search="next.js full react website and application framework. many of the ai website builders above ultimately generate next.js projects.">
+  <h3>Next.js</h3>
+  <p>Full React website and application framework. Many of the AI website builders above ultimately generate Next.js projects.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/vercel/next.js" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 143.2k</span></span></div>
+</article>
+<article class="card" data-search="appsmith open-source application builder. better for ama dashboards, client portals, administration systems and database-driven interfaces.">
+  <h3>Appsmith</h3>
+  <p>Open-source application builder. Better for AMA dashboards, client portals, administration systems and database-driven interfaces.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/appsmithorg/appsmith" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 41.1k</span></span></div>
+</article>
+<article class="card" data-search="tooljet open-source low-code application builder for forms, dashboards, portals and database and api applications.">
+  <h3>ToolJet</h3>
+  <p>Open-source low-code application builder for forms, dashboards, portals and database and API applications.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/ToolJet/ToolJet" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 41.1k</span></span></div>
+</article>
+  </div>
+</section>
+<section class="room" id="hosting">
+  <div class="room-head">
+    <span class="room-no">Room 5</span>
+    <h2>Hosting &amp; Code Platforms</h2>
+    <p class="room-blurb">Places where AMA can store code, manage repositories, collaborate, and in many cases automatically deploy websites and apps — GitHub-like, free and open-source first.</p>
+  </div>
+  <div class="grid">
+<article class="card" data-search="gitlab git repositories, issues, ci/cd, packages and deployments; cloud or self-hosted.">
+  <h3>GitLab</h3>
+  <p>Git repositories, issues, CI/CD, packages and deployments; cloud or self-hosted.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://gitlab.com" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">Official site</span></div>
+</article>
+<article class="card" data-search="codeberg community-run git hosting based on forgejo. strong home for open-source projects.">
+  <h3>Codeberg</h3>
+  <p>Community-run Git hosting based on Forgejo. Strong home for open-source projects.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://codeberg.org" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">Official site</span></div>
+</article>
+<article class="card" data-search="forgejo open-source, community-governed git forge you can install on your own vps.">
+  <h3>Forgejo</h3>
+  <p>Open-source, community-governed Git forge you can install on your own VPS.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://forgejo.org" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">Official site</span></div>
+</article>
+<article class="card" data-search="gitea lightweight self-hosted git service. good candidate for the hostinger vps.">
+  <h3>Gitea</h3>
+  <p>Lightweight self-hosted Git service. Good candidate for the Hostinger VPS.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/go-gitea/gitea" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 58.7k</span></span></div>
+</article>
+<article class="card" data-search="bitbucket git repositories plus pipelines and atlassian and jira integration.">
+  <h3>Bitbucket</h3>
+  <p>Git repositories plus pipelines and Atlassian and Jira integration.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://bitbucket.org" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">Official site</span></div>
+</article>
+<article class="card" data-search="sourcehut lightweight git hosting with builds, mailing lists and development tools.">
+  <h3>SourceHut</h3>
+  <p>Lightweight Git hosting with builds, mailing lists and development tools.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://sourcehut.org" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">Official site</span></div>
+</article>
+<article class="card" data-search="sourceforge long-running software and project hosting platform, especially for open-source distribution.">
+  <h3>SourceForge</h3>
+  <p>Long-running software and project hosting platform, especially for open-source distribution.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://sourceforge.net" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">Official site</span></div>
+</article>
+<article class="card" data-search="launchpad canonical&#x27;s development platform with git hosting, bugs and project management.">
+  <h3>Launchpad</h3>
+  <p>Canonical&#x27;s development platform with Git hosting, bugs and project management.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://launchpad.net" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">Official site</span></div>
+</article>
+<article class="card" data-search="radicle decentralized peer-to-peer git collaboration rather than relying on one central git server.">
+  <h3>Radicle</h3>
+  <p>Decentralized peer-to-peer Git collaboration rather than relying on one central Git server.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/radicle-dev/radicle-alpha" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 911</span></span></div>
+</article>
+<article class="card" data-search="gitee git hosting and development platform with a large presence in china.">
+  <h3>Gitee</h3>
+  <p>Git hosting and development platform with a large presence in China.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://gitee.com" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">Official site</span></div>
+</article>
+<article class="card" data-search="azure devops microsoft repositories, pipelines, boards, artifacts and deployment.">
+  <h3>Azure DevOps</h3>
+  <p>Microsoft repositories, pipelines, boards, artifacts and deployment.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://dev.azure.com" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">Official site</span></div>
+</article>
+<article class="card" data-search="cloudflare pages connect a git repository and automatically publish websites globally. generous free static-hosting model.">
+  <h3>Cloudflare Pages</h3>
+  <p>Connect a Git repository and automatically publish websites globally. Generous free static-hosting model.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://pages.cloudflare.com" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">Official site</span></div>
+</article>
+<article class="card" data-search="vercel git-connected deployment platform particularly suited to next.js and react applications.">
+  <h3>Vercel</h3>
+  <p>Git-connected deployment platform particularly suited to Next.js and React applications.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://vercel.com" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">Official site</span></div>
+</article>
+<article class="card" data-search="netlify connect git, push your code and automatically rebuild and deploy the website.">
+  <h3>Netlify</h3>
+  <p>Connect Git, push your code and automatically rebuild and deploy the website.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://www.netlify.com" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">Official site</span></div>
+</article>
+<article class="card" data-search="render git-driven hosting for static websites, web services, apis and databases.">
+  <h3>Render</h3>
+  <p>Git-driven hosting for static websites, web services, APIs and databases.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://render.com" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">Official site</span></div>
+</article>
+<article class="card" data-search="firebase google-backed application platform with hosting, authentication, databases and serverless capabilities.">
+  <h3>Firebase</h3>
+  <p>Google-backed application platform with hosting, authentication, databases and serverless capabilities.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://firebase.google.com" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">Official site</span></div>
+</article>
+<article class="card" data-search="aws amplify git-connected deployment and backend services for web applications.">
+  <h3>AWS Amplify</h3>
+  <p>Git-connected deployment and backend services for web applications.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/aws-amplify/amplify-js" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 9.6k</span></span></div>
+</article>
+<article class="card" data-search="coolify open-source, self-hosted deployment platform. put coolify on the vps and deploy applications from git repositories.">
+  <h3>Coolify</h3>
+  <p>Open-source, self-hosted deployment platform. Put Coolify on the VPS and deploy applications from Git repositories.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/coollabsio/coolify" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 65.1k</span></span></div>
+</article>
+<article class="card" data-search="dokploy open-source self-hosted deployment platform for applications, databases and docker services.">
+  <h3>Dokploy</h3>
+  <p>Open-source self-hosted deployment platform for applications, databases and Docker services.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/Dokploy/dokploy" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 38.1k</span></span></div>
+</article>
+<article class="card" data-search="dokku open-source platform-as-a-service that turns your own server into a git-push application host.">
+  <h3>Dokku</h3>
+  <p>Open-source platform-as-a-service that turns your own server into a Git-push application host.</p>
+  
+  <div class="card-foot"><a class="visit" href="https://github.com/dokku/dokku" target="_blank" rel="noopener">Visit &nearr;</a><span class="tag">GitHub <span class="stars">&#9733; 32.2k</span></span></div>
+</article>
+  </div>
+</section>
+  <p class="no-results" id="no-results">No tool matches that search.</p>
+</main>
+<footer>
+  <p class="motto">Study. Create. Pass it on.</p>
+  <p>Ask Morpheus Alliance &middot; TIME IS MASTER &middot; Reflective and educational guidance</p>
+  <p><a href="https://askmorpheus247.com">askmorpheus247.com</a> &middot; Links verified October 27, 2026</p>
+</footer>
+<script>
+  var input = document.getElementById('search');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var noResults = document.getElementById('no-results');
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (c) {
+      var hit = !q || c.getAttribute('data-search').indexOf(q) !== -1;
+      c.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    document.querySelectorAll('.room').forEach(function (room) {
+      var any = room.querySelectorAll('.card:not([style*="none"])').length > 0;
+      room.style.display = any ? '' : 'none';
+    });
+    noResults.style.display = shown ? 'none' : 'block';
+  });
+</script>
+</body>
+</html>
