@@ -212,6 +212,11 @@
   .pano-foot{position:absolute;left:0;right:0;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center}
   .pano-hint{font-size:10px;letter-spacing:.44em;text-indent:.44em;color:#f5ecd7;text-shadow:0 1px 10px rgba(0,0,0,.9);margin-bottom:16px;animation:breathe 4.5s ease-in-out infinite}
   .pano-return{background:rgba(13,12,10,.55);border:1px solid rgba(201,162,75,.85);color:var(--gold-hi);border-radius:999px;padding:13px 26px 13px 30px;font-size:11px;letter-spacing:.36em;text-indent:.36em;min-height:44px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* surgical balance Dec16: ELEVATE/glyph aligned, floor card lowered transparent */
+  .copy{top:54%!important;background:rgba(10,18,30,.28)!important;border-color:rgba(201,162,75,.45)!important}
+  .glyph{top:50%!important;transform:translateY(-50%)!important}
+  .hero{top:50%!important;transform:translateY(-50%)!important}
+  @media(max-width:700px){.copy{top:auto!important;bottom:150px}.glyph{top:42%!important}}
 </style>
 </head>
 <body>
