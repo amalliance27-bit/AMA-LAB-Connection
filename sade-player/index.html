@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMA Sade Player — Elevator Lounge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#fff;font-family:Arial,Helvetica,sans-serif}
+header{padding:22px 18px 10px;text-align:center}h1{color:#d4af37;margin:4px 0;font-size:34px;letter-spacing:2px}
+.sub{color:#ddd}.wrap{max-width:900px;margin:auto;padding:12px}
+.player{aspect-ratio:16/9;background:#111;border:2px solid #d4af37;border-radius:16px;overflow:hidden}
+iframe{width:100%;height:100%;border:0}
+.now{text-align:center;font-size:22px;margin:16px 0 8px;color:#f5d76e;font-weight:bold}
+.controls{display:flex;gap:10px;justify-content:center;margin:10px}
+button{background:#d4af37;color:#000;border:0;border-radius:999px;padding:13px 20px;font-weight:bold;font-size:16px}
+.tracks{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0}
+.track{text-align:left;background:#151515;color:#fff;border:1px solid #555;border-radius:14px;padding:16px;font-size:18px}
+.track.active{border-color:#d4af37;color:#f5d76e}
+footer{text-align:center;color:#bbb;padding:24px}
+@media(min-width:700px){.tracks{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><div>AMA · ASK MORPHEUS ANYTHING</div><h1>SADE</h1><div class="sub">Elevator Lounge · Tap a floor, music plays here</div></header>
+<main class="wrap">
+<div class="player"><iframe id="yt" title="Sade player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/4TYv2PhG89A?rel=0"></iframe></div>
+<div class="now" id="now">Floor 1 · Smooth Operator</div>
+<div class="controls"><button onclick="step(-1)">◀ Prev</button><button onclick="play(current)">▶ Play here</button><button onclick="step(1)">Next ▶</button></div>
+<div class="tracks" id="tracks"></div>
+</main><footer>Official YouTube playback in-page · AMA · AskMorpheus247.com</footer>
+<script>
+const tracks=[["Smooth Operator","4TYv2PhG89A"],["The Sweetest Taboo","kcPc18SG6uA"],["No Ordinary Love","_WcWHZc8s2I"],["By Your Side","C8QJmI_V3j4"],["Soldier of Love","IR5_rTCi-Bo"],["Your Love Is King","k1ljpLQ1V6Y"],["Paradise","C0BLKudnyNo"],["Kiss of Life","MmOau-PMWJk"],["Cherish the Day","pKhfoKOTwZY"]];
+let current=0;
+const box=document.getElementById('tracks');
+tracks.forEach((t,i)=>{let b=document.createElement('button');b.className='track'+(i==0?' active':'');b.textContent='Floor '+(i+1)+' · '+t[0];b.onclick=()=>play(i);box.appendChild(b)});
+function play(i){current=(i+tracks.length)%tracks.length;document.getElementById('yt').src='https://www.youtube.com/embed/'+tracks[current][1]+'?autoplay=1&rel=0';document.getElementById('now').textContent='Floor '+(current+1)+' · '+tracks[current][0];document.querySelectorAll('.track').forEach((e,j)=>e.classList.toggle('active',j==current));window.scrollTo({top:0,behavior:'smooth'})}
+function step(d){play(current+d)}
+</script></body></html>
