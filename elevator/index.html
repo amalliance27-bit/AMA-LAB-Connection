@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMA ELEVATE — Elysium G to 10</title>
+    <script type="module" crossorigin src="./assets/index-DDOYxM5J.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BD1ez2ad.css">
+  </head>
+  <body>
+    <div id="scroll-space" aria-hidden="true"></div>
+
+    <canvas id="scene"></canvas>
+
+    <!-- Loading screen: elevator inspection certificate -->
+    <div id="loading" class="loading">
+      <div class="certificate">
+        <div class="cert-border">
+          <p class="cert-kicker">AMA ELYSIUM — CERTIFICATE OF INSPECTION</p>
+          <h1 class="cert-title">AMA</h1>
+          <p class="cert-sub">ASK MORPHEUS ANYTHING</p>
+          <div class="cert-rule"></div>
+          <p class="cert-line">CAR NO. <span>01</span></p>
+          <p class="cert-line">CAPACITY <span>11 FLOORS · G–10</span></p>
+          <p class="cert-line">STATUS <span id="loading-status">PREPARING CAR&hellip;</span></p>
+          <div class="cert-progress"><div id="loading-bar"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Persistent chrome -->
+    <header class="chrome chrome-top">
+      <div class="wordmark">AMA ELEVATE</div>
+      <div class="floor-readout">
+        <span class="fr-label">FLOOR&nbsp;/&nbsp;</span><span id="floor-number">G</span>
+      </div>
+      <nav class="top-controls">
+        <div class="view-select">
+          <button id="view-toggle" class="ctl">VIEW&nbsp;/&nbsp;<span id="view-label">THIRD PERSON</span>&nbsp;&#9662;</button>
+          <div id="view-menu" class="view-menu">
+            <button data-view="front" data-label="FRONT">FRONT &mdash; EYE LEVEL</button>
+            <button data-view="third" data-label="THIRD PERSON" class="active">THIRD PERSON &mdash; RAISED</button>
+            <button data-view="cctv" data-label="CCTV">CCTV &mdash; CORNER CAMERA</button>
+            <button data-view="shaft" data-label="SHAFT">SHAFT &mdash; X-RAY</button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Per-floor story copy (left) -->
+    <aside id="story" class="story">
+      <p class="story-kicker" id="story-kicker"></p>
+      <h2 class="story-title" id="story-title"></h2>
+      <p class="story-quote" id="story-quote"></p>
+      <p class="story-product" id="story-product"></p>
+    </aside>
+
+    <!-- Big vertical Japanese display type (right) -->
+    <div id="kanji" class="kanji"><span id="kanji-text"></span><span class="kanji-reading" id="kanji-reading"></span></div>
+
+    <!-- Hold doors control -->
+    <button id="hold-doors" class="hold-doors" title="Hold doors">
+      <span class="hd-glyph">&#10094;&#124;&#10095;</span>
+      <span class="hd-label">HOLD&nbsp;DOORS</span>
+    </button>
+
+    <!-- Passenger card -->
+    <div id="passenger-card" class="passenger-card">
+      <p class="pc-name" id="pc-name"></p>
+      <p class="pc-floor" id="pc-floor"></p>
+      <p class="pc-story" id="pc-story"></p>
+    </div>
+
+    <!-- Button panel tooltip -->
+    <div id="button-tip" class="button-tip"></div>
+
+    <!-- Intro / outro -->
+    <div id="intro" class="intro">
+      <p class="intro-kicker">ASK MORPHEUS ANYTHING</p>
+      <h1 class="intro-title">ELEVATE</h1>
+      <p class="intro-sub">Ground to ten. One perfect ride. Sade inside.</p>
+      <p class="scroll-hint">SCROLL TO BOARD<span class="hint-line"></span></p>
+    </div>
+
+    <div id="outro" class="outro">
+      <p class="outro-kicker">ELYSIUM &mdash; RICHMOND &middot; KINGSTON &middot; MIAMI</p>
+      <h2 class="outro-title">Rise with<br />AMA.</h2>
+      <p class="outro-copy">All for one, one for all.<br />AskMorpheus247.com</p>
+      <a class="outro-cta" href="https://AskMorpheus247.com">ENTER ELYSIUM</a>
+    </div>
+
+    <!-- Rooftop control bar: only appears once you are outside at the end -->
+    <div id="sky-bar" class="sky-bar">
+      <div class="sky-group">
+        <span class="sky-label">TIME</span>
+        <button class="sky-opt" data-time="morning">MORNING</button>
+        <button class="sky-opt active" data-time="noon">NOON</button>
+        <button class="sky-opt" data-time="sunset">SUNSET</button>
+        <button class="sky-opt" data-time="night">NIGHT</button>
+      </div>
+      <div class="sky-group">
+        <span class="sky-label">WEATHER</span>
+        <button class="sky-opt active" data-weather="clear">CLEAR</button>
+        <button class="sky-opt" data-weather="rain">RAIN</button>
+        <button class="sky-opt" data-weather="snow">SNOW</button>
+      </div>
+      <button id="rebuild" class="sky-rebuild">&#8635;&nbsp;REBUILD</button>
+    </div>
+
+    
+    <!-- AMA Sade + ASMR + mobile floor panel -->
+    <div id="ama-bar">
+      <button id="sade-toggle">▶ SADE</button>
+      <button id="asmr-toggle">ASMR OFF</button>
+      <span id="sade-now">Smooth Operator</span>
+    </div>
+    <div id="sade-box"><iframe id="sade-frame" title="Sade" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <nav id="floor-panel" aria-label="Floors"></nav>
+    <style>
+    #ama-bar{position:fixed;z-index:45;left:14px;bottom:14px;display:flex;gap:8px;align-items:center;background:rgba(5,5,5,.72);border:1px solid #d4af37;border-radius:999px;padding:7px 12px 7px 7px;backdrop-filter:blur(8px)}
+    #ama-bar button{background:linear-gradient(180deg,#f5d76e,#d4af37);color:#000;border:0;border-radius:999px;padding:10px 16px;font-weight:800;letter-spacing:.08em;cursor:pointer}
+    #asmr-toggle{background:#222!important;color:#e8e8e8!important;border:1px solid #c0c6ce!important}
+    #sade-now{color:#f5d76e;font-style:italic;font-size:14px;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #sade-box{position:fixed;z-index:44;left:14px;bottom:74px;width:min(340px,72vw);aspect-ratio:16/9;border:2px solid #d4af37;border-radius:14px;overflow:hidden;background:#000;display:none;box-shadow:0 18px 50px rgba(0,0,0,.8)}
+    #sade-box.open{display:block}#sade-frame{width:100%;height:100%;border:0}
+    #floor-panel{position:fixed;z-index:45;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+    #floor-panel button{width:46px;height:46px;border-radius:50%;border:2px solid #d9dee4;background:radial-gradient(circle at 35% 30%,#f4f6f8,#aab2bb 55%,#6e767f);color:#111;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.6)}
+    #floor-panel button.active{background:radial-gradient(circle at 35% 30%,#fff3c4,#f5d76e 45%,#d4af37 75%);border-color:#f5d76e;box-shadow:0 0 22px rgba(245,215,110,.9)}
+    @media(max-width:640px){#floor-panel{right:6px;gap:4px}#floor-panel button{width:38px;height:38px;font-size:14px}.kanji{display:none}.story{left:16px;max-width:62vw}}
+    </style>
+    <script>
+    const SADE=[["Smooth Operator","4TYv2PhG89A"],["The Sweetest Taboo","kcPc18SG6uA"],["No Ordinary Love","_WcWHZc8s2I"],["By Your Side","C8QJmI_V3j4"],["Soldier of Love","IR5_rTCi-Bo"],["Your Love Is King","k1ljpLQ1V6Y"],["Paradise","C0BLKudnyNo"],["Kiss of Life","MmOau-PMWJk"],["Cherish the Day","pKhfoKOTwZY"],["Smooth Operator","4TYv2PhG89A"],["The Sweetest Taboo","kcPc18SG6uA"]];
+    let sadeOn=false, asmrOn=false, actx=null, hum=null;
+    function ding(){ if(!asmrOn) return; actx=actx||new (window.AudioContext||window.webkitAudioContext)(); const o=actx.createOscillator(),g=actx.createGain(); o.frequency.value=1318; g.gain.setValueAtTime(.12,actx.currentTime); g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+1.4); o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime+1.5); }
+    function playSade(i){ const t=SADE[Math.max(0,Math.min(10,i))]; document.getElementById('sade-now').textContent=t[0];
+      if(sadeOn){ document.getElementById('sade-frame').src='https://www.youtube.com/embed/'+t[1]+'?autoplay=1&rel=0'; } }
+    document.getElementById('sade-toggle').onclick=function(){ sadeOn=!sadeOn; document.getElementById('sade-box').classList.toggle('open',sadeOn);
+      this.textContent=sadeOn?'❚❚ SADE':'▶ SADE'; if(sadeOn) playSade(window.__amaFloor||0); else document.getElementById('sade-frame').src=''; };
+    document.getElementById('asmr-toggle').onclick=function(){ asmrOn=!asmrOn; this.textContent=asmrOn?'ASMR ON':'ASMR OFF';
+      if(asmrOn){ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); hum=actx.createOscillator(); const g=actx.createGain(); hum.type='sine'; hum.frequency.value=58; g.gain.value=.015; hum.connect(g).connect(actx.destination); hum.start(); ding(); }
+      else if(hum){ hum.stop(); hum=null; } };
+    const panel=document.getElementById('floor-panel');
+    [10,9,8,7,6,5,4,3,2,1,0].forEach(function(n){ const b=document.createElement('button'); b.textContent=n===0?'G':n; b.dataset.floor=n;
+      b.onclick=function(){ window.__amaFloor=n; ding(); playSade(n);
+        document.querySelectorAll('#floor-panel button').forEach(x=>x.classList.toggle('active',+x.dataset.floor===n));
+        window.dispatchEvent(new CustomEvent('ama-floor',{detail:n})); };
+      panel.appendChild(b); });
+    new MutationObserver(function(){ const el=document.getElementById('floor-number'); if(!el) return;
+      const v=el.textContent.trim(); const n=v==='G'?0:parseInt(v,10); if(isNaN(n)||n===window.__amaFloor) return; window.__amaFloor=n; ding(); playSade(n);
+      document.querySelectorAll('#floor-panel button').forEach(x=>x.classList.toggle('active',+x.dataset.floor===n));
+    }).observe(document.getElementById('floor-number'),{childList:true,characterData:true,subtree:true});
+    </script>
+<div id="vignette" class="vignette"></div>
+
+  </body>
+</html>
