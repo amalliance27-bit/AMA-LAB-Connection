@@ -17,7 +17,7 @@ h1{text-align:center;margin:6px 0 0;font-size:52px;letter-spacing:10px;color:var
 .floorlabel{letter-spacing:3px;font-size:11px;color:var(--silver);text-transform:uppercase;text-align:center}
 /* Doors + panorama */
 .stage{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#000;border:2px solid var(--gold);box-shadow:inset 0 0 40px #000}
-.pano{position:absolute;inset:-6% -18%;background-size:cover;background-position:center;filter:saturate(1.15) brightness(.95);animation:pan 26s ease-in-out infinite alternate}
+.pano{position:absolute;inset:-6% -18%;background:linear-gradient(180deg,#1a2340 0%,#6b4a1f 45%,#d4af37 62%,#2c1e08 100%);background-size:cover;background-position:center;filter:saturate(1.15) brightness(.95);animation:pan 26s ease-in-out infinite alternate}
 @keyframes pan{from{transform:translateX(-4%) scale(1.05)}to{transform:translateX(4%) scale(1.05)}}
 .pano::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),transparent 35%,transparent 60%,rgba(0,0,0,.55))}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .8s}
@@ -73,7 +73,7 @@ const tracks=[["Smooth Operator","4TYv2PhG89A"],["The Sweetest Taboo","kcPc18SG6
 let current=0, started=false;
 const stage=document.getElementById('stage'), pano=document.getElementById('pano');
 function thumb(i){return 'https://i.ytimg.com/vi/'+tracks[i][1]+'/hqdefault.jpg'}
-pano.style.backgroundImage='url('+thumb(0)+')';
+pano.style.backgroundImage='url('+thumb(0)+'),linear-gradient(180deg,#1a2340,#6b4a1f 45%,#d4af37 62%,#2c1e08)';
 const box=document.getElementById('floors');
 tracks.forEach((t,i)=>{
   const b=document.createElement('button');b.className='floorbtn'+(i==0?' active':'');
@@ -84,7 +84,7 @@ function ding(){try{const C=new(window.AudioContext||window.webkitAudioContext)(
 function play(i){
   current=(i+tracks.length)%tracks.length;started=true;ding();
   stage.classList.remove('open','playing');
-  pano.style.backgroundImage='url('+thumb(current)+')';
+  pano.style.backgroundImage='url('+thumb(current)+'),linear-gradient(180deg,#1a2340,#6b4a1f 45%,#d4af37 62%,#2c1e08)';
   document.getElementById('floorbig').textContent=current+1;
   document.getElementById('now').innerHTML=tracks[current][0]+'<small>Floor '+(current+1)+' of 9 · Official YouTube, plays here</small>';
   document.querySelectorAll('.floorbtn').forEach((e,j)=>e.classList.toggle('active',j==current));
