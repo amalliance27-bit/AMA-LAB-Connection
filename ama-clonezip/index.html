@@ -105,4 +105,17 @@ form.addEventListener('submit',function(e){e.preventDefault();
 document.getElementById('closePop').addEventListener('click',function(e){e.preventDefault();pop.classList.remove('on');});
 pop.addEventListener('click',function(e){if(e.target===pop)pop.classList.remove('on');});
 </script>
-</body></html>
+
+<script>
+document.getElementById('lang').addEventListener('change',function(){
+ var v=this.value,dict={
+ 'ES Español':{'SAVE A WEBSITE TO ZIP':'GUARDA UN SITIO WEB EN ZIP','Save':'Guardar','Enter webpage url':'Introduce la URL'},
+ 'RU Русский':{'SAVE A WEBSITE TO ZIP':'СОХРАНИТЬ САЙТ В ZIP','Save':'Сохранить','Enter webpage url':'Введите URL страницы'},
+ 'EN English':{}};
+ var d=dict[v]||{};
+ document.querySelectorAll('h1,button').forEach(function(el){var t=el.textContent.trim();
+  for(var k in d){if(t.indexOf(k)>-1)el.textContent=el.textContent.replace(k,d[k]);}});
+ var inp=document.querySelector('input[type=text],input:not([type=checkbox])');
+ if(inp&&d['Enter webpage url'])inp.placeholder=d['Enter webpage url'];
+});
+</script></body></html>
