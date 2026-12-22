@@ -40,7 +40,7 @@ footer{text-align:center;color:#9a8f6d;margin-top:44px;font-size:14px}
 @media(max-width:640px){.grid,.modes,.rooms,.sponsors{grid-template-columns:1fr}h1{font-size:27px}}
 </style></head><body>
 <nav><span class="brand">◆ AMA <span style="color:#d4af37">Cut</span></span>
-<a href="#">GIF maker</a><a href="#">Video tools</a><a href="#">Audio</a><a href="#">Resize</a><a href="#">Crop</a><a href="#">Rotate</a><a href="#">Reverse</a><a href="#">Loop</a><a href="#"><b>Cut</b></a><a href="#">Speed</a><a href="#">Merge</a><a href="#">to JPG</a><a href="#">to PNG</a></nav>
+<a href="#">GIF maker</a><a href="#">Video tools</a><a href="#">Audio</a><a href="resize.html">Resize</a><a href="#">Crop</a><a href="#">Rotate</a><a href="#">Reverse</a><a href="#">Loop</a><a href="#"><b>Cut</b></a><a href="#">Speed</a><a href="#">Merge</a><a href="#">to JPG</a><a href="#">to PNG</a></nav>
 <div class="wrap">
 <h1>Online Video Cutter &amp; Trimmer — <b>AMA</b></h1>
 <div class="drop" id="drop">
@@ -89,7 +89,7 @@ file.onchange=function(){if(file.files[0])load(URL.createObjectURL(file.files[0]
 var drop=document.getElementById('drop');
 drop.ondragover=function(e){e.preventDefault();};
 drop.ondrop=function(e){e.preventDefault();var f=e.dataTransfer.files[0];if(f)load(URL.createObjectURL(f));};
-document.getElementById('loadUrl').onclick=function(){var u=document.getElementById('url').value.trim();if(u)load(u);};
+document.getElementById('loadUrl').onclick=function(){var u=document.getElementById('url').value.trim();if(!u){statusEl.textContent='Paste a video URL first, or choose a file above.';return;}statusEl.textContent='Loading URL…';load(u);};
 function setMode(m){mode=m;document.getElementById('modeKeep').classList.toggle('sel',m==='keep');
  document.getElementById('modeRemove').classList.toggle('sel',m==='remove');}
 document.getElementById('modeKeep').onclick=function(){setMode('keep');};
