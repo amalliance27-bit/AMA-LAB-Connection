@@ -132,13 +132,18 @@ footer{text-align:center;color:#9a8f6d;padding:30px}
 <div class="card"><h3>Patrice</h3><p>07 - 09 - 1984</p><p class="big">7 - 9 - 4</p></div>
 <div class="card"><h3>Sabina</h3><p>12 - 26 - 1994</p><p class="big">3 - 8 - 5</p></div>
 </div>
-<div class="def"><b>Period means:</b> one 30-year season of life.</div>
+<div class="def"><b>Formative means:</b> forming, learning, growing. First Period Cycle, from birth month.</div>
+<div class="def"><b>Productive means:</b> building, working, making. Second Period Cycle, from birth day.</div>
+<div class="def"><b>Harvest means:</b> gathering wisdom, giving back. Third Period Cycle, from birth year.</div>
+<div class="def"><b>AMA timing means:</b> Master Paul timing. Each period 30 years.</div>
 <div class="grid">
-<div class="card"><h3>Period 1</h3><p>Age 0 to 30</p><p>First digit. Learn. Grow.</p></div>
-<div class="card"><h3>Period 2</h3><p>Age 31 to 60</p><p>Second digit. Build. Work. Family.</p></div>
-<div class="card"><h3>Period 3</h3><p>Age 61 to 90+</p><p>Third digit. Wisdom. Give back.</p></div>
+<div class="card"><h3>Period 1<br>Formative Cycle</h3><p>Birth month</p><p>AMA age 0 to 30</p><p>Learn. Grow.</p></div>
+<div class="card"><h3>Period 2<br>Productive Cycle</h3><p>Birth day</p><p>AMA age 31 to 60</p><p>Build. Work. Family.</p></div>
+<div class="card"><h3>Period 3<br>Harvest Cycle</h3><p>Birth year</p><p>AMA age 61 to 90+</p><p>Wisdom. Give back.</p></div>
 </div>
-<p><b>Example:</b> Master Paul is 59. He is in Period 2. His second digit is 1. Energy: Lead.</p>
+<p><b>Example:</b> Master Paul is 59. AMA timing: Period 2, Productive Cycle. His birth-day digit is 1. Energy: Lead.</p>
+<div class="def"><b>Decoz timing means:</b> mentor Hans Decoz timing, a separate lane. First Period ends at first Personal Year 1 on or after age 27. Second Period lasts 27 years. Third Period lasts rest of life. Labelled separate — not AMA 30-year timing.</div>
+<p>Sources: <a href="https://www.worldnumerology.com/do-your-own-reading/">World Numerology — Hans Decoz Period Cycles</a> · <a href="https://numerologist.com/calculators/life-period-cycles-calculator">Numerologist — Life Period Cycles</a></p>
 <div class="def"><b>Attitude means:</b> How Am I with people first? How people meet you.</div>
 <div class="def"><b>Period Cycle means:</b> Where Am I in life time? Which 30-year season you are in.</div>
 <div class="def"><b>Personal timing / PYE means:</b> the season lane. How this year, month and day feel.</div>
@@ -238,6 +243,7 @@ function calcUnion(name,birthStr,sessionStr){
   const period=ageNow<=30?1:(ageNow<=60?2:3);
   const periodDigit=[reduce(bm),reduce(bd),reduce(digitSum(by))][period-1];
   const periodRange=['0-30','31-60','61-90+'][period-1];
+  const periodName=['Formative Cycle (birth month)','Productive Cycle (birth day)','Harvest Cycle (birth year)'][period-1];
   const breath=$('shadow').value.startsWith('Too much')?'4-7-8 breathing (out longer)':'Box breathing 4-4-4-4 (steady)';
   return {gc,lp,att,py,pm,pd,uy,um,ud,pye,age,seasonYear,breath,
     text:`${name||'Client'} — ${mode} session\n`+
@@ -246,7 +252,7 @@ function calcUnion(name,birthStr,sessionStr){
     `Attitude: ${att} (How Am I?)\n`+
     `Experience Realm: Year ${py} • Month ${pm} • Day ${pd}\n`+
     `Universal realm: ${uy}.${um}.${ud}\n`+
-    `Period Cycle (Where Am I in life time): Period ${period} of 3, age ${ageNow}, years ${periodRange}, digit ${periodDigit} — ${NAMES[periodDigit]||''}\n`+
+    `Period Cycle (Where Am I in life time, AMA 30-year timing): Period ${period} of 3 — ${periodName}, age ${ageNow}, years ${periodRange}, digit ${periodDigit} — ${NAMES[periodDigit]||''}\n`+
     `PYE season Oct-Sep: age ${age} + Life Path ${lpR} = ${pye} (season to Sep ${seasonYear})\n`+
     `Union: Genesis ${gc} + Life Path ${lp} + Attitude ${att} + Personal Day ${pd} on ${sessionStr}\n`+
     `Fine-tune: ${$('focus').value} • ${$('shadow').value} • Breath: ${breath}\n`+
