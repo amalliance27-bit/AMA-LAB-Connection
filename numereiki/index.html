@@ -61,7 +61,7 @@ footer{text-align:center;color:#9a8f6d;padding:30px}
 <section id="keys"><h2>The 4 Keys</h2>
 <div class="def"><b>Genesis means:</b> the code you were born with. Birth month, day and year — each reduced separately. We do not reduce master numbers unless we place an asterisk: 11 stays 11, reduced form is 2*; 22 stays 22, reduced 4*; 33 stays 33, reduced 6*.</div>
 <div class="def"><b>Life Path means:</b> Who Am I? Your main life direction, from the Genesis code.</div>
-<div class="def"><b>Attitude means:</b> Where Am I? Birth month + birth day. How you meet life and people first.</div>
+<div class="def"><b>Attitude means:</b> How Am I? Birth month + birth day. How you meet life and people first.</div>
 <div class="def"><b>Personal timing means:</b> your year, month and day energy on the session date.</div>
 <div class="def"><b>Universal realm means:</b> the calendar's year, month and day energy for everybody that day.</div>
 <div class="def"><b>Union means:</b> all 4 keys together, on a certain date on the calendar. It tells the practitioner intention, pace, breath, and where to support today.</div>
@@ -129,9 +129,9 @@ footer{text-align:center;color:#9a8f6d;padding:30px}
 <div class="card"><h3>Period 3</h3><p>Age 61 to 90+</p><p>Third digit. Wisdom. Give back.</p></div>
 </div>
 <p><b>Example:</b> Master Paul is 59. He is in Period 2. His second digit is 1. Energy: Lead.</p>
-<div class="def"><b>Attitude means:</b> Where Am I with people first? How people meet you.</div>
+<div class="def"><b>Attitude means:</b> How Am I with people first? How people meet you.</div>
 <div class="def"><b>Period Cycle means:</b> Where Am I in life time? Which 30-year season you are in.</div>
-<div class="def"><b>How Am I means:</b> personal timing and PYE. How this year, month and day feel.</div>
+<div class="def"><b>Personal timing / PYE means:</b> the season lane. How this year, month and day feel.</div>
 <p>Three questions. Three answers. Do not mix them.</p>
 </section>
 
@@ -233,7 +233,7 @@ function calcUnion(name,birthStr,sessionStr){
     text:`${name||'Client'} — ${mode} session\n`+
     `Genesis Code: ${gc}${(gm.master||gy.master)?'  (* master number noted)':''}\n`+
     `Life Path: ${lp} — ${lp.startsWith('11/')?'Diplomatic Messenger':(NAMES[lpR]||'')} (Who Am I?)\n`+
-    `Attitude: ${att} (Where Am I?)\n`+
+    `Attitude: ${att} (How Am I?)\n`+
     `Personal timing: Year ${py} • Month ${pm} • Day ${pd}\n`+
     `Universal realm: ${uy}.${um}.${ud}\n`+
     `Period Cycle (Where Am I in life time): Period ${period} of 3, age ${ageNow}, years ${periodRange}, digit ${periodDigit} — ${NAMES[periodDigit]||''}\n`+
