@@ -59,7 +59,7 @@ footer{text-align:center;color:#9a8f6d;padding:30px}
 </div><p id="doorOut" class="gold" style="margin-top:14px;font-weight:bold"></p></section>
 
 <section id="keys"><h2>The 4 Keys</h2>
-<div class="def"><b>Genesis means:</b> the code you were born with. Birth month, day and year — each reduced separately. Master numbers 11, 22, 33 are noted with a star, never hidden.</div>
+<div class="def"><b>Genesis means:</b> the code you were born with. Birth month, day and year — each reduced separately. We do not reduce master numbers unless we place an asterisk: 11 stays 11, reduced form is 2*; 22 stays 22, reduced 4*; 33 stays 33, reduced 6*.</div>
 <div class="def"><b>Life Path means:</b> Who Am I? Your main life direction, from the Genesis code.</div>
 <div class="def"><b>Attitude means:</b> Where Am I? Birth month + birth day. How you meet life and people first.</div>
 <div class="def"><b>Personal timing means:</b> your year, month and day energy on the session date.</div>
@@ -168,7 +168,7 @@ footer{text-align:center;color:#9a8f6d;padding:30px}
 <section id="examples"><h2>Practitioner Examples — Private</h2>
 <p class="small">Private teaching examples. No contact made, no prices published. Originals named plain as source.</p>
 <div class="grid">
-<div class="card"><h3>Patrice Jefferson</h3><p>Soulignment. Born July 9, 1984. Life Path 11/2, Diplomat.</p>
+<div class="card"><h3>Patrice Jefferson</h3><p>Soulignment. Born July 9, 1984. Life Path 11/2*, Diplomatic Messenger.</p>
 <p class="small">Original source: <a class="sky" href="https://muse.ai/s/my-soulignment-website-sxh6xfxc5wpnxxxe">muse.ai/s/my-soulignment-website-sxh6xfxc5wpnxxxe</a></p>
 <button data-example="patrice">Run Patrice Union</button></div>
 <div class="card"><h3>Sabina Dosanjh</h3><p>Bare &amp; Bloom. Born Dec 26, 1994. Life Path 7.</p>
@@ -211,7 +211,7 @@ function component(n){ // returns {value for LP sum (master kept), display}
 }
 function masterDisp(n){ // for LP/Attitude totals
   let v=n; while(v>9 && ![11,22,33].includes(v)) v=digitSum(v);
-  return [11,22,33].includes(v)? v+'/'+reduce(v) : String(v);
+  return [11,22,33].includes(v)? v+'/'+reduce(v)+'*' : String(v);
 }
 const NAMES={1:'Lead',2:'Pace',3:'Express',4:'Reconstruct',5:'Morph',6:'Master / Nurture',7:'Know / Question',8:'Empower',9:'Release / Complete',11:'Illuminate',22:'Master Builder',33:'Master Teacher'};
 function calcUnion(name,birthStr,sessionStr){
@@ -232,7 +232,7 @@ function calcUnion(name,birthStr,sessionStr){
   return {gc,lp,att,py,pm,pd,uy,um,ud,pye,age,seasonYear,breath,
     text:`${name||'Client'} — ${mode} session\n`+
     `Genesis Code: ${gc}${(gm.master||gy.master)?'  (* master number noted)':''}\n`+
-    `Life Path: ${lp} — ${NAMES[lpR]||''} (Who Am I?)\n`+
+    `Life Path: ${lp} — ${lp.startsWith('11/')?'Diplomatic Messenger':(NAMES[lpR]||'')} (Who Am I?)\n`+
     `Attitude: ${att} (Where Am I?)\n`+
     `Personal timing: Year ${py} • Month ${pm} • Day ${pd}\n`+
     `Universal realm: ${uy}.${um}.${ud}\n`+
