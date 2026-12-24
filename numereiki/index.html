@@ -128,8 +128,8 @@ footer{text-align:center;color:#9a8f6d;padding:30px}
 <div class="def"><b>Genesis Code means:</b> your birth month, day and year. Each part reduced to one digit. In order. Three digits.</div>
 <p>Simple. Month - Day - Year.</p>
 <div class="grid">
-<div class="card"><h3>Master Paul</h3><p>11 - 01 - 1967</p><p class="big">2 - 1 - 5</p></div>
-<div class="card"><h3>Patrice</h3><p>07 - 09 - 1984</p><p class="big">7 - 9 - 4</p></div>
+<div class="card"><h3>Master Paul</h3><p>11 - 01 - 1967</p><p class="big">2* - 1 - 5</p></div>
+<div class="card"><h3>Patrice</h3><p>07 - 09 - 1984</p><p class="big">7 - 9 - 4*</p></div>
 <div class="card"><h3>Sabina</h3><p>12 - 26 - 1994</p><p class="big">3 - 8 - 5</p></div>
 </div>
 <div class="def"><b>Formative means:</b> forming, learning, growing. First Period Cycle, from birth month.</div>
@@ -143,6 +143,23 @@ footer{text-align:center;color:#9a8f6d;padding:30px}
 </div>
 <p><b>Example:</b> Master Paul is 59. AMA timing: Period 2, Productive Cycle. His birth-day digit is 1. Energy: Lead.</p>
 <div class="def"><b>Decoz timing means:</b> mentor Hans Decoz timing, a separate lane. First Period ends at first Personal Year 1 on or after age 27. Second Period lasts 27 years. Third Period lasts rest of life. Labelled separate — not AMA 30-year timing.</div>
+<div class="def"><b>Theme means:</b> the main life lesson colour of a period. Simple first.</div>
+<h3>First (Genesis) Period — Formative Cycle Themes 1 to 22</h3>
+<p>Birth month. Youth. Identity quest: Who am I becoming?</p>
+<div class="grid">
+<div class="card"><h3>1 Lead Thyself</h3><p>Independence. Self-discovery. Pioneer.</p></div>
+<div class="card"><h3>2 Pace Thyself</h3><p>Cooperation. Sensitivity. Diplomacy.</p></div>
+<div class="card"><h3>3 Express Thyself</h3><p>Communication. Creativity. Social joy.</p></div>
+<div class="card"><h3>4 Reconstruct Thyself</h3><p>Order. Foundation. Discipline. Work.</p></div>
+<div class="card"><h3>5 Morph Thyself</h3><p>Change. Freedom. Experience. Movement.</p></div>
+<div class="card"><h3>6 Master Thyself</h3><p>Home. Care. Responsibility. Harmony.</p></div>
+<div class="card"><h3>7 Know Thyself</h3><p>Study. Question. Inner life. Analysis.</p></div>
+<div class="card"><h3>8 Empower Thyself</h3><p>Strength. Achievement. Money/power lessons.</p></div>
+<div class="card"><h3>9 Release Thyself</h3><p>Compassion. Completion. Letting go.</p></div>
+<div class="card"><h3>11 Diplomatic Messenger</h3><p>Illumination. Inspiration. Intuition. Reduced form 2*.</p></div>
+<div class="card"><h3>22 Master Builder</h3><p>Vision built real. Large foundation. Reduced form 4*.</p></div>
+</div>
+<p>Numbers 10, 12-21 reduce first, asterisk rule. Master 11 and 22 stay whole. Same theme words apply in Productive and Harvest, with that period lens.</p>
 <p>Sources: <a href="https://www.worldnumerology.com/do-your-own-reading/">World Numerology — Hans Decoz Period Cycles</a> · <a href="https://numerologist.com/calculators/life-period-cycles-calculator">Numerologist — Life Period Cycles</a></p>
 <div class="def"><b>Attitude means:</b> How Am I with people first? How people meet you.</div>
 <div class="def"><b>Period Cycle means:</b> Where Am I in life time? Which 30-year season you are in.</div>
@@ -228,6 +245,7 @@ function masterDisp(n){ // for LP/Attitude totals
   let v=n; while(v>9 && ![11,22,33].includes(v)) v=digitSum(v);
   return [11,22,33].includes(v)? v+'/'+reduce(v)+'*' : String(v);
 }
+const THEMES={1:'Lead Thyself — independence',2:'Pace Thyself — cooperation',3:'Express Thyself — communication',4:'Reconstruct Thyself — foundation',5:'Morph Thyself — change',6:'Master Thyself — home/care',7:'Know Thyself — study',8:'Empower Thyself — achievement',9:'Release Thyself — compassion',11:'Diplomatic Messenger — illumination',22:'Master Builder — vision built real',33:'Master Teacher'};
 const NAMES={1:'Lead',2:'Pace',3:'Express',4:'Reconstruct',5:'Morph',6:'Master / Nurture',7:'Know / Question',8:'Empower',9:'Release / Complete',11:'Illuminate',22:'Master Builder',33:'Master Teacher'};
 function calcUnion(name,birthStr,sessionStr){
   const [by,bm,bd]=birthStr.split('-').map(Number),[sy,sm,sd]=sessionStr.split('-').map(Number);
@@ -241,7 +259,7 @@ function calcUnion(name,birthStr,sessionStr){
   const seasonYear=sm>=10?sy+1:sy, age=seasonYear-by, pye=reduce(age+lpR);
   let ageNow=sy-by; if(sm<bm||(sm===bm&&sd<bd))ageNow--;
   const period=ageNow<=30?1:(ageNow<=60?2:3);
-  const periodDigit=[reduce(bm),reduce(bd),reduce(digitSum(by))][period-1];
+  const periodDigit=[gm.sum,gd.sum,gy.sum][period-1];
   const periodRange=['0-30','31-60','61-90+'][period-1];
   const periodName=['Formative Cycle (birth month)','Productive Cycle (birth day)','Harvest Cycle (birth year)'][period-1];
   const breath=$('shadow').value.startsWith('Too much')?'4-7-8 breathing (out longer)':'Box breathing 4-4-4-4 (steady)';
@@ -252,7 +270,7 @@ function calcUnion(name,birthStr,sessionStr){
     `Attitude: ${att} (How Am I?)\n`+
     `Experience Realm: Year ${py} • Month ${pm} • Day ${pd}\n`+
     `Universal realm: ${uy}.${um}.${ud}\n`+
-    `Period Cycle (Where Am I in life time, AMA 30-year timing): Period ${period} of 3 — ${periodName}, age ${ageNow}, years ${periodRange}, digit ${periodDigit} — ${NAMES[periodDigit]||''}\n`+
+    `Period Cycle (Where Am I in life time, AMA 30-year timing): Period ${period} of 3 — ${periodName}, age ${ageNow}, years ${periodRange}, number ${periodDigit} — Theme: ${THEMES[periodDigit]||NAMES[periodDigit]||''}\n`+
     `PYE season Oct-Sep: age ${age} + Life Path ${lpR} = ${pye} (season to Sep ${seasonYear})\n`+
     `Union: Genesis ${gc} + Life Path ${lp} + Attitude ${att} + Personal Day ${pd} on ${sessionStr}\n`+
     `Fine-tune: ${$('focus').value} • ${$('shadow').value} • Breath: ${breath}\n`+
