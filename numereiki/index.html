@@ -72,6 +72,7 @@ footer{text-align:center;color:#9a8f6d;padding:30px}
 <div class="def"><b>Attitude means:</b> How Am I? Birth month + birth day. How you meet life and people first.</div>
 <div class="def"><b>Experience Realm means:</b> Key 4, Experience. Realm, Year-Month-Day. Your personal year, month and day energy on the session date.</div>
 <div class="def"><b>Universal realm means:</b> the calendar's year, month and day energy for everybody that day.</div>
+<div class="def"><b>How Am I? formula means:</b> starts with Attitude, leads to Experience Realm. <b>Universal Realm + Attitude = Personal Realm, digit by digit.</b> Example Dec 24: Attitude 3, Universal 1.4.1 + 3 = Personal 4.7.4. Year 1+3=4, Month 4+3=7, Day 1+3=4.</div>
 <div class="def"><b>Union means:</b> all 4 keys together, on a certain date on the calendar. It tells the practitioner intention, pace, breath, and where to support today.</div>
 <div class="def"><b>PYE means:</b> Personal Year Experience — age you will be in the target year + Life Path, running October to September. A season lane, labelled separate from personal timing.</div>
 <div class="def"><b>Chakra means:</b> a body energy centre. In this work it is support direction only, never a label on a person.</div>
@@ -288,7 +289,7 @@ function calcUnion(name,birthStr,sessionStr){
   const gm=component(bm),gd=component(bd),gy=component(digitSum(by));
   const gc=gm.disp+'-'+gd.disp+'-'+gy.disp;
   const lpSum=gm.sum+gd.sum+gy.sum, lp=masterDisp(lpSum), lpR=reduce(lpSum);
-  const attSum=bm+bd, att=masterDisp(attSum);
+  const attSum=bm+bd, att=masterDisp(attSum), attR=reduce(attSum);
   const py=reduce(reduce(bm)+reduce(bd)+reduce(sy));
   const pm=reduce(py+reduce(sm)), pd=reduce(pm+reduce(sd));
   const uy=reduce(sy), um=reduce(uy+reduce(sm)), ud=reduce(um+reduce(sd));
@@ -305,7 +306,8 @@ function calcUnion(name,birthStr,sessionStr){
     `Life Path: ${lp} — ${lp.startsWith('11/')?'Diplomatic Messenger':(NAMES[lpR]||'')} (Who Am I?)\n`+
     `Attitude: ${att} (How Am I?)\n`+
     `Experience Realm: Year ${py} • Month ${pm} • Day ${pd}\n`+
-    `Universal realm: ${uy}.${um}.${ud}\n`+
+    `Universal Realm: ${uy}.${um}.${ud}\n`+
+    `How Am I? formula: Universal ${uy}.${um}.${ud} + Attitude ${attR} = Personal Realm ${py}.${pm}.${pd} (digit by digit)\n`+
     `Period (Where Am I?, AMA 30-year timing): Period ${period} of 3 — ${periodName}, age ${ageNow}, years ${periodRange}, number ${periodDigit} — Theme: ${THEMES[period-1][periodDigit]||NAMES[periodDigit]||''}\n`+
     `PYE season Oct-Sep: age ${age} + Life Path ${lpR} = ${pye} (season to Sep ${seasonYear})\n`+
     `Union: Genesis ${gc} + Life Path ${lp} + Attitude ${att} + Personal Day ${pd} on ${sessionStr}\n`+
