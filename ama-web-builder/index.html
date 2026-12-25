@@ -69,7 +69,7 @@ iframe{height:560px;border:1px solid #eee}.small{color:#444}
 <header><div class="ama">AMA</div><h1>Web Builder</h1>
 <div class="steps123"><span>1️⃣ Type your idea</span><span>2️⃣ Tap Generate</span><span>3️⃣ Download / Publish</span></div>
 <p class="sub">Type your idea. Tap Generate. Done.<br>
-<button id="tourBtn" aria-label="Start guided tour">▶ TOUR — Pandora Voice Guide</button><br><br>Concept remix of <a href="https://github.com/stackblitz-labs/bolt.diy">bolt.diy</a> (MIT, credited — not AMA original).</p></header>
+<button id="tourBtn" aria-label="Start guided tour">▶ TOUR — English Voice Guide</button><br><br>Concept remix of <a href="https://github.com/stackblitz-labs/bolt.diy">bolt.diy</a> (MIT, credited — not AMA original).</p></header>
 
 <div class="wrap"><section>
 <div class="card"><h2>1. Describe your website</h2>
@@ -146,7 +146,7 @@ Before selling: licence in writing, or AMA own sandbox. No payment taken here.</
 <div id="tourCard" role="dialog" aria-label="Guided tour">
 <div id="tourProg">Step 1 of 9</div><div id="tourBarWrap"><div id="tourBar"></div></div>
 <h2 id="tourTitle"></h2><p id="tourText"></p>
-<div id="tourVoice" style="font-weight:900;color:#067a3d;font-size:17px;margin:6px 0">🎙️ Pandora voice · auto-rotates each step</div>
+<div id="tourVoice" style="font-weight:900;color:#067a3d;font-size:17px;margin:6px 0">🎙️ Melissa English voice · auto-rotates each step</div>
 <button id="tourBack" class="alt">← Back</button>
 <button id="tourPause">⏸ Pause</button>
 <button id="tourNext">Next →</button>
@@ -340,7 +340,7 @@ const tourSteps=[
 ];
 let tourI=-1;
 let tourMuted=false,tourPaused=false;
-function tourPlay(i){const a=$('tourAudio');a.src='tour-audio/step-'+(i+1)+'.mp3';a.muted=tourMuted;tourPaused=false;$('tourPause').textContent='⏸ Pause';a.play().catch(()=>{$('tourVoice').textContent='🎙️ Pandora voice · tap Replay if sound blocked'})}
+function tourPlay(i){const a=$('tourAudio');a.src='tour-audio/step-'+(i+1)+'-en-v2.mp3';a.muted=tourMuted;tourPaused=false;$('tourPause').textContent='⏸ Pause';a.play().catch(()=>{$('tourVoice').textContent='🎙️ Melissa English voice · tap Replay if sound blocked'})}
 function tourShow(i,keepAudio){
  tourI=i;if(!keepAudio)tourPlay(i);const det=el.closest('details');if(det)det.open=true;if(el.tagName==='DETAILS')el.open=true;const st=tourSteps[i],el=document.querySelector(st.sel);
  $('tourDim').style.display='block';$('tourCard').style.display='block';
