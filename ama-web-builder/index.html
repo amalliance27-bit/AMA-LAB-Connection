@@ -61,7 +61,7 @@ html,body{overflow-x:hidden}img{max-width:100%}#tourBtn{max-width:94vw}</style><
 <header><div class="ama">AMA</div><h1>Web Builder</h1>
 <div class="steps123"><span>1️⃣ Type your idea</span><span>2️⃣ Tap Generate</span><span>3️⃣ Download / Publish</span></div>
 <p class="sub"><b>Easy.</b> No key needed. Make your website in minutes.<br>
-<button id="tourBtn" aria-label="Start guided tour">▶ TOUR — How To Use</button><br><br>Concept remix of <a href="https://github.com/stackblitz-labs/bolt.diy">bolt.diy</a> (MIT, credited — not AMA original).</p></header>
+<button id="tourBtn" aria-label="Start guided tour">▶ TOUR — Pandora Voice Guide</button><br><br>Concept remix of <a href="https://github.com/stackblitz-labs/bolt.diy">bolt.diy</a> (MIT, credited — not AMA original).</p></header>
 
 <div class="wrap"><section>
 <div class="card"><h2>1. Describe your website</h2>
@@ -139,9 +139,14 @@ Before selling: licence in writing, or AMA own sandbox. No payment taken here.</
 <div id="tourCard" role="dialog" aria-label="Guided tour">
 <div id="tourProg">Step 1 of 9</div><div id="tourBarWrap"><div id="tourBar"></div></div>
 <h2 id="tourTitle"></h2><p id="tourText"></p>
+<div id="tourVoice" style="font-weight:900;color:#067a3d;font-size:17px;margin:6px 0">🎙️ Pandora voice · auto-rotates each step</div>
 <button id="tourBack" class="alt">← Back</button>
+<button id="tourPause">⏸ Pause</button>
 <button id="tourNext">Next →</button>
+<button id="tourReplay" class="alt">↻ Replay</button>
+<button id="tourMute" class="alt">🔊 Sound on</button>
 <button id="tourSkip">Skip tour</button>
+<audio id="tourAudio" preload="auto"></audio>
 </div>
 <script>
 let tpl='landing',tab='html';
@@ -319,8 +324,10 @@ const tourSteps=[
  {sel:'#save',t:'9. Save your work',x:'Tap Save Project to keep it in this browser. Load Saved brings it back. Your key is never saved. Tour done — now build! 🎉'}
 ];
 let tourI=-1;
-function tourShow(i){
- tourI=i;const st=tourSteps[i],el=document.querySelector(st.sel);
+let tourMuted=false,tourPaused=false;
+function tourPlay(i){const a=$('tourAudio');a.src='tour-audio/step-'+(i+1)+'.mp3';a.muted=tourMuted;tourPaused=false;$('tourPause').textContent='⏸ Pause';a.play().catch(()=>{$('tourVoice').textContent='🎙️ Pandora voice · tap Replay if sound blocked'})}
+function tourShow(i,keepAudio){
+ tourI=i;if(!keepAudio)tourPlay(i);const st=tourSteps[i],el=document.querySelector(st.sel);
  $('tourDim').style.display='block';$('tourCard').style.display='block';
  $('tourProg').textContent='Step '+(i+1)+' of 9';
  $('tourBar').style.width=((i+1)/9*100)+'%';
@@ -334,14 +341,18 @@ function tourShow(i){
   ring.style.width=(r.width+12)+'px';ring.style.height=(Math.min(r.height,420)+12)+'px';
  },420);
 }
-function tourEnd(){$('tourDim').style.display='none';$('tourCard').style.display='none';$('tourRing').style.display='none';tourI=-1;
+function tourEnd(){const a=$('tourAudio');a.pause();a.removeAttribute('src');a.load();$('tourDim').style.display='none';$('tourCard').style.display='none';$('tourRing').style.display='none';tourI=-1;
  $('status').textContent='✅ Tour finished. Type your website idea and tap Generate!';window.scrollTo({top:0,behavior:'smooth'})}
 $('tourBtn').onclick=()=>tourShow(0);
 $('tourNext').onclick=()=>tourI>=8?tourEnd():tourShow(tourI+1);
 $('tourBack').onclick=()=>{if(tourI>0)tourShow(tourI-1)};
 $('tourSkip').onclick=tourEnd;
+$('tourPause').onclick=()=>{const a=$('tourAudio');if(a.paused){a.play();tourPaused=false;$('tourPause').textContent='⏸ Pause'}else{a.pause();tourPaused=true;$('tourPause').textContent='▶ Resume'}};
+$('tourReplay').onclick=()=>tourPlay(tourI);
+$('tourMute').onclick=()=>{tourMuted=!tourMuted;$('tourAudio').muted=tourMuted;$('tourMute').textContent=tourMuted?'🔇 Muted':'🔊 Sound on'};
+$('tourAudio').addEventListener('ended',()=>{if(tourI<0||tourPaused)return;if(tourI>=8)tourEnd();else tourShow(tourI+1)});
 document.addEventListener('keydown',e=>{if(tourI<0)return;
  if(e.key==='Escape')tourEnd();if(e.key==='ArrowRight')$('tourNext').click();if(e.key==='ArrowLeft')$('tourBack').click()});
-window.addEventListener('resize',()=>{if(tourI>=0)tourShow(tourI)});
+window.addEventListener('resize',()=>{if(tourI>=0)tourShow(tourI,true)});
 genLocal();
 </script></body></html>
