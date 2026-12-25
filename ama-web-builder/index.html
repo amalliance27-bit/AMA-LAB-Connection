@@ -18,11 +18,50 @@ iframe{width:100%;height:620px;border:0;border-radius:14px;background:#fff}
 .small{color:#bdbdd0;font-size:14px;line-height:1.55}.warn{border-color:#f5c542;color:#ffe9a8}
 .rooms{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.rooms{grid-template-columns:1fr}}
 .sponsor{text-align:center}.sponsor img{max-width:220px;max-height:130px;border-radius:12px;background:#fff;padding:8px}
-a{color:#f5c542}#status{font-weight:800;color:#8ef0b6;min-height:24px}
-</style></head><body>
+a{color:#f5c542}
+#tourBtn{background:#1f9d63;color:#fff;font-size:22px;padding:16px 42px;border-radius:999px;border:3px solid #f5c542;margin-top:16px;box-shadow:0 6px 24px #0008}
+#tourBtn:active{transform:scale(.97)}
+#tourDim{position:fixed;inset:0;background:#000a;z-index:90;display:none}
+#tourRing{position:absolute;z-index:91;border:4px solid #f5c542;border-radius:14px;box-shadow:0 0 0 9999px #0009,0 0 24px #f5c542;pointer-events:none;display:none;transition:all .35s}
+#tourCard{position:fixed;z-index:92;left:50%;transform:translateX(-50%);bottom:14px;width:min(560px,94vw);background:#171722;border:3px solid #f5c542;border-radius:18px;padding:18px;display:none;box-shadow:0 12px 40px #000}
+#tourCard h2{margin:4px 0 6px;font-size:24px}#tourCard p{margin:0 0 8px;font-size:17px;line-height:1.5;color:#eee}
+#tourProg{font-weight:900;color:#f5c542;letter-spacing:1px}
+#tourBarWrap{height:8px;background:#333;border-radius:99px;overflow:hidden;margin:8px 0}
+#tourBar{height:100%;background:#1f9d63;width:11%;transition:width .3s}
+#tourCard button{font-size:17px;padding:13px 20px}
+.kbar{height:10px;background:#333;border-radius:99px;overflow:hidden}.kbar i{display:block;height:100%;background:#1f9d63;width:0%}
+#tourNext{background:#1f9d63;color:#fff}#tourSkip{background:transparent;color:#bbb;border:1px solid #555}
+#status{font-weight:800;color:#8ef0b6;min-height:24px}
+
+body{font-size:18px;line-height:1.55}h1{font-size:38px}h2{font-size:26px}
+button{min-height:56px;font-size:18px;padding:15px 20px}
+textarea,input,select{font-size:18px;padding:15px}
+#tourBtn{font-size:26px;padding:20px 34px;width:min(560px,94vw)}
+.steps123{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px auto 4px;max-width:900px}
+.steps123 span{background:#ffffff18;border:2px solid #f5c54288;border-radius:999px;padding:12px 18px;font-weight:900;font-size:18px}
+.sub{font-size:19px}.small{font-size:16px}
+
+/* User-friendly light high-contrast (Master Paul Dec25) */
+body{background:#fff8e6;color:#161616}
+header{background:linear-gradient(135deg,#fff3c4,#d9f5e3);color:#161616}
+.ama{color:#8a5a00}h1,h2,h3{color:#111}.sub{color:#222}
+.steps123 span{background:#fff;color:#111;border-color:#1f9d63}
+.card{background:#fff;border:2px solid #d8c98a;color:#161616;box-shadow:0 4px 18px #0001}
+textarea,input,select{background:#fff;color:#111;border:2px solid #777}
+button{background:#f5c542;color:#111}button.alt{background:#1d4ed8;color:#fff}button.green,#tourBtn,#tourNext{background:#067a3d;color:#fff}
+.tpl button,.tabs button{background:#eef4ff;color:#111;border:2px solid #1d4ed8}
+.tabs button.on{background:#f5c542;color:#111}
+.small{color:#333}.warn{background:#fff3c4;color:#111;border-color:#b45309}
+a{color:#0645ad;font-weight:800}#status{color:#067a3d}
+#tourCard{background:#fff;color:#111}#tourCard p{color:#222}#tourProg{color:#8a5a00}
+#tourSkip{background:#fff;color:#333;border:2px solid #777}
+.kbar{background:#ddd}
+footer.card{background:#fff}
+html,body{overflow-x:hidden}img{max-width:100%}#tourBtn{max-width:94vw}</style></head><body>
 <header><div class="ama">AMA</div><h1>Web Builder</h1>
-<p class="sub"><b>Prototype.</b> Prompt → website. Edit code, preview live, download, publish static preview.<br>
-Concept remix of <a href="https://github.com/stackblitz-labs/bolt.diy">bolt.diy</a> (MIT, credited — not AMA original).</p></header>
+<div class="steps123"><span>1️⃣ Type your idea</span><span>2️⃣ Tap Generate</span><span>3️⃣ Download / Publish</span></div>
+<p class="sub"><b>Easy.</b> No key needed. Make your website in minutes.<br>
+<button id="tourBtn" aria-label="Start guided tour">▶ TOUR — How To Use</button><br><br>Concept remix of <a href="https://github.com/stackblitz-labs/bolt.diy">bolt.diy</a> (MIT, credited — not AMA original).</p></header>
 
 <div class="wrap"><section>
 <div class="card"><h2>1. Describe your website</h2>
@@ -34,7 +73,7 @@ Concept remix of <a href="https://github.com/stackblitz-labs/bolt.diy">bolt.diy<
 <button id="gen" class="green">⚡ Generate Website</button>
 <p id="status"></p></div>
 
-<div class="card"><h2>2. Bring Your Own Key (optional)</h2>
+<div class="card" id="byokCard"><h2>2. Bring Your Own Key (optional)</h2>
 <p class="small">No key? Template engine works free. With key, AI writes the site.<br>
 <b>Keys stay in this browser session only. Masked. Never stored, never logged, never sent anywhere except the provider you pick.</b></p>
 <label>Provider</label><select id="provider">
@@ -44,7 +83,20 @@ Concept remix of <a href="https://github.com/stackblitz-labs/bolt.diy">bolt.diy<
 <label>Model</label><input id="model" value="">
 <label>API key</label><input id="key" type="password" autocomplete="off" placeholder="Paste key — masked">
 <button id="showkey" class="alt">Show / Hide key</button><button id="clearkey" class="alt">Clear key</button>
-<p class="small" id="keystate">Key: none entered.</p></div>
+<p class="small" id="keystate">Key: none entered.</p>
+<div id="orRotate">
+<h3>OpenRouter 3-key rotation K1 → K2 → K3</h3>
+<p class="small">For 3 accounts each over $10 USD credits: OpenRouter free models (<b>:free</b>) allow <b>1,000 requests/day/account</b> (20/minute, resets midnight UTC, failed attempts count) — verified OpenRouter Dec 25, 2026. AMA safe cap: <b>900/day/key = 2,700/day total</b>. Verify your tier in OpenRouter dashboard. Paid models use credits, not the free cap. Rotation keeps you under cap; it cannot guarantee provider never expires credits (terms: unused credits may expire after 365 days) or changes terms.</p>
+<label>OpenRouter key K1 (account 1)</label><input id="keyK1" type="password" autocomplete="off" placeholder="K1 — masked, session only">
+<label>OpenRouter key K2 (account 2)</label><input id="keyK2" type="password" autocomplete="off" placeholder="K2 — masked, session only">
+<label>OpenRouter key K3 (account 3)</label><input id="keyK3" type="password" autocomplete="off" placeholder="K3 — masked, session only">
+<label>Daily cap per key — requests (editable)</label><input id="capReq" type="number" value="900" min="1" max="1000">
+<label>Daily cap per key — tokens (editable, 0 = no token cap)</label><input id="capTok" type="number" value="2000000" min="0">
+<div id="kUsage"></div>
+<p class="small" id="rotState">Rotation: paste K1/K2/K3, pick OpenRouter, Generate. Keys masked, session only, never stored or logged. Only usage counts are saved.</p>
+<button id="resetUsage" class="alt">Reset today counters</button>
+</div>
+</div>
 
 <div class="card warn"><h2>Plain licence warning</h2>
 <p class="small">This prototype does <b>not</b> use StackBlitz WebContainer and makes no production claim.
@@ -53,13 +105,13 @@ Before selling: licence in writing, or AMA own sandbox. No payment taken here.</
 </section>
 
 <section>
-<div class="card"><h2>Live Preview</h2><iframe id="preview" title="preview"></iframe>
+<div class="card" id="previewCard"><h2>Live Preview</h2><iframe id="preview" title="preview"></iframe>
 <div><button id="dlhtml">⬇ Download HTML</button><button id="dlzip">⬇ Download ZIP</button>
 <button id="publish" class="green">🚀 Publish Static Preview</button>
 <button id="save" class="alt">Save Project</button><button id="load" class="alt">Load Saved</button></div>
 <p class="small" id="pub"></p></div>
 
-<div class="card"><h2>Code Editor</h2>
+<div class="card" id="codeCard"><h2>Code Editor</h2>
 <div class="tabs"><button data-tab="html" class="on">HTML</button><button data-tab="css">CSS</button><button data-tab="js">JS</button></div>
 <textarea id="code" spellcheck="false"></textarea>
 <button id="apply">Apply Code → Preview</button></div>
@@ -82,11 +134,20 @@ Before selling: licence in writing, or AMA own sandbox. No payment taken here.</
 <footer class="card" style="text-align:center"><div class="ama" style="font-size:30px">AMA</div>
 <p class="small">Ask Morpheus Alliance · Prototype Dec 25, 2026 · bolt.diy concept credited MIT</p></footer></div>
 
+
+<div id="tourDim"></div><div id="tourRing"></div>
+<div id="tourCard" role="dialog" aria-label="Guided tour">
+<div id="tourProg">Step 1 of 9</div><div id="tourBarWrap"><div id="tourBar"></div></div>
+<h2 id="tourTitle"></h2><p id="tourText"></p>
+<button id="tourBack" class="alt">← Back</button>
+<button id="tourNext">Next →</button>
+<button id="tourSkip">Skip tour</button>
+</div>
 <script>
 let tpl='landing',tab='html';
 let P={html:'',css:'',js:''};
 const $=id=>document.getElementById(id);
-const models={google:'gemini-2.0-flash',openrouter:'openai/gpt-4o-mini',openai:'gpt-4o-mini',grok:'grok-2-latest',none:''};
+const models={google:'gemini-2.0-flash',openrouter:'openrouter/free',openai:'gpt-4o-mini',grok:'grok-2-latest',none:''};
 $('provider').onchange=e=>{$('model').value=models[e.target.value]};
 document.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{tpl=b.dataset.tpl;genLocal()});
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{P[tab]=$('code').value;tab=b.dataset.tab;
@@ -112,11 +173,88 @@ function genLocal(){
  P.js=`function book(){alert('Thank you! We will contact you soon.')}`;
  render();$('status').textContent='✅ Generated with AMA template engine ('+tpl+'). Edit code or download.';
 }
-function full(){return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AMA Website</title><style>${P.css}</style></head><body>${P.html}<script>${P.js}<\/script></body></html>`}
+function full(){return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AMA Website</title><style>${P.css}
+body{font-size:18px;line-height:1.55}h1{font-size:38px}h2{font-size:26px}
+button{min-height:56px;font-size:18px;padding:15px 20px}
+textarea,input,select{font-size:18px;padding:15px}
+#tourBtn{font-size:26px;padding:20px 34px;width:min(560px,94vw)}
+.steps123{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px auto 4px;max-width:900px}
+.steps123 span{background:#ffffff18;border:2px solid #f5c54288;border-radius:999px;padding:12px 18px;font-weight:900;font-size:18px}
+.sub{font-size:19px}.small{font-size:16px}
+
+/* User-friendly light high-contrast (Master Paul Dec25) */
+body{background:#fff8e6;color:#161616}
+header{background:linear-gradient(135deg,#fff3c4,#d9f5e3);color:#161616}
+.ama{color:#8a5a00}h1,h2,h3{color:#111}.sub{color:#222}
+.steps123 span{background:#fff;color:#111;border-color:#1f9d63}
+.card{background:#fff;border:2px solid #d8c98a;color:#161616;box-shadow:0 4px 18px #0001}
+textarea,input,select{background:#fff;color:#111;border:2px solid #777}
+button{background:#f5c542;color:#111}button.alt{background:#1d4ed8;color:#fff}button.green,#tourBtn,#tourNext{background:#067a3d;color:#fff}
+.tpl button,.tabs button{background:#eef4ff;color:#111;border:2px solid #1d4ed8}
+.tabs button.on{background:#f5c542;color:#111}
+.small{color:#333}.warn{background:#fff3c4;color:#111;border-color:#b45309}
+a{color:#0645ad;font-weight:800}#status{color:#067a3d}
+#tourCard{background:#fff;color:#111}#tourCard p{color:#222}#tourProg{color:#8a5a00}
+#tourSkip{background:#fff;color:#333;border:2px solid #777}
+.kbar{background:#ddd}
+footer.card{background:#fff}
+html,body{overflow-x:hidden}img{max-width:100%}#tourBtn{max-width:94vw}</style></head><body>${P.html}<script>${P.js}<\/script></body></html>`}
 function render(){$('code').value=P[tab];$('preview').srcdoc=full()}
 $('apply').onclick=()=>{P[tab]=$('code').value;render();$('status').textContent='✅ Code applied to preview.'};
+
+// ===== OpenRouter K1/K2/K3 rotation (counts only stored, keys never) =====
+function orUsage(){let today=new Date().toISOString().slice(0,10),u=null;
+ try{u=JSON.parse(localStorage.getItem('ama-or-usage')||'null')}catch(e){}
+ if(!u||u.date!==today)u={date:today,k:[{req:0,tok:0},{req:0,tok:0},{req:0,tok:0}]};
+ return u}
+function orSave(u){localStorage.setItem('ama-or-usage',JSON.stringify(u));orBars()}
+function orCaps(){return{req:Math.max(1,parseInt($('capReq').value)||900),tok:Math.max(0,parseInt($('capTok').value)||0)}}
+function orKeys(){let ks=[$('keyK1').value.trim(),$('keyK2').value.trim(),$('keyK3').value.trim()];
+ if(!ks.some(Boolean)&&$('key').value.trim())ks[0]=$('key').value.trim();return ks}
+function pickKey(usage,caps,present){for(let i=0;i<3;i++){if(!present[i])continue;
+ if(usage.k[i].req>=caps.req)continue;if(caps.tok&&usage.k[i].tok>=caps.tok)continue;return i}return -1}
+window.__amaRotate={pickKey,orUsage,orCaps};
+function orBars(){let u=orUsage(),c=orCaps(),ks=orKeys();
+ $('kUsage').innerHTML=[0,1,2].map(i=>{let pct=Math.min(100,u.k[i].req/c.req*100);
+  return `<p class="small"><b>K${i+1}</b> ${ks[i]?'key entered ••••'+ks[i].slice(-4):'no key'} — ${u.k[i].req} / ${c.req} requests today · ${u.k[i].tok.toLocaleString()} tokens</p><div class="kbar"><i style="width:${pct}%;background:${pct>=100?'#e33':pct>=80?'#f5c542':'#1f9d63'}"></i></div>`}).join('')}
+['keyK1','keyK2','keyK3','capReq','capTok'].forEach(id=>$(id).addEventListener('input',orBars));
+$('resetUsage').onclick=()=>{localStorage.removeItem('ama-or-usage');orBars();$('rotState').textContent='Counters reset for today (UTC). Keys unchanged, still session only.'};
+orBars();
+
+async function genOpenRouter(model){
+ const sys='Return ONLY a complete single-file HTML website, inline CSS/JS, no markdown fences. AMA on its own line if branding fits.';
+ const user=$('prompt').value+' Template: '+tpl;
+ let u=orUsage(),caps=orCaps(),ks=orKeys();
+ if(!ks.some(Boolean)){$('status').textContent='No OpenRouter key in K1/K2/K3 — template version shown.';return genLocal()}
+ for(let attempt=0;attempt<3;attempt++){
+  let i=pickKey(u,caps,ks.map(Boolean));
+  if(i<0){genLocal();$('status').textContent='🛑 All OpenRouter keys at daily cap ('+caps.req+'/key). Stopped to protect keys. Resets midnight UTC. Template version shown.';
+   $('rotState').textContent='All K1/K2/K3 at cap today. Wait for UTC reset or raise cap (max safe 900, provider cap 1,000).';return}
+  $('status').textContent='⏳ OpenRouter K'+(i+1)+' ('+(u.k[i].req+1)+'/'+caps.req+' today)…';
+  u.k[i].req++;orSave(u); // failed attempts count too
+  try{
+   let r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+ks[i]},
+    body:JSON.stringify({model: model||'openrouter/free',messages:[{role:'system',content:sys},{role:'user',content:user}]})});
+   let j=await r.json();
+   if(r.status===429){u.k[i].req=Math.max(u.k[i].req,caps.req);orSave(u);
+    $('rotState').textContent='K'+(i+1)+' hit 429 — marked at cap, rotating to next key.';continue}
+   let text=j.choices?.[0]?.message?.content||'';
+   if(j.usage?.total_tokens){u.k[i].tok+=j.usage.total_tokens;orSave(u)}
+   text=text.replace(/^```html?/,'').replace(/```$/,'').trim();
+   if(!text.includes('<'))throw new Error((j.error?.message||text||'empty reply').slice(0,200));
+   P={html:text,css:'/* AI single-file site */',js:'// AI single-file site'};tab='html';
+   $('code').value=P.html;$('preview').srcdoc=text;
+   $('status').textContent='✅ Generated with OpenRouter K'+(i+1)+' — '+u.k[i].req+'/'+caps.req+' today. Key not stored.';
+   $('rotState').textContent='Last used K'+(i+1)+'. Next Generate starts at first key under cap.';return;
+  }catch(e){$('rotState').textContent='K'+(i+1)+' failed ('+e.message+') — rotating.';continue}
+ }
+ genLocal();$('status').textContent='⚠️ All OpenRouter keys failed/at cap. Template version shown.';
+}
 async function genAI(){
- const prov=$('provider').value,key=$('key').value.trim(),model=$('model').value.trim();
+ const prov=$('provider').value,model=$('model').value.trim();
+ if(prov==='openrouter')return genOpenRouter(model);
+ const key=$('key').value.trim();
  if(prov==='none'||!key)return genLocal();
  $('status').textContent='⏳ Asking '+prov+' with your key…';
  const sys='Return ONLY a complete single-file HTML website, inline CSS/JS, no markdown fences. AMA on its own line if branding fits.';
@@ -167,5 +305,43 @@ $('save').onclick=()=>{P[tab]=$('code').value;localStorage.setItem('ama-web-buil
  $('status').textContent='✅ Project saved in this browser (no key saved).'};
 $('load').onclick=()=>{let s=localStorage.getItem('ama-web-builder-project');if(!s){$('status').textContent='No saved project yet.';return}
  let j=JSON.parse(s);P=j.P;tpl=j.tpl;$('prompt').value=j.prompt;render();$('status').textContent='✅ Saved project loaded.'};
+
+// ===== Guided TOUR (Master Paul Dec25) — button only, never forced =====
+const tourSteps=[
+ {sel:'#prompt',t:'1. Tell it your website',x:'Type what you want here. Plain words. Example: “A bakery in Vancouver, gold and black, menu and booking button.”'},
+ {sel:'.tpl',t:'2. Pick a template',x:'Tap one: Landing, Shop, Portfolio, or Numereiki Module. This picks the style of your website.'},
+ {sel:'#byokCard',t:'3. Key is optional',x:'No key? No problem — free template engine works. If you have an AI key (Google, OpenRouter, OpenAI, Grok), paste it here. It stays masked, this session only, never stored. OpenRouter: paste 3 keys K1 K2 K3 — builder rotates K1 to K2 to K3, safe cap 900 requests/day each (2,700 total), under the 1,000/day free-model cap for $10+ accounts. Bars show usage. All at cap = stop, plain message.'},
+ {sel:'#gen',t:'4. Tap Generate',x:'Tap the green Generate Website button. Your website is made for you, right away.'},
+ {sel:'#previewCard',t:'5. See your website',x:'This is the live preview. This is exactly what your website looks like. Check it on phone and computer size.'},
+ {sel:'#codeCard',t:'6. Change words, then Apply',x:'Want different words or colours? Edit the code here — HTML, CSS, JS tabs — then tap Apply Code. Preview updates at once.'},
+ {sel:'#dlzip',t:'7. Download your website',x:'Tap Download ZIP to keep your website files. Download HTML gives one single file. It is yours to host anywhere.'},
+ {sel:'#publish',t:'8. Publish preview',x:'Tap Publish to open your website in a new tab and share the preview. For a permanent link, ask Jarvis to deploy it.'},
+ {sel:'#save',t:'9. Save your work',x:'Tap Save Project to keep it in this browser. Load Saved brings it back. Your key is never saved. Tour done — now build! 🎉'}
+];
+let tourI=-1;
+function tourShow(i){
+ tourI=i;const st=tourSteps[i],el=document.querySelector(st.sel);
+ $('tourDim').style.display='block';$('tourCard').style.display='block';
+ $('tourProg').textContent='Step '+(i+1)+' of 9';
+ $('tourBar').style.width=((i+1)/9*100)+'%';
+ $('tourTitle').textContent=st.t;$('tourText').textContent=st.x;
+ $('tourBack').style.display=i===0?'none':'inline-block';
+ $('tourNext').textContent=i===8?'✅ Finish':'Next →';
+ el.scrollIntoView({behavior:'smooth',block:'center'});
+ setTimeout(()=>{const r=el.getBoundingClientRect(),ring=$('tourRing');
+  ring.style.display='block';
+  ring.style.left=(r.left+window.scrollX-6)+'px';ring.style.top=(r.top+window.scrollY-6)+'px';
+  ring.style.width=(r.width+12)+'px';ring.style.height=(Math.min(r.height,420)+12)+'px';
+ },420);
+}
+function tourEnd(){$('tourDim').style.display='none';$('tourCard').style.display='none';$('tourRing').style.display='none';tourI=-1;
+ $('status').textContent='✅ Tour finished. Type your website idea and tap Generate!';window.scrollTo({top:0,behavior:'smooth'})}
+$('tourBtn').onclick=()=>tourShow(0);
+$('tourNext').onclick=()=>tourI>=8?tourEnd():tourShow(tourI+1);
+$('tourBack').onclick=()=>{if(tourI>0)tourShow(tourI-1)};
+$('tourSkip').onclick=tourEnd;
+document.addEventListener('keydown',e=>{if(tourI<0)return;
+ if(e.key==='Escape')tourEnd();if(e.key==='ArrowRight')$('tourNext').click();if(e.key==='ArrowLeft')$('tourBack').click()});
+window.addEventListener('resize',()=>{if(tourI>=0)tourShow(tourI)});
 genLocal();
 </script></body></html>
