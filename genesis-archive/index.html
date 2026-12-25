@@ -20,6 +20,7 @@ main{max-width:1280px;margin:auto;padding:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:18px}
 .card{background:#1a1409;border:1px solid #6b5518;border-radius:16px;overflow:hidden;cursor:pointer}
 .card:hover{border-color:#d4af37}
+.webthumb{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:84px;background:linear-gradient(145deg,#241a08,#6b5518);color:#ffd95e}
 .thumb{aspect-ratio:1;background-size:800% 800%;background-repeat:no-repeat;background-color:#111}
 .meta{padding:12px}.meta h3{margin:0 0 8px;font-size:19px;line-height:1.3;color:#ffe9a8;word-break:break-word}
 .meta p{margin:4px 0;font-size:16px;color:#e8d9ae}
@@ -40,17 +41,17 @@ footer{text-align:center;padding:30px;font-size:19px}
 <header>
 <p class="ama">AMA</p>
 <h1>Genesis Archive</h1>
-<p class="sub">Every finished video, PDF and image made since Jarvis-27 genesis — <b>September 25, 2026</b>.<br>
+<p class="sub">Every finished <b>website</b>, video, PDF and image made since Jarvis-27 genesis — <b>September 25, 2026</b>.<br>
 Search it. Filter it. Tap any card.</p>
 <div class="stats" id="stats"></div>
 </header>
 <div class="controls"><div class="row">
 <input id="q" type="search" placeholder="Search title, project, file…" aria-label="Search">
-<select id="cat" aria-label="Category"><option value="">All categories</option><option>Videos</option><option>PDFs</option><option>Images</option></select>
+<select id="cat" aria-label="Category"><option value="">All categories</option><option>Websites</option><option>Videos</option><option>PDFs</option><option>Images</option></select>
 <select id="proj" aria-label="Project"><option value="">All projects</option></select>
 </div></div>
 <main>
-<p class="note"><b>Tap any card — it opens.</b> Videos play, images open full size, PDFs open.
+<p class="note"><b>Tap any card — it opens.</b> Websites open live, videos play, images open full size, PDFs open.
 Every card also has a Download link. Large videos stream in parts so they play on phone.
 Production frames, screenshots, clone assets and private/sensitive files were excluded and counted in the inventory.</p>
 <p id="count" style="font-size:21px"></p>
@@ -90,10 +91,12 @@ function filtered(){const s=q.value.toLowerCase();
 function render(reset){if(reset){shown=0;grid.innerHTML=''}
  const f=filtered();document.getElementById('count').textContent=f.length+' items';
  f.slice(shown,shown+PAGE).forEach(c=>{const d=document.createElement('article');d.className='card';
-  d.innerHTML=`<div class="thumb" style="${thumb(c)}"></div><div class="meta">
-  <span class="badge">${c.cat.slice(0,-1)}</span>
-  <span class="badge ${c.hosted?'hosted':'local'}">Opens direct</span>
-  <h3>${c.title}</h3><p>${c.date} · ${fmt(c.bytes)}</p><p>${c.project}</p><p><a href="${c.direct}" target="_blank" onclick="event.stopPropagation()">Open direct URL</a> · <a href="${c.direct}" download onclick="event.stopPropagation()">Download</a></p></div>`;
+  const dims=c.cat==='Videos'&&c.w?`<p>${c.w}x${c.h} · ${c.ratio} ${c.orientation}${c.language?' · '+c.language:''}</p>`:'';
+  const note=c.note?`<p>${c.note}</p>`:'';
+  d.innerHTML=`${c.cat==='Websites'?'<div class="webthumb">🌐</div>':`<div class="thumb" style="${thumb(c)}"></div>`}<div class="meta">
+  <span class="badge">${c.cat==='Websites'?'Website':c.cat.slice(0,-1)}</span>
+  <span class="badge hosted">Opens direct</span>
+  <h3>${c.title}</h3><p>${c.date||'Live'}${c.bytes?' · '+fmt(c.bytes):''}</p>${dims}${note}<p>${c.project}</p><p><a href="${c.direct}" target="_blank" onclick="event.stopPropagation()">${c.cat==='Websites'?'Open website':'Open direct URL'}</a>${c.cat==='Websites'?'':' · <a href="'+c.direct+'" download onclick="event.stopPropagation()">Download</a>'}</p></div>`;
   d.onclick=()=>window.open(c.direct,'_blank');grid.appendChild(d)});
  shown+=PAGE;document.getElementById('more').style.display=shown>=f.length?'none':'inline-block'}
 function openDlg(c){const d=document.getElementById('dlg');
@@ -111,7 +114,7 @@ fetch('catalog.json').then(r=>r.json()).then(data=>{ALL=data;
  const by={};data.forEach(c=>by[c.cat]=(by[c.cat]||0)+1);
  document.getElementById('stats').innerHTML=
   `<div class="stat"><b>${data.length}</b>finished items</div>`+
-  Object.entries(by).map(([k,v])=>`<div class="stat"><b>${v}</b>${k}</div>`).join('')+
+  Object.entries(by).sort((a,b)=>(a[0]==='Websites'?-1:b[0]==='Websites'?1:0)).map(([k,v])=>`<div class="stat"><b>${v}</b>${k}</div>`).join('')+
   `<div class="stat"><b>${data.filter(c=>c.direct).length}</b>direct URLs</div>`;
  [...new Set(data.map(c=>c.project))].sort().forEach(p=>{
   const o=document.createElement('option');o.textContent=p;proj.appendChild(o)});
