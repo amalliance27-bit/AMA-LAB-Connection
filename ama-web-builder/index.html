@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMA Web Builder — Prototype</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0b0b10;color:#fff}
+header{padding:22px;text-align:center;background:linear-gradient(135deg,#15101f,#0b2a1e)}
+.ama{font-size:44px;font-weight:900;letter-spacing:8px;color:#f5c542;line-height:1}
+h1{margin:8px 0 4px;font-size:30px}.sub{color:#d8d8e6;max-width:820px;margin:auto;line-height:1.5}
+.wrap{max-width:1280px;margin:auto;padding:16px;display:grid;grid-template-columns:400px 1fr;gap:16px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.card{background:#171722;border:1px solid #33334a;border-radius:16px;padding:16px;margin-bottom:16px}
+label{font-weight:800;display:block;margin:12px 0 6px}textarea,input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#0f0f16;color:#fff;font-size:16px}
+button{background:#f5c542;color:#111;border:0;padding:13px 16px;border-radius:11px;font-weight:900;cursor:pointer;margin:6px 4px 0 0;font-size:15px}
+button.alt{background:#26324d;color:#fff}button.green{background:#1f9d63;color:#fff}
+.tpl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tpl button{background:#222238;color:#fff;border:1px solid #f5c54255}
+.tabs button{background:#222238;color:#fff}.tabs button.on{background:#f5c542;color:#111}
+#code{height:300px;font-family:ui-monospace,monospace;font-size:13px}
+iframe{width:100%;height:620px;border:0;border-radius:14px;background:#fff}
+.small{color:#bdbdd0;font-size:14px;line-height:1.55}.warn{border-color:#f5c542;color:#ffe9a8}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.rooms{grid-template-columns:1fr}}
+.sponsor{text-align:center}.sponsor img{max-width:220px;max-height:130px;border-radius:12px;background:#fff;padding:8px}
+a{color:#f5c542}#status{font-weight:800;color:#8ef0b6;min-height:24px}
+</style></head><body>
+<header><div class="ama">AMA</div><h1>Web Builder</h1>
+<p class="sub"><b>Prototype.</b> Prompt → website. Edit code, preview live, download, publish static preview.<br>
+Concept remix of <a href="https://github.com/stackblitz-labs/bolt.diy">bolt.diy</a> (MIT, credited — not AMA original).</p></header>
+
+<div class="wrap"><section>
+<div class="card"><h2>1. Describe your website</h2>
+<label for="prompt">Prompt</label>
+<textarea id="prompt" rows="4">A Jamaican restaurant landing page, gold and green, menu, booking button</textarea>
+<label>Template</label><div class="tpl">
+<button data-tpl="landing">Landing</button><button data-tpl="shop">Shop</button>
+<button data-tpl="portfolio">Portfolio</button><button data-tpl="numereiki">Numereiki Module</button></div>
+<button id="gen" class="green">⚡ Generate Website</button>
+<p id="status"></p></div>
+
+<div class="card"><h2>2. Bring Your Own Key (optional)</h2>
+<p class="small">No key? Template engine works free. With key, AI writes the site.<br>
+<b>Keys stay in this browser session only. Masked. Never stored, never logged, never sent anywhere except the provider you pick.</b></p>
+<label>Provider</label><select id="provider">
+<option value="none">No key — AMA template engine</option>
+<option value="google">Google Gemini</option><option value="openrouter">OpenRouter</option>
+<option value="openai">OpenAI / ChatGPT</option><option value="grok">Grok / xAI</option></select>
+<label>Model</label><input id="model" value="">
+<label>API key</label><input id="key" type="password" autocomplete="off" placeholder="Paste key — masked">
+<button id="showkey" class="alt">Show / Hide key</button><button id="clearkey" class="alt">Clear key</button>
+<p class="small" id="keystate">Key: none entered.</p></div>
+
+<div class="card warn"><h2>Plain licence warning</h2>
+<p class="small">This prototype does <b>not</b> use StackBlitz WebContainer and makes no production claim.
+bolt.diy code is MIT, but WebContainer for-profit customer production needs a StackBlitz commercial licence.
+Before selling: licence in writing, or AMA own sandbox. No payment taken here.</p></div>
+</section>
+
+<section>
+<div class="card"><h2>Live Preview</h2><iframe id="preview" title="preview"></iframe>
+<div><button id="dlhtml">⬇ Download HTML</button><button id="dlzip">⬇ Download ZIP</button>
+<button id="publish" class="green">🚀 Publish Static Preview</button>
+<button id="save" class="alt">Save Project</button><button id="load" class="alt">Load Saved</button></div>
+<p class="small" id="pub"></p></div>
+
+<div class="card"><h2>Code Editor</h2>
+<div class="tabs"><button data-tab="html" class="on">HTML</button><button data-tab="css">CSS</button><button data-tab="js">JS</button></div>
+<textarea id="code" spellcheck="false"></textarea>
+<button id="apply">Apply Code → Preview</button></div>
+</section></div>
+
+<div class="wrap" style="grid-template-columns:1fr"><div class="rooms">
+<div class="card"><h2>Jarvis Room</h2><p class="small">Jarvis-27 builder-director. Tell Jarvis what to build next, AMA style: study, create, pass it on.</p>
+<button onclick="document.getElementById('prompt').focus();window.scrollTo({top:0,behavior:'smooth'})">Build with Jarvis</button></div>
+<div class="card"><h2>Muse Ads Room</h2><p class="small">We promote Muse. Your own personal agent to build, research, create and pass it on. Ask Morpheus Alliance.</p>
+<a href="https://amalliance27-bit.github.io/AMA-LAB-Connection/amalab/"><button>Meet Muse / AMALAB</button></a></div>
+</div>
+<div class="rooms">
+<div class="card sponsor"><h2>Our Sponsor</h2><img src="pu-logo.jpg" alt="Prophete Universal logo">
+<p><b>Prophete Universal</b><br>Tax · Home · Auto · Life Insurance<br>Protecting your family is our #1 priority<br>
+<a href="https://www.propheteuniversal.com">www.propheteuniversal.com</a> · (786) 877-7635</p></div>
+<div class="card sponsor"><h2>Our Sponsor</h2><img src="sfc-logo.jpg" alt="Shelby's Fine Cuisine logo">
+<p><b>Shelby's Fine Cuisine</b><br>“hmmm hmmm, Shelby taste so good”<br>Serving South Florida<br>
+<a href="https://shelbysfinecuisine.com">shelbysfinecuisine.com</a></p></div>
+</div>
+<footer class="card" style="text-align:center"><div class="ama" style="font-size:30px">AMA</div>
+<p class="small">Ask Morpheus Alliance · Prototype Dec 25, 2026 · bolt.diy concept credited MIT</p></footer></div>
+
+<script>
+let tpl='landing',tab='html';
+let P={html:'',css:'',js:''};
+const $=id=>document.getElementById(id);
+const models={google:'gemini-2.0-flash',openrouter:'openai/gpt-4o-mini',openai:'gpt-4o-mini',grok:'grok-2-latest',none:''};
+$('provider').onchange=e=>{$('model').value=models[e.target.value]};
+document.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{tpl=b.dataset.tpl;genLocal()});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{P[tab]=$('code').value;tab=b.dataset.tab;
+ document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));$('code').value=P[tab]});
+$('showkey').onclick=()=>{$('key').type=$('key').type==='password'?'text':'password'};
+$('clearkey').onclick=()=>{$('key').value='';keyState()};
+$('key').oninput=keyState;
+function keyState(){$('keystate').textContent=$('key').value?('Key entered: ••••'+$('key').value.slice(-4)+' (session only, not stored)'):'Key: none entered.'}
+function titleFrom(p){let m=p.match(/(?:for|called|named)\s+([A-Z][\w &']{2,30})/);return m?m[1].trim():(tpl==='shop'?'AMA Shop':tpl==='portfolio'?'My Portfolio':tpl==='numereiki'?'AMA Numereiki':'My Business')}
+function genLocal(){
+ const p=$('prompt').value.trim()||'A beautiful business website',t=titleFrom(p);
+ const gold=p.toLowerCase().includes('gold')||tpl==='numereiki';
+ const accent=gold?'#f5c542':'#1f9d63';
+ let cards='';
+ if(tpl==='shop')cards=['Product One — $25','Product Two — $40','Product Three — $60'].map(x=>`<div class="c"><h3>${x}</h3><button>Buy Now</button></div>`).join('');
+ else if(tpl==='portfolio')cards=['Project One','Project Two','Project Three'].map(x=>`<div class="c"><h3>${x}</h3><p>Work that speaks.</p></div>`).join('');
+ else if(tpl==='numereiki')cards=['<div class="c"><h3>Remote or in person?</h3><p>Remote Reiki leads. Name · Birthdate · Session date.</p></div>',
+  '<div class="c"><h3>Who Am I?</h3><p>Life Path. How Am I? Attitude. Where Am I? Period.</p></div>',
+  '<div class="c"><h3>Book Counsel Session</h3><p>Fine tune what? Consent first.</p></div>'].join('');
+ else cards=['What We Do','Why Choose Us','Book Today'].map(x=>`<div class="c"><h3>${x}</h3><p>${p}</p></div>`).join('');
+ P.html=`<header><div class="ama">AMA</div><h1>${t}</h1><p>${p}</p><button onclick="book()">Book / Contact</button></header><main>${cards}</main><footer>Built with AMA Web Builder</footer>`;
+ P.css=`body{margin:0;font-family:system-ui;background:#0d0d14;color:#fff;text-align:center}header{padding:60px 20px;background:linear-gradient(135deg,#171126,#07301f)}.ama{color:${accent};font-size:34px;font-weight:900;letter-spacing:7px}h1{font-size:46px}button{background:${accent};border:0;padding:13px 22px;border-radius:10px;font-weight:900;cursor:pointer}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:24px;max-width:1000px;margin:auto}.c{background:#1a1a28;padding:24px;border-radius:16px;border:1px solid #ffffff22}footer{padding:24px;color:#bbb}`;
+ P.js=`function book(){alert('Thank you! We will contact you soon.')}`;
+ render();$('status').textContent='✅ Generated with AMA template engine ('+tpl+'). Edit code or download.';
+}
+function full(){return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AMA Website</title><style>${P.css}</style></head><body>${P.html}<script>${P.js}<\/script></body></html>`}
+function render(){$('code').value=P[tab];$('preview').srcdoc=full()}
+$('apply').onclick=()=>{P[tab]=$('code').value;render();$('status').textContent='✅ Code applied to preview.'};
+async function genAI(){
+ const prov=$('provider').value,key=$('key').value.trim(),model=$('model').value.trim();
+ if(prov==='none'||!key)return genLocal();
+ $('status').textContent='⏳ Asking '+prov+' with your key…';
+ const sys='Return ONLY a complete single-file HTML website, inline CSS/JS, no markdown fences. AMA on its own line if branding fits.';
+ const user=$('prompt').value+' Template: '+tpl;
+ try{
+  let text='';
+  if(prov==='google'){
+   let r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`,
+    {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:sys+'\n'+user}]}]})});
+   let j=await r.json();text=j.candidates?.[0]?.content?.parts?.map(x=>x.text).join('')||JSON.stringify(j).slice(0,300);
+  }else{
+   const url={openrouter:'https://openrouter.ai/api/v1/chat/completions',openai:'https://api.openai.com/v1/chat/completions',grok:'https://api.x.ai/v1/chat/completions'}[prov];
+   let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+    body:JSON.stringify({model,messages:[{role:'system',content:sys},{role:'user',content:user}]})});
+   let j=await r.json();text=j.choices?.[0]?.message?.content||JSON.stringify(j).slice(0,300);
+  }
+  text=text.replace(/^```html?/,'').replace(/```$/,'').trim();
+  if(!text.includes('<'))throw new Error(text.slice(0,200));
+  P={html:text,css:'/* AI single-file site: CSS is inside HTML */',js:'// AI single-file site'};
+  tab='html';$('code').value=P.html;$('preview').srcdoc=text;
+  $('status').textContent='✅ Generated with your '+prov+' key. Key not stored.';
+ }catch(e){$('status').textContent='⚠️ AI call failed ('+e.message+'). Template version shown instead.';genLocal()}
+}
+$('gen').onclick=genAI;
+function dl(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('dlhtml').onclick=()=>{P[tab]=$('code').value;dl('ama-website.html',new Blob([full()],{type:'text/html'}));$('status').textContent='✅ HTML downloaded.'};
+// minimal stored ZIP writer (no compression)
+function crc32(buf){let t=crc32.t;if(!t){t=crc32.t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}let c=0xFFFFFFFF;for(let i=0;i<buf.length;i++)c=t[(c^buf[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zip(files){let enc=new TextEncoder(),parts=[],central=[],off=0;
+ for(let [name,data] of files){let nb=enc.encode(name),db=typeof data==='string'?enc.encode(data):data,crc=crc32(db);
+  let h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,crc,true);
+  h.setUint32(18,db.length,true);h.setUint32(22,db.length,true);h.setUint16(26,nb.length,true);
+  parts.push(new Uint8Array(h.buffer),nb,db);
+  let c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);
+  c.setUint32(16,crc,true);c.setUint32(20,db.length,true);c.setUint32(24,db.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+  central.push(new Uint8Array(c.buffer),nb);off+=30+nb.length+db.length}
+ let cd=central.reduce((s,x)=>s+x.length,0),e=new DataView(new ArrayBuffer(22));
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);
+ e.setUint32(12,cd,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...central,new Uint8Array(e.buffer)],{type:'application/zip'})}
+$('dlzip').onclick=()=>{P[tab]=$('code').value;
+ dl('ama-website.zip',zip([['index.html',full()],['style.css',P.css],['script.js',P.js],['README.txt','Built with AMA Web Builder prototype. Open index.html.']]));
+ $('status').textContent='✅ ZIP downloaded (index.html + style.css + script.js).'};
+$('publish').onclick=()=>{P[tab]=$('code').value;let u=URL.createObjectURL(new Blob([full()],{type:'text/html'}));
+ window.open(u,'_blank');$('pub').innerHTML='🚀 Static preview published in new tab (this session). Permanent publish: download ZIP, host anywhere, or ask Jarvis to deploy to GitHub Pages.';
+ $('status').textContent='✅ Static preview opened.'};
+$('save').onclick=()=>{P[tab]=$('code').value;localStorage.setItem('ama-web-builder-project',JSON.stringify({P,tpl,prompt:$('prompt').value}));
+ $('status').textContent='✅ Project saved in this browser (no key saved).'};
+$('load').onclick=()=>{let s=localStorage.getItem('ama-web-builder-project');if(!s){$('status').textContent='No saved project yet.';return}
+ let j=JSON.parse(s);P=j.P;tpl=j.tpl;$('prompt').value=j.prompt;render();$('status').textContent='✅ Saved project loaded.'};
+genLocal();
+</script></body></html>
