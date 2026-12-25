@@ -57,10 +57,18 @@ a{color:#0645ad;font-weight:800}#status{color:#067a3d}
 #tourSkip{background:#fff;color:#333;border:2px solid #777}
 .kbar{background:#ddd}
 footer.card{background:#fff}
-html,body{overflow-x:hidden}img{max-width:100%}#tourBtn{max-width:94vw}</style></head><body>
+html,body{overflow-x:hidden}img{max-width:100%}#tourBtn{max-width:94vw}
+/* Clean simple layout (Master Paul Dec25) */
+body{background:#ffffff;color:#111}header{background:#fff;border-bottom:1px solid #eee;padding:28px 16px 20px}
+.wrap{max-width:1100px;gap:20px;padding:20px 16px}.card{border:1px solid #e5e5e5;border-radius:18px;box-shadow:none;padding:20px}
+.steps123 span{border:1px solid #ddd;font-size:16px;padding:9px 14px}
+details.card summary{font-size:20px;font-weight:900;cursor:pointer;padding:4px 0}details.card[open] summary{margin-bottom:12px}
+.tpl button{min-height:52px}#gen{width:100%;font-size:20px;padding:17px}
+iframe{height:560px;border:1px solid #eee}.small{color:#444}
+</style></head><body>
 <header><div class="ama">AMA</div><h1>Web Builder</h1>
 <div class="steps123"><span>1️⃣ Type your idea</span><span>2️⃣ Tap Generate</span><span>3️⃣ Download / Publish</span></div>
-<p class="sub"><b>Easy.</b> No key needed. Make your website in minutes.<br>
+<p class="sub">Type your idea. Tap Generate. Done.<br>
 <button id="tourBtn" aria-label="Start guided tour">▶ TOUR — Pandora Voice Guide</button><br><br>Concept remix of <a href="https://github.com/stackblitz-labs/bolt.diy">bolt.diy</a> (MIT, credited — not AMA original).</p></header>
 
 <div class="wrap"><section>
@@ -73,7 +81,7 @@ html,body{overflow-x:hidden}img{max-width:100%}#tourBtn{max-width:94vw}</style><
 <button id="gen" class="green">⚡ Generate Website</button>
 <p id="status"></p></div>
 
-<div class="card" id="byokCard"><h2>2. Bring Your Own Key (optional)</h2>
+<details class="card" id="byokCard"><summary>2. AI key (optional)</summary>
 <p class="small">No key? Template engine works free. With key, AI writes the site.<br>
 <b>Keys stay in this browser session only. Masked. Never stored, never logged, never sent anywhere except the provider you pick.</b></p>
 <label>Provider</label><select id="provider">
@@ -96,12 +104,11 @@ html,body{overflow-x:hidden}img{max-width:100%}#tourBtn{max-width:94vw}</style><
 <p class="small" id="rotState">Rotation: paste K1/K2/K3, pick OpenRouter, Generate. Keys masked, session only, never stored or logged. Only usage counts are saved.</p>
 <button id="resetUsage" class="alt">Reset today counters</button>
 </div>
-</div>
-
-<div class="card warn"><h2>Plain licence warning</h2>
+</details>
+<details class="card warn"><summary>Licence note</summary>
 <p class="small">This prototype does <b>not</b> use StackBlitz WebContainer and makes no production claim.
 bolt.diy code is MIT, but WebContainer for-profit customer production needs a StackBlitz commercial licence.
-Before selling: licence in writing, or AMA own sandbox. No payment taken here.</p></div>
+Before selling: licence in writing, or AMA own sandbox. No payment taken here.</p></details>
 </section>
 
 <section>
@@ -111,10 +118,10 @@ Before selling: licence in writing, or AMA own sandbox. No payment taken here.</
 <button id="save" class="alt">Save Project</button><button id="load" class="alt">Load Saved</button></div>
 <p class="small" id="pub"></p></div>
 
-<div class="card" id="codeCard"><h2>Code Editor</h2>
+<details class="card" id="codeCard"><summary>Code editor (advanced)</summary>
 <div class="tabs"><button data-tab="html" class="on">HTML</button><button data-tab="css">CSS</button><button data-tab="js">JS</button></div>
 <textarea id="code" spellcheck="false"></textarea>
-<button id="apply">Apply Code → Preview</button></div>
+<button id="apply">Apply Code → Preview</button></details>
 </section></div>
 
 <div class="wrap" style="grid-template-columns:1fr"><div class="rooms">
@@ -203,7 +210,15 @@ a{color:#0645ad;font-weight:800}#status{color:#067a3d}
 #tourSkip{background:#fff;color:#333;border:2px solid #777}
 .kbar{background:#ddd}
 footer.card{background:#fff}
-html,body{overflow-x:hidden}img{max-width:100%}#tourBtn{max-width:94vw}</style></head><body>${P.html}<script>${P.js}<\/script></body></html>`}
+html,body{overflow-x:hidden}img{max-width:100%}#tourBtn{max-width:94vw}
+/* Clean simple layout (Master Paul Dec25) */
+body{background:#ffffff;color:#111}header{background:#fff;border-bottom:1px solid #eee;padding:28px 16px 20px}
+.wrap{max-width:1100px;gap:20px;padding:20px 16px}.card{border:1px solid #e5e5e5;border-radius:18px;box-shadow:none;padding:20px}
+.steps123 span{border:1px solid #ddd;font-size:16px;padding:9px 14px}
+details.card summary{font-size:20px;font-weight:900;cursor:pointer;padding:4px 0}details.card[open] summary{margin-bottom:12px}
+.tpl button{min-height:52px}#gen{width:100%;font-size:20px;padding:17px}
+iframe{height:560px;border:1px solid #eee}.small{color:#444}
+</style></head><body>${P.html}<script>${P.js}<\/script></body></html>`}
 function render(){$('code').value=P[tab];$('preview').srcdoc=full()}
 $('apply').onclick=()=>{P[tab]=$('code').value;render();$('status').textContent='✅ Code applied to preview.'};
 
@@ -327,7 +342,7 @@ let tourI=-1;
 let tourMuted=false,tourPaused=false;
 function tourPlay(i){const a=$('tourAudio');a.src='tour-audio/step-'+(i+1)+'.mp3';a.muted=tourMuted;tourPaused=false;$('tourPause').textContent='⏸ Pause';a.play().catch(()=>{$('tourVoice').textContent='🎙️ Pandora voice · tap Replay if sound blocked'})}
 function tourShow(i,keepAudio){
- tourI=i;if(!keepAudio)tourPlay(i);const st=tourSteps[i],el=document.querySelector(st.sel);
+ tourI=i;if(!keepAudio)tourPlay(i);const det=el.closest('details');if(det)det.open=true;if(el.tagName==='DETAILS')el.open=true;const st=tourSteps[i],el=document.querySelector(st.sel);
  $('tourDim').style.display='block';$('tourCard').style.display='block';
  $('tourProg').textContent='Step '+(i+1)+' of 9';
  $('tourBar').style.width=((i+1)/9*100)+'%';
