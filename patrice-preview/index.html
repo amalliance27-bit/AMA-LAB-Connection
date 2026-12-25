@@ -1,100 +1,791 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Patrice Jefferson — Soulignment — PRIVATE PREVIEW</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>My Soulignment — Patrice Jefferson</title>
+<meta name="description" content="My Soulignment by Patrice Jefferson — mobile wellness practice, by appointment. Healing sessions, aromatherapy and Reiki for your mind, body &amp; soul.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#ffffff;color:#111111;font-size:20px;line-height:1.75}
-.ama{background:#111111;color:#ffd700;text-align:center;padding:18px 12px 6px;font-size:44px;font-weight:900;letter-spacing:6px}
-.ama-sub{background:#111111;color:#ffffff;text-align:center;padding:0 12px 16px;font-size:19px}
-.preview{background:#fff3cd;color:#111111;border-bottom:4px solid #111111;text-align:center;font-weight:900;padding:14px;font-size:20px}
-.wrap{max-width:980px;margin:auto;padding:24px 20px 70px}
-.hero{text-align:center;padding:34px 16px;border:4px solid #4b0082;border-radius:24px;background:radial-gradient(circle at 50% 0%,#ffffff 0%,#f3eaff 62%);box-shadow:0 14px 36px rgba(0,0,0,.14)}
-.mark{width:150px;height:150px;margin:auto;border-radius:50%;background:#4b0082;color:#fff;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;white-space:nowrap;letter-spacing:1px;box-shadow:0 10px 28px rgba(0,0,0,.28);border:6px solid #c9a227}
-h1{font-size:46px;line-height:1.2;margin:18px 0 6px}h2{border-bottom:5px solid #c9a227;padding-bottom:8px;font-size:34px;line-height:1.3;margin:44px 0 12px;color:#4b0082}
-h3{font-size:25px;margin:0 0 8px}.big{font-size:23px}
-button,.btn{display:inline-block;background:#4b0082;color:#ffffff;border:3px solid #111;border-radius:16px;padding:16px 26px;font-size:22px;font-weight:900;cursor:pointer;text-decoration:none;margin:8px 6px}
-button[aria-pressed="true"]{background:#111;color:#ffd700}
-.card{border:3px solid #111;border-radius:18px;padding:22px;margin:16px 0;background:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.grid .card{margin:0}a{color:#0033aa;font-weight:700}
-.sponsor{text-align:center}.sponsor img{max-width:320px;width:80%;height:auto;border-radius:12px}
-footer{background:#111;color:#fff;text-align:center;padding:28px 16px;font-size:18px}
-.hero{transform-style:preserve-3d;will-change:transform;transition:transform .25s ease}
-.mark{transform:translateZ(38px)}
-.card{box-shadow:0 8px 22px rgba(0,0,0,.10);transition:transform .25s ease,box-shadow .25s ease}
-.card:hover{transform:translateY(-4px) rotateX(1.5deg);box-shadow:0 16px 34px rgba(0,0,0,.16)}
-@media(prefers-reduced-motion:reduce){.hero,.card{transition:none}.card:hover{transform:none}}
-@media(max-width:560px){body{font-size:19px}h1{font-size:36px}h2{font-size:29px}.ama{font-size:36px}}
-</style></head><body>
-<div class="ama">AMA</div><div class="ama-sub">Ask Morpheus Alliance</div><div style="background:#111;color:#ffd700;text-align:center;padding:0 12px 14px;font-size:16px;letter-spacing:2px">ENLIGHTEN · EMPOWER · EDUCATE · ENTERTAIN</div>
-<div class="preview">PRIVATE PREVIEW — NOT SENT TO PATRICE · For Master Paul review only · No prices or contact published</div>
-<main class="wrap">
-<section class="hero"><div class="mark" aria-hidden="true">PJ ∞</div>
-<h1>Patrice Jefferson</h1><p class="big"><strong>Soulignment</strong></p>
-<p>Soulignment counsel with Patrice — purple and gold, the infinity path. A calm, clear space to align soul, timing and next step.</p><p><strong>Life Path 11/2 · VIA 6</strong></p>
-<button id="tour" type="button">▶ TOUR — Listen in English</button>
-<button id="asmr" type="button" aria-pressed="false">🔔 ASMR Chime — Tap to Enter</button>
-<p id="tour-status" aria-live="polite">Tour voice: Melissa, Jamaican English.</p>
-<audio id="tour-audio" src="tour.mp3" preload="metadata"></audio></section>
-
-<h2>Services</h2><div class="card"><h3>Soulignment Counsel Session</h3><p>A one-to-one counsel session bringing your numbers and your timing together, so you can prepare with clarity.</p></div><div class="card"><h3>Numereiki with Patrice</h3><p>Reiki plus numerology in one module — practitioner, client, calendar and union timing, remote first or in person.</p></div>
-<p><em>Contact and booking details will be added only with Patrice's own confirmed information. Nothing has been invented here.</em></p>
-
-<h2>AMA Numereiki Module</h2>
-<div class="card"><h3>First: remote or in person?</h3>
-<p>Numereiki joins Reiki with numerology — a <strong>counsel session</strong>, easy and clear, to help you prepare.</p>
-<button type="button" class="mode" aria-pressed="false">Remote session</button>
-<button type="button" class="mode" aria-pressed="false">In-person session</button>
-<p id="mode-status" aria-live="polite">Choose one to begin.</p></div>
-<div class="grid">
-<div class="card"><h3>Who am I?</h3><p>Life Path 11/2 — your core direction and gift.</p></div>
-<div class="card"><h3>How am I?</h3><p>Attitude and personal timing — how you meet the day.</p></div>
-<div class="card"><h3>Where am I?</h3><p>Your period cycle — the season of life you are in.</p></div>
-<div class="card"><h3>How do I grow?</h3><p>VIA 6 — your growth direction and next step.</p></div>
-</div>
-<div class="card"><h3>Your counsel session</h3>
-<p>Genesis (birth day) · Life Path · Attitude · universal and personal timing, brought together on your session day. Remote Reiki is track one. Chakra support is guidance only, never a medical claim.</p>
-<a class="btn" href="https://amalliance27-bit.github.io/AMA-LAB-Connection/numereiki/">Open the AMA Numereiki module</a></div>
-
-<h2>Free AMA Guides — PDF</h2>
-<div class="grid">
-<div class="card"><h3>Numerology</h3><a href="https://amalliance27-bit.github.io/AMA-LAB-Connection/free-downloads/AMA-Numerology-Free-Guide.pdf">Download free Numerology PDF</a></div>
-<div class="card"><h3>Reiki</h3><a href="https://amalliance27-bit.github.io/AMA-LAB-Connection/free-downloads/AMA-Reiki-Free-Guide.pdf">Download free Reiki PDF</a></div>
-<div class="card"><h3>Numereiki</h3><a href="https://amalliance27-bit.github.io/AMA-LAB-Connection/free-downloads/AMA-Numereiki-Free-Guide.pdf">Download free Numereiki PDF</a></div>
-</div>
-
-<h2>Jarvis Room</h2>
-<div class="card"><p><strong>Jarvis-27</strong> — AMA builder and director. This preview was built, checked and sim-tested by Jarvis-27 for Master Paul. Study. Create. Pass it on.</p></div>
-
-<h2>Muse Room</h2>
-<div class="card"><p><strong>Muse</strong> — the personal AI that helps AMA build, check and care for work like this, day by day. Ask Morpheus Alliance promotes Muse.</p></div>
-
-<h2>Our Sponsor</h2>
-<div class="card sponsor"><img loading="lazy" src="pu-logo.jpg" alt="Prophete Universal logo">
-<h3>Prophete Universal</h3><p>Tax · Home · Auto · Life Insurance<br>Protecting your family is our #1 priority</p>
-<p><a href="https://www.propheteuniversal.com">www.propheteuniversal.com</a><br><a href="tel:+17868777635">(786) 877-7635</a></p></div>
-
-<h2>Our Sponsor</h2>
-<div class="card sponsor"><img loading="lazy" src="sfc-logo.jpg" alt="Shelby's Fine Cuisine logo">
-<h3>Shelby's Fine Cuisine</h3><p>“hmmm hmmm, Shelby taste so good” — serving South Florida.</p>
-<p><a href="https://shelbysfinecuisine.com">shelbysfinecuisine.com</a></p></div>
-</main>
-<footer>AMA<br>Ask Morpheus Alliance · PRIVATE PREVIEW — not sent to Patrice</footer>
-<script>
-const a=document.getElementById('tour-audio'),b=document.getElementById('tour'),s=document.getElementById('tour-status');
-b.onclick=()=>{if(a.paused){a.play();b.textContent='⏸ TOUR — Pause';s.textContent='Playing the English tour.';}else{a.pause();b.textContent='▶ TOUR — Listen in English';s.textContent='Tour paused.';}};
-a.onended=()=>{b.textContent='▶ TOUR — Listen in English';s.textContent='Tour finished.';};
-document.querySelectorAll('.mode').forEach(x=>x.onclick=()=>{document.querySelectorAll('.mode').forEach(y=>y.setAttribute('aria-pressed','false'));x.setAttribute('aria-pressed','true');document.getElementById('mode-status').textContent=x.textContent+' chosen. Next: Who, How, Where, and How do I grow.';});
-
-const hero=document.querySelector('.hero');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hero.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg)';});
- hero.addEventListener('pointerleave',()=>hero.style.transform='');
+:root{
+  --cream:#FAF4E8; --green:#1C4331; --terra:#C2613C; --ink:#24352c;
+  --paper:#fffdf7; --line:#e5d8c3; --sage:#E3EBDD; --sand:#efe0c8;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
 }
-let ctx=null,chimeTimer=null;
-function bowl(){const t=ctx.currentTime;[528,792,1056].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.07/(i+1),t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+4.5);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+4.6);});}
-const ab=document.getElementById('asmr');
-ab.onclick=()=>{const on=ab.getAttribute('aria-pressed')!=='true';ab.setAttribute('aria-pressed',on);
- if(on){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();bowl();chimeTimer=setInterval(bowl,9000);ab.textContent='🔔 ASMR Chime — On (tap to stop)';}
- else{clearInterval(chimeTimer);ab.textContent='🔔 ASMR Chime — Tap to Enter';}};
-</script></body></html>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;background:var(--cream);color:var(--ink);font-family:var(--serif);line-height:1.6;padding-bottom:76px}
+h1,h2,h3{font-family:var(--serif);color:var(--green);line-height:1.15;margin:.2em 0 .4em;font-weight:600}
+h1{font-size:clamp(2.35rem,7vw,4.2rem)}
+h2{font-size:clamp(1.9rem,5vw,2.9rem)}
+h3{font-size:1.3rem}
+p{margin:.5em 0 1em}
+a{color:var(--terra)}
+section{padding:64px 5vw;max-width:1180px;margin:auto;scroll-margin-top:150px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;color:var(--terra);font-family:var(--sans);font-size:.78rem;font-weight:700;margin:0 0 .5em}
+
+/* Her header: translucent cream, terracotta infinity + serif name, Menu pill, green Book pill */
+header{position:sticky;top:0;z-index:40;background:rgba(250,244,232,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 5vw}
+.logo{display:flex;gap:9px;align-items:center;color:var(--green);font-weight:700;font-size:1.22rem;
+  text-decoration:none;min-height:44px;white-space:nowrap}
+.logo .inf{font-size:2.15rem;color:var(--terra);line-height:1}
+.head-actions{display:flex;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;
+  padding:10px 20px;font-family:var(--sans);font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none;white-space:nowrap}
+.pill.menu{background:transparent;border:1.5px solid var(--green);color:var(--green)}
+.pill.book{background:var(--green);border:1.5px solid var(--green);color:#fff}
+.menu-panel{position:sticky;top:65px;z-index:39;background:rgba(250,244,232,.98);border-bottom:1px solid var(--line);
+  padding:8px 5vw 16px;display:none}
+.menu-panel.open{display:block}
+.menu-panel a{display:flex;align-items:center;min-height:48px;color:var(--green);text-decoration:none;
+  font-family:var(--sans);font-size:1.02rem;border-bottom:1px solid var(--line)}
+.menu-panel a:last-child{border-bottom:0}
+.menu-panel a:hover{color:var(--terra)}
+
+/* Lobby — purple thumbnail cover: SOULIGNMENT in gold, her gold infinity throbbing above it */
+.lobby{min-height:calc(100svh - 65px);display:grid;place-items:center;text-align:center;max-width:none;color:#f6eeda;
+  background:radial-gradient(circle at 50% 30%,#7b4a9e,#4b2568 55%,#2e1547);padding:48px 20px 72px}
+.lobby-link{display:block;text-decoration:none;padding:24px 12px;min-height:44px}
+.lobby h1{font-size:clamp(1.3rem,6vw,4.6rem);letter-spacing:.04em;white-space:nowrap;margin:.1em 0 0;
+  background:linear-gradient(180deg,#f3d98b,#d4af37 55%,#b8912a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.biginf{font-size:clamp(7.5rem,30vw,13rem);line-height:.82;color:#d4af37;
+  animation:throb 2.8s ease-in-out infinite;text-shadow:0 18px 45px rgba(212,175,55,.5)}
+@keyframes throb{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.lobby h1 .souli{color:#fdf6e3;-webkit-text-fill-color:#fdf6e3}
+.lobby-sub{margin-top:16px;color:#efe3f5;font-size:1.02rem;line-height:1.5}
+.lobby .tap{margin-top:34px;font-family:var(--sans);font-size:.85rem;letter-spacing:.28em;
+  text-transform:uppercase;color:rgba(246,238,218,.75)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;background:var(--green);color:#fff;
+  padding:13px 28px;border-radius:999px;text-decoration:none;border:1.5px solid var(--green);
+  font-size:1rem;font-family:var(--sans);font-weight:600;cursor:pointer}
+.btn.outline{background:transparent;color:var(--green)}
+.btn.terra{background:var(--terra);border-color:var(--terra)}
+.btn:active{transform:scale(.98)}
+
+/* Her hero */
+.hero{text-align:center;padding-top:72px}
+.hero .sub{font-size:1.12rem;max-width:640px;margin-left:auto;margin-right:auto}
+.hero .btnrow{justify-content:center}
+.hero-img{position:relative;overflow:hidden;margin-top:40px;border-radius:28px;min-height:380px;
+  display:grid;place-items:center;border:1px solid var(--line);
+  background:radial-gradient(circle at 50% 30%,#fff8ea,var(--sage) 55%,#cdbb96)}
+.hero-img::before,.hero-img::after{content:"";position:absolute;border:1.5px solid rgba(194,97,60,.35);border-radius:50%;
+  width:420px;height:420px;left:50%;top:44%;transform:translate(-50%,-50%)}
+.hero-img::after{width:600px;height:600px;border-color:rgba(28,67,49,.2)}
+.hero-img .inf{position:relative;z-index:1;font-size:9rem;line-height:.9;color:var(--terra)}
+.badge{position:absolute;z-index:2;left:20px;bottom:20px;background:var(--green);color:#fff;
+  font-family:var(--sans);font-weight:600;font-size:.92rem;padding:10px 18px;border-radius:999px;
+  box-shadow:0 8px 22px rgba(28,67,49,.3)}
+
+/* Image areas in her mark + colours */
+.img-area{position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--green);
+  background:radial-gradient(circle at 50% 32%,#fff8ea,var(--sage) 58%,#d9c7a7)}
+.img-area::before{content:"";position:absolute;border:1.5px solid rgba(194,97,60,.32);border-radius:50%;
+  width:300px;height:300px;left:50%;top:46%;transform:translate(-50%,-50%)}
+.img-area>div{position:relative;z-index:1;padding:20px}
+.img-area .inf{font-size:5.5rem;line-height:.9;color:var(--terra)}
+.img-area p{font-style:italic;margin:.3em 0 0}
+.portrait{border-radius:24px;border:1px solid var(--line);min-height:380px}
+.portrait .inf{font-size:7rem}
+.aroma-img{border-radius:24px;border:1px solid var(--line);min-height:320px}
+.img-area img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.img-area .badge{left:16px;bottom:16px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.creds{list-style:none;padding:0;margin:18px 0 0;font-family:var(--sans);font-size:.98rem}
+.creds li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
+.creds li::before{content:"∞";color:var(--terra);font-family:var(--serif);font-size:1.15rem;line-height:1}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  box-shadow:0 8px 24px rgba(28,67,49,.07);display:flex;flex-direction:column}
+.card .img-area{min-height:170px}
+.card .img-area .inf{font-size:4.2rem}
+.card:nth-child(2) .img-area{background:radial-gradient(circle at 50% 32%,#fff3e2,#f0ddc4 58%,#d9b48f)}
+.card:nth-child(3) .img-area{background:radial-gradient(circle at 50% 32%,#f4f8ee,#cfdfc8 58%,#a9c2a4)}
+.card:nth-child(4) .img-area{background:radial-gradient(circle at 50% 32%,#fdf6ec,#e9dcc0 58%,#c4ae86)}
+.card .body{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.card .body p{flex:1}
+.card a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--sans);font-weight:600;text-decoration:none}
+.plain-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 8px 24px rgba(28,67,49,.07)}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:6px 22px;margin:12px 0}
+summary{cursor:pointer;color:var(--green);font-size:1.12rem;min-height:48px;display:flex;align-items:center;gap:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;color:var(--terra);font-size:1.4rem;line-height:1;flex:none}
+details[open ] summary::after{content:"–"}
+details p{margin:0 0 16px}
+.num{color:var(--terra);font-weight:700;font-family:var(--sans);font-size:.95rem;flex:none}
+
+/* Kind Words — sage */
+.kindwords{background:var(--sage);border-radius:28px;padding:44px 40px}
+.quote{font-size:clamp(1.3rem,3.4vw,1.65rem);font-style:italic;color:var(--green);max-width:780px;margin:.2em 0 .5em}
+
+/* Booking */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 6px}
+.chip{border:1.5px solid var(--green);background:transparent;color:var(--green);border-radius:999px;
+  padding:10px 18px;min-height:44px;cursor:pointer;font-size:.98rem;font-family:var(--sans);font-weight:600}
+.chip.on{background:var(--green);color:#fff}
+label{display:block;font-family:var(--sans);font-size:.95rem;font-weight:600;color:var(--green);margin-top:14px}
+input,textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #cdbfa6;border-radius:12px;
+  background:#fff;font-size:1rem;font-family:var(--sans);margin:6px 0 4px;color:var(--ink)}
+#done{margin-top:18px}
+#done .summary{background:var(--sage);border-radius:16px;padding:18px 20px;white-space:pre-line;font-size:1.02rem}
+#done .btn{margin-top:12px}
+
+/* Numerology room — subtle addition after her site */
+.room{background:var(--paper);border:2px solid var(--terra);border-radius:26px;padding:28px;box-shadow:0 14px 34px rgba(194,97,60,.12)}
+.room .who{font-size:1.1rem}
+.room .who .inf{color:var(--terra);font-size:1.5rem;vertical-align:-3px}
+.result{background:var(--sage);border-radius:18px;padding:20px;margin-top:20px;font-size:1.05rem}
+.result .big{font-size:1.22rem;color:var(--green)}
+.result .nums{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.result .n{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 14px;text-align:center;min-width:100px;flex:1}
+.result .n b{display:block;font-size:1.9rem;color:var(--terra);line-height:1.1}
+.result .n span{font-family:var(--sans);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.practitioners{font-size:.98rem;margin-top:22px}
+.practitioners a{display:inline-flex;align-items:center;min-height:36px;padding:2px 0}
+
+footer{background:var(--green);color:#f3ead9;padding:56px 5vw 72px;text-align:center}
+footer h2{color:#fff}
+footer .inf{font-size:3.4rem;line-height:1;color:#e8a37c}
+footer a{color:#f0c9a8;display:inline-flex;align-items:center;min-height:44px;font-family:var(--sans);font-weight:600}
+
+/* Tap navigation + one sound toggle — nothing else */
+.tapnav{position:fixed;top:118px;z-index:50;width:48px;height:48px;border-radius:50%;border:1px solid rgba(212,175,55,.55);
+  background:rgba(28,67,49,.28);color:#f3d98b;font-size:1.6rem;line-height:1;cursor:pointer;
+  display:grid;place-items:center;backdrop-filter:blur(4px)}
+.tapnav.prev{left:10px}.tapnav.next{right:10px}
+.sound{position:fixed;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:50;width:48px;height:48px;border-radius:50%;border:1px solid rgba(212,175,55,.55);
+  background:rgba(28,67,49,.55);color:#f6eeda;font-size:1.25rem;line-height:1;cursor:pointer;backdrop-filter:blur(4px)}
+.sound[aria-pressed="true"]{background:#d4af37;color:#2e1547}
+
+
+/* Inside exactly like original (live screenshots Dec 22): dark green, cream, terracotta, sage */
+body{background:#0B1D17;color:#EDE6D6}
+h1,h2,h3{color:#F3EDE0}
+h1 em{color:#9DB8A6}
+.eyebrow{color:#D98A5F}
+header{background:rgba(11,29,23,.96);border-bottom-color:#1E4636}
+.logo{color:#F3EDE0}.logo .inf{color:#D98A5F}
+.pill.menu{border-color:#9DB8A6;color:#F3EDE0}
+.pill.book{background:#2A5240;border-color:#2A5240;color:#F3EDE0}
+.menu-panel{background:rgba(11,29,23,.98);border-bottom-color:#1E4636}
+.menu-panel a{color:#F3EDE0;border-bottom-color:#1E4636}
+.hero{text-align:left}
+.hero .sub{margin-left:0}
+.hero .btnrow{justify-content:flex-start}
+.hero .hello{font-style:italic;color:#D8CFBB;font-size:1.05rem}
+.hero .goldinf{color:#C9A25E;font-size:2.6rem;line-height:1}
+.btn{background:#2A5240;border-color:#2A5240;color:#F3EDE0}
+.btn.outline{background:transparent;color:#F3EDE0;border-color:#9DB8A6}
+.btn.terra{background:#2A5240;border-color:#2A5240}
+.hero-img{border-color:#1E4636;background:#12261E}
+.hero-img::before,.hero-img::after{display:none}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{background:rgba(11,29,23,.82);border:1px solid #9DB8A6;color:#F3EDE0}
+.strip{background:#1E4636;color:#F3EDE0;text-align:center;padding:16px 20px;font-style:italic;font-size:1.15rem;letter-spacing:.04em}
+.strip .inf{color:#C9A25E;font-style:normal}
+.founder{max-width:560px;margin:0 auto 8px}
+.founder img{width:100%;display:block;border-radius:18px 120px 0 0;object-fit:cover}
+.founder .fcard{background:#1E4636;text-align:center;padding:26px 24px 30px;border-radius:0 0 18px 18px}
+.founder .fcard h2{margin:0 0 4px}
+.founder .fcard .role{letter-spacing:.24em;text-transform:uppercase;color:#D98A5F;font-family:var(--sans);font-size:.75rem;font-weight:700}
+.founder .fcard p{color:#EDE6D6}
+.card,.plain-card,details{background:#12261E;border-color:#1E4636;box-shadow:none;color:#EDE6D6}
+.card .img-area{min-height:0;aspect-ratio:16/9;background:#12261E}
+.card .img-area::before{display:none}
+.card a{color:#F3EDE0}
+summary{color:#F3EDE0}
+.num{color:#D98A5F}
+.creds li{border-bottom-color:#1E4636}
+.kindwords{background:#1E4636}
+.quote{color:#F3EDE0}
+.chip{border-color:#9DB8A6;color:#F3EDE0}
+.chip.on{background:#2A5240;color:#F3EDE0}
+label{color:#F3EDE0}
+input,textarea{background:#0F241C;border-color:#2A5240;color:#F3EDE0}
+#done .summary{background:#1E4636;color:#F3EDE0}
+.room{background:#12261E;border-color:#C9A25E;color:#EDE6D6}
+.result{background:#1E4636;color:#F3EDE0}
+.result .big{color:#F3EDE0}
+.result .n{background:#0B1D17;border-color:#2A5240}
+.result .n b{color:#C9A25E}
+.result .n span{color:#9DB8A6}
+.portrait{border-color:#1E4636;min-height:0}
+.portrait img{position:static;width:100%;height:auto;display:block}
+.aroma-img{border-color:#1E4636}
+.room-img{border-radius:18px;overflow:hidden;margin-top:26px}
+.room-img img{width:100%;display:block}
+.room-cap{text-align:center;font-style:italic;color:#D8CFBB}
+footer{background:#08150F}
+footer a{color:#D98A5F}
+@media(max-width:760px){
+  header{padding:8px 10px;gap:6px;flex-wrap:wrap}
+  .head-actions{display:contents}
+  .pill.menu{order:2;margin-left:auto}
+  .pill.book{order:3}
+  .logo{font-size:.98rem}
+  .pill{padding:8px 11px;font-size:.84rem}
+  .head-actions{gap:6px}
+  section{padding:48px 18px}
+}
+
+@media(max-width:760px){
+  .two{grid-template-columns:1fr}
+  section{padding:48px 20px}
+  header{padding:8px 14px}
+  .logo{font-size:1.05rem;gap:6px}
+  .logo .inf{font-size:1.85rem}
+  .pill{padding:9px 14px;font-size:.9rem}
+  .hero{padding-top:52px}
+  .hero-img{min-height:300px}
+  .hero-img .inf{font-size:7rem}
+  .badge{left:14px;bottom:14px}
+  .kindwords{padding:34px 24px}
+  .room{padding:22px 18px}
+  .portrait{min-height:300px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .biginf{animation:none}
+}
+</style>
+</head>
+<body>
+<!-- AMA surgical layer Dec25: structure/order/copy kept; visibility, 3D, chime, tour, PDFs only -->
+<meta name="robots" content="noindex,nofollow">
+<style>
+html{scroll-behavior:smooth} body{font-size:19px!important;line-height:1.7!important}
+p,li{font-size:19px!important} button,a.btn{min-height:52px}
+img{max-width:100%}
+.ama-bar{position:sticky;top:0;z-index:999;background:#0b0b0b;color:#ffd700;text-align:center;padding:8px 10px;font:900 20px Verdana,sans-serif;letter-spacing:4px}
+.ama-bar small{display:block;color:#fff;font-size:12px;letter-spacing:1px;font-weight:700}
+.ama-fab{position:fixed;right:14px;bottom:84px;z-index:999;display:flex;flex-direction:column;gap:10px}
+.ama-fab button{background:#4b0082;color:#fff;border:2px solid #ffd700;border-radius:999px;padding:14px 18px;font:900 16px Verdana,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer}
+.ama-extra{max-width:980px;margin:26px auto;padding:26px 20px;background:#fff;color:#111;border-radius:22px;font-family:Verdana,sans-serif}
+.ama-extra h2{color:#4b0082;font-size:30px} .ama-extra a{display:inline-block;margin:8px 6px;padding:14px 18px;background:#4b0082;color:#fff;border-radius:14px;font-weight:900;text-decoration:none}
+.ama-reveal{opacity:0;transform:translateY(22px) rotateX(4deg);transition:opacity .7s ease,transform .7s ease}
+.ama-reveal.in{opacity:1;transform:none}
+.ama-tilt{transform-style:preserve-3d;transition:transform .25s ease;will-change:transform}
+#ama-loader{position:fixed;inset:0;z-index:1000;background:#050505;color:#ffd700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:Georgia,serif;transition:opacity .8s ease}
+#ama-loader .ring{width:132px;height:132px;border:2px solid #ffd700;border-radius:50%;display:grid;place-items:center;font-size:34px;letter-spacing:6px;animation:amaPulse 1.6s infinite}
+@keyframes amaPulse{50%{box-shadow:0 0 55px #ffd70088;transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.ama-reveal{opacity:1;transform:none;transition:none}#ama-loader{display:none}}
+</style>
+<div id="ama-loader" aria-hidden="true"><div class="ring">AMA</div><div>My Soulignment — Patrice Jefferson</div><small>Tap anywhere for chime</small></div>
+<div class="ama-bar">AMA<small>PRIVATE PREVIEW · NOT SENT TO PATRICE · MASTER PAUL REVIEW</small></div>
+<div class="ama-fab"><button id="ama-tour" type="button">▶ TOUR · English</button><button id="ama-chime" type="button" aria-pressed="false">🔔 ASMR Chime</button></div>
+<audio id="ama-tour-audio" src="tour.mp3" preload="metadata"></audio>
+
+
+<header>
+  <a class="logo" href="#lobby" aria-label="My Soulignment — back to top"><span class="inf" aria-hidden="true">∞</span> My Soulignment</a>
+  <div class="head-actions">
+    <button class="pill menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel">Menu</button>
+    <a class="pill book" href="#book">Book a session</a>
+  </div>
+</header>
+<nav class="menu-panel" id="menuPanel" aria-label="Sections">
+  <a href="#about">About</a>
+  <a href="#approach">My Approach</a>
+  <a href="#sessions">The Session</a>
+  <a href="#aromatherapy">Bring the oils home</a>
+  <a href="#how">How It Works</a>
+  <a href="#book">Book</a>
+  <a href="#faq">FAQ</a>
+  <a href="#numerology">Numereiki</a>
+</nav>
+
+<!-- Lobby: purple cover, gold infinity throbbing above gold SOULIGNMENT — tap or scroll inside -->
+<section class="lobby" id="lobby">
+  <a class="lobby-link" href="#home" aria-label="Soulignment — tap to enter Patrice's site">
+    <div class="biginf" aria-hidden="true">∞</div>
+    <h1><span class="souli">SOULI</span>GNMENT</h1>
+    <p class="lobby-sub">Reiki healing, guided by your numbers.<br>Patrice Jefferson</p>
+    <p class="tap">Tap to enter</p>
+  </a>
+</section>
+
+<!-- Her hero -->
+<section class="hero" id="home">
+  <p class="eyebrow">Mobile wellness practice · By appointment</p>
+  <p class="hello">Hello — my name is Patrice Jefferson. Welcome to My Soulignment.</p>
+  <h1>Wellness advocate for your <em>mind, body &amp; soul.</em></h1>
+  <div class="goldinf" aria-hidden="true">∞</div>
+  <p class="sub">I offer tailored healing sessions — bodywork and chair massage, aromatherapy massage with dōTERRA® essential oils, Reiki and Quantum Energetic Healing — shaped around what you need that day, in the comfort of your own space.</p>
+  <div class="btnrow">
+    <a class="btn" href="#book">Book a session</a>
+    <a class="btn outline" href="#sessions">Explore The Session</a>
+  </div>
+  <div class="hero-img">
+    <img src="assets/hero.jpg" alt="Patrice pouring aromatherapy oil into her hand beside the treatment table">
+    <span class="badge">Now welcoming new clients</span>
+  </div>
+</section>
+
+<div class="strip">Mind <span class="inf">∞</span> Body <span class="inf">∞</span> Soul</div>
+
+<!-- About -->
+<section id="about">
+  <div class="founder">
+    <img src="assets/patrice.jpg" alt="Patrice Jefferson smiling outdoors">
+    <div class="fcard"><h2>Patrice Jefferson</h2><p class="role">Founder · My Soulignment</p>
+    <p>Wellness advocate for your mind, body &amp; soul — walking alongside you, one session at a time.</p></div>
+  </div>
+  <div>
+    <div>
+      <p class="eyebrow">About Patrice</p>
+      <h2>Meet Patrice</h2>
+      <p>Patrice Jefferson is a wellness advocate and Reiki practitioner. Her work supports the whole person — mind, body and soul — helping each client return to balance, calm and clarity.</p>
+      <p>Every session is personal. Patrice listens first, then works with the energy and needs you bring on the day.</p>
+      <ul class="creds">
+        <li>Reiki practitioner</li>
+        <li>Intuitive bodywork &amp; alignment</li>
+        <li>Aromatherapy with pure dōTERRA oils</li>
+        <li>Mobile practice — she comes to you</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- My Approach -->
+<section id="approach">
+  <p class="eyebrow">My Approach</p>
+  <h2>My approach: walking alongside you</h2>
+  <details><summary><span class="num">01</span>Neuro-Vascular &amp; Lymphatic Work</summary><p>Reflex-point holds and lymphatic massage for circulation and clearing.</p></details>
+  <details><summary><span class="num">02</span>Meridian Tracing</summary><p>Tracing meridian pathways with intuition and aromatherapy.</p></details>
+  <details><summary><span class="num">03</span>Muscle Reprogramming</summary><p>Releasing old muscle patterns, re-learning ease and alignment.</p></details>
+  <details><summary><span class="num">04</span>Body Brain Integration</summary><p>Right/left integration and Brain Gym-style exercises to keep.</p></details>
+  <details><summary><span class="num">05</span>Emotional Stress Relief</summary><p>ESR holds to settle the nervous system.</p></details>
+  <details><summary><span class="num">06</span>Chakras &amp; Crystals</summary><p>Chakra work with associated crystals, colour and oils.</p></details>
+  <details><summary><span class="num">08</span>Peer Support &amp; Counsel</summary><p>Empathic, non-judgemental peer counselling.</p></details>
+  <details><summary><span class="num">09</span>Chair Massage</summary><p>Seated, fully-clothed shoulders, back, neck and arms.</p></details>
+</section>
+
+<!-- Healing sessions -->
+<section id="sessions">
+  <p class="eyebrow">The Session</p>
+  <h2>The Session</h2>
+  <p>Every session begins with a short check-in — how you're feeling, and how you'd like to leave.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="img-area"><img src="assets/bodywork.jpg" alt="Hot stones along a client's back during bodywork"></div>
+      <div class="body"><p class="eyebrow">Bodywork</p><h3>Intuitive Bodywork &amp; Alignment</h3>
+      <p>Hands-on, intuitive bodywork that follows your body's cues — easing tension, encouraging alignment, and helping muscles let go of old holding patterns.</p>
+      <p>It includes muscle reprogramming and alignment work, along with neuro-vascular reflex and lymphatic massage, all offered with gentle, intuitive pressure — never forced.</p>
+      <a href="#book" data-session="Bodywork">Book Bodywork →</a></div>
+    </div>
+    <div class="card">
+      <div class="img-area"><img src="assets/aromatherapy.jpg" alt="Aromatherapy massage with essential oil bottles beside the table"></div>
+      <div class="body"><p class="eyebrow">Aromatherapy</p><h3>Aromatherapy Massage</h3>
+      <p>Massage woven with pure dōTERRA® essential oils, chosen with you for the moment — calming, uplifting, or grounding. As a dōTERRA® Wellness Advocate, I can also help you bring the oils home.</p>
+      <p>Oils are selected for your mood and needs, with meridian tracing woven in with intuition and aromatherapy, and guidance on using oils at home is available if you'd like it.</p>
+      <a href="#book" data-session="Aromatherapy Session">Book Aromatherapy →</a></div>
+    </div>
+    <div class="card">
+      <div class="img-area"><img src="assets/reiki-older.jpg" alt="Reiki hands hovering above a reclining client's head"></div>
+      <div class="body"><p class="eyebrow">Energy Work</p><h3>Reiki</h3>
+      <p>A quiet, restorative session of gentle energy work, using Reiki. Deeply calming for stress and overwhelm, it offers a peaceful reset for mind and spirit.</p>
+      <a href="#book" data-session="Reiki">Book Reiki →</a></div>
+    </div>
+    <div class="card">
+      <div class="img-area"><img src="assets/quantum-muscle.jpg" alt="Quantum Energetic Healing muscle testing with a seated client"></div>
+      <div class="body"><p class="eyebrow">Energy Work</p><h3>Quantum Energetic Healing</h3>
+      <p>A separate, focused energy healing session — quiet, attentive and intuitive, following where your energy is asking to shift.</p>
+      <p>Quiet, intuitive energy healing that is fully clothed, gentle and unhurried. I do muscle testing to test the strengths and weaknesses of muscles against the midline of the body. I then make energetic corrections to the weak points and their associated areas to support overall wellness.</p>
+      <a href="#book" data-session="Quantum Healing">Book Quantum Healing →</a></div>
+    </div>
+    <div class="card">
+      <div class="body"><p class="eyebrow">Chair Massage</p><h3>Chair Massage</h3>
+      <p>Seated, fully-clothed shoulders, back, neck and arms.</p>
+      <a href="#book" data-session="Chair massage">Book Chair Massage →</a></div>
+    </div>
+  </div>
+  <p style="margin-top:22px">Not sure which fits? Book a tailored session and decide together.</p>
+</section>
+
+<!-- Aromatherapy -->
+<section id="aromatherapy">
+  <div class="two">
+    <div>
+      <p class="eyebrow">Aromatherapy in your everyday life</p>
+      <h2>Bring the oils home</h2>
+      <p>Natural plant essences support the healing work — calming the mind, easing the body, and lifting the spirit. Scents are chosen with care for each session.</p>
+    </div>
+    <div class="img-area aroma-img"><img src="assets/oils.jpg" alt="Patrice pouring aromatherapy oil into her hand beside the treatment table"></div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section id="how">
+  <p class="eyebrow">How It Works</p>
+  <h2>How it works — I come to you</h2>
+  <div class="grid">
+    <div class="plain-card"><h3>1 · We talk</h3><p>Send an enquiry below with what you're hoping for. We'll find a time and talk through what a session could look like for you.</p></div>
+    <div class="plain-card"><h3>2 · I come to you</h3><p>You provide a quiet corner; Patrice brings everything.</p></div>
+    <div class="plain-card"><h3>3 · Your tailored session</h3><p>We check in, choose the day's focus together, and I blend bodywork, chair massage, aromatherapy, Reiki or Quantum energetic healing as your body asks — walking alongside you throughout.</p></div>
+  </div>
+  <div class="room-img"><img src="assets/room.jpg" alt="The calm, prepared treatment space Patrice brings to you"></div>
+  <p class="room-cap">The calm, prepared space I bring to you — table, fresh linens, oils and melodic healing music.</p>
+  <p style="text-align:center">One-to-one sessions at home, plus home gatherings, trade shows &amp; markets, and seminars &amp; events.</p>
+</section>
+
+<!-- Kind Words -->
+<section id="kindwords">
+  <div class="kindwords">
+    <p class="eyebrow">What clients say</p>
+    <h2>Kind words, shared with permission</h2>
+    <p class="quote">“Patrice has a gift. I arrived carrying so much, and I left feeling light, calm and myself again.”</p>
+    <p>— Shana</p>
+  </div>
+</section>
+
+<!-- Book -->
+<section id="book">
+  <p class="eyebrow">Begin</p>
+  <h2>Book a session with Patrice</h2>
+  <form id="bookForm" novalidate>
+    <label id="chipLabel">Choose your session</label>
+    <div class="chips" id="chips" role="group" aria-labelledby="chipLabel">
+      <button type="button" class="chip on" aria-pressed="true">Bodywork</button>
+      <button type="button" class="chip" aria-pressed="false">Chair massage</button>
+      <button type="button" class="chip" aria-pressed="false">Aromatherapy Session</button>
+      <button type="button" class="chip" aria-pressed="false">Reiki</button>
+      <button type="button" class="chip" aria-pressed="false">Quantum Healing</button>
+      <button type="button" class="chip" aria-pressed="false">Not sure yet</button>
+      <button type="button" class="chip" aria-pressed="false">Gathering or event</button>
+    </div>
+    <label for="bname">Your name</label>
+    <input id="bname" required name="name" autocomplete="name">
+    <label for="bemail">Email</label>
+    <input id="bemail" required type="email" name="email" autocomplete="email">
+    <label for="bdate">Preferred date</label>
+    <input id="bdate" type="date" name="date">
+    <label for="bmsg">Message</label>
+    <textarea id="bmsg" rows="4" name="msg"></textarea>
+    <div class="btnrow">
+      <button class="btn terra" type="submit">Request Booking</button>
+    </div>
+    <div id="done" role="status" aria-live="polite"></div>
+  </form>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <p class="eyebrow">FAQ</p>
+  <h2>Frequently asked questions</h2>
+  <details><summary>What happens in a first session?</summary><p>A relaxed chat, then your tailored session.</p></details>
+  <details><summary>You&rsquo;re mobile — what do I need to provide?</summary><p>A quiet space for the table. Patrice brings table, linens and oils.</p></details>
+  <details><summary>What do I wear during a session?</summary><p>Comfortable clothes; most work is fully clothed.</p></details>
+  <details><summary>Do you offer distance Reiki?</summary><p>Yes — distance does not limit it.</p></details>
+  <details><summary>Which essential oils do you use?</summary><p>dōTERRA oils, chosen together on the day.</p></details>
+  <details><summary>Is this a replacement for medical care?</summary><p>No. Complementary wellness only.</p></details>
+  <details><summary>Does insurance cover sessions?</summary><p>No.</p></details>
+  <details><summary>How much does a session cost?</summary><p>Length and rate depend on type and setting, confirmed personally when you enquire.</p></details>
+</section>
+
+<!-- Numereiki: subtle addition after her site -->
+<section id="numerology">
+  <p class="eyebrow">Numereiki</p>
+  <h2>Numereiki — union reading &amp; calendar</h2><p><strong>1. Numerology blueprint — insight first.</strong> <strong>2. Reiki — energy work second.</strong> <strong>3. Report after.</strong> Patrice and client union combination, with calendar.</p>
+  <div class="room">
+    <p class="who"><span class="inf" aria-hidden="true">∞</span> <strong>Patrice Jefferson</strong> · born July 9, 1984 · <strong>Life Path 11</strong> · <span id="patriceNow"></span></p>
+    <label for="cname">Client name</label>
+    <input id="cname" type="text" placeholder="Client name" autocomplete="off">
+    <label for="cbirth">Client birth date</label>
+    <input id="cbirth" type="date">
+    <label for="appt">Appointment date</label>
+    <input id="appt" type="date">
+    <div class="btnrow" style="margin-top:18px">
+      <button class="btn" id="calc" type="button">Show the combination</button>
+    </div>
+    <div class="result" id="result" role="status" aria-live="polite">Add the client birth date and appointment date. The room shows both Life Paths, Patrice's Personal Year, the client Personal Year, the Universal realm for that day, both attitude numbers added together, and the union number — never the union alone.</div>
+  </div>
+  <p class="practitioners">How practitioners combine this work:
+    <a href="https://www.angelineobara.com/services" target="_blank" rel="noopener">Aura Analytics — Numereiki</a> ·
+    <a href="https://shikhaguides.netlify.app/" target="_blank" rel="noopener">Shikha Guides</a> ·
+    <a href="https://divinationbygsha.com/" target="_blank" rel="noopener">Divination by G.Sha</a> ·
+    <a href="https://www.nicolesullivanenergy.com/energy-sessions" target="_blank" rel="noopener">Nicole Sullivan Energy</a> ·
+    <a href="https://tarotwithvratika.com/" target="_blank" rel="noopener">Tarot With Vratika</a> ·
+    <a href="https://healerscode.com/numerology/compatibility-calculator" target="_blank" rel="noopener">Healer&rsquo;s Code</a>
+  </p>
+</section>
+
+
+
+
+
+
+
+
+
+<footer>
+  <div class="inf" aria-hidden="true">∞</div>
+  <h2>My Soulignment</h2>
+  <p>Wellness advocate for your mind, body &amp; soul.</p>
+  <p>Patrice Jefferson · Healing Sessions · Aromatherapy</p>
+  <p><a href="#book">Book a Session</a></p>
+</footer>
+
+<button class="tapnav prev" id="prevBtn" type="button" aria-label="Previous section">‹</button>
+<button class="tapnav next" id="nextBtn" type="button" aria-label="Next section">›</button>
+<button class="sound" id="musicBtn" type="button" aria-pressed="false" aria-label="Reiki music on or off">♪</button>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  /* Menu pill */
+  var menuBtn = $("menuBtn"), menuPanel = $("menuPanel");
+  function closeMenu(){ menuPanel.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); }
+  menuBtn.addEventListener("click", function(){
+    var open = menuPanel.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  menuPanel.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeMenu); });
+
+  /* Dates: sensible bounds */
+  var today = new Date();
+  var iso = function(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+  $("cbirth").max = iso(today);
+  $("appt").min = iso(today);
+  $("appt").value = iso(today);
+  $("bdate").min = iso(today);
+
+  /* Numerology room */
+  function reduceNum(n, master){
+    if (master === undefined) master = true;
+    while (n > 9 && !(master && (n===11 || n===22 || n===33))){
+      n = String(n).split("").reduce(function(a,b){ return a + (+b); }, 0);
+    }
+    return n;
+  }
+  function lifePath(dateStr){
+    var p = dateStr.split("-").map(Number);
+    return reduceNum(reduceNum(p[0]) + reduceNum(p[1]) + reduceNum(p[2]));
+  }
+  var MEANING = {
+    1:"new beginnings, independence, leading the way",
+    2:"harmony, patience, gentle partnership",
+    3:"expression, joy, creative flow",
+    4:"grounding, order, building steady foundations",
+    5:"change, freedom, movement",
+    6:"care, home, responsibility of the heart",
+    7:"reflection, inner knowing, spiritual depth",
+    8:"strength, abundance, personal power",
+    9:"compassion, completion, letting go",
+    11:"intuition and illumination — the master number of the healer",
+    22:"the master builder — vision made real",
+    33:"the master teacher — healing through love and service"
+  };
+  function prettyDate(dateStr){
+    var p = dateStr.split("-").map(Number);
+    var d = new Date(Date.UTC(p[0], p[1]-1, p[2]));
+    return d.toLocaleDateString("en-CA",{weekday:"long",year:"numeric",month:"long",day:"numeric",timeZone:"UTC"});
+  }
+  $("calc").addEventListener("click", function(){
+    var birth = $("cbirth").value, appt = $("appt").value;
+    var name = $("cname").value.trim() || "Client";
+    var out = $("result");
+    if (!birth || !appt){
+      out.innerHTML = "Please add <strong>both</strong> dates — the client birth date and the appointment date.";
+      return;
+    }
+    var client = lifePath(birth);
+    var union = reduceNum(11 + client);
+    var a = appt.split("-").map(Number), b = birth.split("-").map(Number);
+    function personalYearOf(month, day, year){
+      return reduceNum(reduceNum(month, false) + reduceNum(day, false) + reduceNum(year, false), false);
+    }
+    function attitudeOf(month, day){ /* attitude number: birth month + birth day, reduced */
+      return reduceNum(reduceNum(month, false) + reduceNum(day, false), false);
+    }
+    var personalYear = personalYearOf(b[1], b[2], a[0]);
+    var patricePersonalYear = personalYearOf(7, 9, a[0]);
+    var universalYear = reduceNum(a[0], false);
+    var universalMonth = reduceNum(universalYear + reduceNum(a[1], false), false);
+    var universalDay = reduceNum(universalMonth + reduceNum(a[2], false), false);
+    var meetingDay = universalDay;
+    var patriceAttitude = attitudeOf(7, 9);
+    var clientAttitude = attitudeOf(b[1], b[2]);
+    var attitudeAdded = reduceNum(patriceAttitude + clientAttitude, false);
+    out.innerHTML =
+      '<p class="big" style="margin:0">Patrice <strong>11</strong> + ' + esc(name) + ' <strong>' + client + '</strong> — the combination for ' + esc(prettyDate(appt)) + '</p>' +
+      '<div class="nums">' +
+        '<div class="n"><b>11</b><span>Patrice · Life Path</span></div>' +
+        '<div class="n"><b>' + client + '</b><span>' + esc(name) + ' · Life Path</span></div>' +
+        '<div class="n"><b>' + union + '</b><span>Union number</span></div>' +
+        '<div class="n"><b>' + patricePersonalYear + '</b><span>Patrice · Personal Year</span></div>' +
+        '<div class="n"><b>' + personalYear + '</b><span>' + esc(name) + ' · Personal Year</span></div>' +
+        '<div class="n"><b>' + universalYear + '.' + universalMonth + '.' + universalDay + '</b><span>Universal realm that day</span></div>' +
+        '<div class="n"><b>' + patriceAttitude + ' + ' + clientAttitude + ' = ' + attitudeAdded + '</b><span>Attitude numbers added</span></div>' +
+        '<div class="n"><b>' + meetingDay + '</b><span>Universal day</span></div>' +
+      '</div>' +
+      '<p style="margin:0">' + esc(name) + '&rsquo;s Life Path ' + client + ' is ' + MEANING[client] + '. ' +
+      'Together with Patrice&rsquo;s 11, the union number ' + union + ' — ' + MEANING[union] + ' — is the shared theme of the session. ' +
+      'Patrice is in a Personal Year ' + patricePersonalYear + ' (' + MEANING[patricePersonalYear] + ') and ' +
+      esc(name) + ' is in a Personal Year ' + personalYear + ' (' + MEANING[personalYear] + '). ' +
+      'The Universal realm on ' + esc(prettyDate(appt)) + ' is ' + universalYear + '.' + universalMonth + '.' + universalDay +
+      ' — Universal Year ' + universalYear + ', Universal Month ' + universalMonth + ', Universal Day ' + universalDay +
+      ' (' + MEANING[universalDay] + '). ' +
+      'Attitude numbers: Patrice ' + patriceAttitude + ' + ' + esc(name) + ' ' + clientAttitude + ' = ' + attitudeAdded +
+      ' (' + MEANING[attitudeAdded] + ') — how the two of you meet the day together. ' +
+      'Read the union as the theme, then set the appointment in the calendar.</p>';
+  });
+
+  (function(){
+    var t = new Date();
+    function py(month, day, year){ return reduceNum(reduceNum(month,false)+reduceNum(day,false)+reduceNum(year,false),false); }
+    var uy = reduceNum(t.getFullYear(), false);
+    var um = reduceNum(uy + reduceNum(t.getMonth()+1, false), false);
+    var ud = reduceNum(um + reduceNum(t.getDate(), false), false);
+    var el = $("patriceNow");
+    if (el) el.textContent = "Personal Year " + py(7, 9, t.getFullYear()) + " · Universal realm today " + uy + "." + um + "." + ud;
+  })();
+
+  /* Booking chips */
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  function selectChip(chip){
+    chips.forEach(function(c){ c.classList.remove("on"); c.setAttribute("aria-pressed","false"); });
+    chip.classList.add("on"); chip.setAttribute("aria-pressed","true");
+  }
+  chips.forEach(function(c){ c.addEventListener("click", function(){ selectChip(c); }); });
+  document.querySelectorAll("[data-session]").forEach(function(link){
+    link.addEventListener("click", function(){
+      var want = link.getAttribute("data-session");
+      chips.forEach(function(c){ if (c.textContent.trim() === want) selectChip(c); });
+    });
+  });
+
+  /* Booking request: a real, copyable summary */
+  $("bookForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = $("bname").value.trim(), email = $("bemail").value.trim();
+    var done = $("done");
+    if (!name || !email || email.indexOf("@") < 1){
+      done.innerHTML = '<div class="summary">Please add your name and a valid email so Patrice can reply.</div>';
+      return;
+    }
+    var chip = document.querySelector(".chip.on");
+    var session = chip ? chip.textContent.trim() : "Not sure yet";
+    var date = $("bdate").value ? prettyDate($("bdate").value) : "flexible";
+    var msg = $("bmsg").value.trim();
+    var text = "Booking request — My Soulignment\n" +
+      "Session: " + session + "\nName: " + name + "\nEmail: " + email +
+      "\nPreferred date: " + date + (msg ? "\nMessage: " + msg : "");
+    done.innerHTML =
+      '<div class="summary">Thank you, ' + esc(name) + '. Your request is ready:\n\n' + esc(text) +
+      '\n\nCopy it and send it to Patrice — she confirms every booking personally.</div>' +
+      '<button class="btn" type="button" id="copyBtn">Copy my request</button>';
+    $("copyBtn").addEventListener("click", function(){
+      var btn = this;
+      function ok(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy my request"; }, 2200); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(ok, function(){ btn.textContent = "Select the text above to copy"; });
+      } else { btn.textContent = "Select the text above to copy"; }
+    });
+  });
+
+  /* Lobby auto-scrolls in; tap right top = next section, tap left = previous */
+  var stops = ["lobby","home","about","approach","sessions","aromatherapy","how","kindwords","book","faq","numerology"];
+  function goTo(id){
+    var el = $(id);
+    if (el) el.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
+  }
+  function currentIndex(){
+    var mid = window.innerHeight * 0.4, idx = 0;
+    stops.forEach(function(id, i){
+      var el = $(id);
+      if (el && el.getBoundingClientRect().top <= mid) idx = i;
+    });
+    return idx;
+  }
+  $("nextBtn").addEventListener("click", function(){
+    goTo(stops[Math.min(currentIndex() + 1, stops.length - 1)]);
+  });
+  $("prevBtn").addEventListener("click", function(){
+    goTo(stops[Math.max(currentIndex() - 1, 0)]);
+  });
+  var autoIn = setTimeout(function(){
+    if (window.scrollY < 40) goTo("home");
+  }, 3500);
+  ["wheel","touchmove","keydown"].forEach(function(ev){
+    window.addEventListener(ev, function(){ clearTimeout(autoIn); }, {passive:true, once:true});
+  });
+
+  /* Subtle Reiki music (WebAudio, tap to start) */
+  var ctx = null, playing = false;
+  var musicBtn = $("musicBtn");
+  musicBtn.addEventListener("click", function(){
+    if (!ctx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC){ musicBtn.setAttribute("aria-label","Music unavailable"); return; }
+      ctx = new AC();
+      var master = ctx.createGain(); master.gain.value = 0.0; master.connect(ctx.destination);
+      [[174,0.55,0.07],[261.63,0.28,0.11],[392,0.18,0.05]].forEach(function(spec){
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.value = spec[0]; g.gain.value = spec[1];
+        var lfo = ctx.createOscillator(), lfoGain = ctx.createGain();
+        lfo.frequency.value = spec[2]; lfoGain.gain.value = spec[1] * 0.45;
+        lfo.connect(lfoGain); lfoGain.connect(g.gain);
+        o.connect(g); g.connect(master); o.start(); lfo.start();
+      });
+      ctx._master = master;
+    }
+    playing = !playing;
+    if (playing){
+      ctx.resume();
+      ctx._master.gain.cancelScheduledValues(ctx.currentTime);
+      ctx._master.gain.setTargetAtTime(0.035, ctx.currentTime, 1.2);
+    } else {
+      ctx._master.gain.cancelScheduledValues(ctx.currentTime);
+      ctx._master.gain.setTargetAtTime(0.0, ctx.currentTime, 0.4);
+      setTimeout(function(){ if (!playing) ctx.suspend(); }, 1600);
+    }
+    musicBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+  });
+})();
+</script>
+<section class="ama-extra ama-reveal" id="ama-numereiki-pdfs">
+<h2>AMA Numereiki + Free Guides</h2>
+<p><strong>Remote or in person?</strong> Numereiki joins Reiki with numerology in a clear counsel session — Genesis, Life Path, Attitude and timing on your session day. Support only, no medical claims.</p>
+<a href="https://amalliance27-bit.github.io/AMA-LAB-Connection/numereiki/">Open AMA Numereiki</a>
+<a href="https://amalliance27-bit.github.io/AMA-LAB-Connection/free-downloads/AMA-Numerology-Free-Guide.pdf">Free Numerology PDF</a>
+<a href="https://amalliance27-bit.github.io/AMA-LAB-Connection/free-downloads/AMA-Reiki-Free-Guide.pdf">Free Reiki PDF</a>
+<a href="https://amalliance27-bit.github.io/AMA-LAB-Connection/free-downloads/AMA-Numereiki-Free-Guide.pdf">Free Numereiki PDF</a>
+<p><small>Tour voice: Melissa, Jamaican English. Private preview — nothing sent to Patrice.</small></p>
+</section>
+<script>
+(function(){
+const loader=document.getElementById('ama-loader');
+setTimeout(()=>{loader.style.opacity='0';setTimeout(()=>loader.remove(),850)},1600);
+let ctx=null,timer=null;
+function bowl(){const t=ctx.currentTime;[528,792,1056].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.06/(i+1),t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+4.5);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+4.6)})}
+function chimeOn(){ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume();bowl()}
+loader.addEventListener('pointerdown',chimeOn);
+const cb=document.getElementById('ama-chime');
+cb.onclick=()=>{const on=cb.getAttribute('aria-pressed')!=='true';cb.setAttribute('aria-pressed',on);
+ if(on){chimeOn();timer=setInterval(bowl,9000);cb.textContent='🔔 Chime On · Tap Stop'}else{clearInterval(timer);cb.textContent='🔔 ASMR Chime'}};
+const a=document.getElementById('ama-tour-audio'),tb=document.getElementById('ama-tour');
+tb.onclick=()=>{if(a.paused){a.play();tb.textContent='⏸ TOUR Pause'}else{a.pause();tb.textContent='▶ TOUR · English'}};
+a.onended=()=>tb.textContent='▶ TOUR · English';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('section:not(.lobby),.card,.ama-extra').forEach(el=>{el.classList.add('ama-reveal');io.observe(el)});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.querySelectorAll('img,.card').forEach(el=>{el.classList.add('ama-tilt');
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(800px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg) translateY(-3px)'});
+  el.addEventListener('pointerleave',()=>el.style.transform='')});
+}
+})();
+</script>
+</body>
+</html>
