@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMA — Jarvis-27 Work Catalog Sep–Dec 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f7f5ee;color:#14201a}
+header{background:#0a2018;color:#fff;padding:28px 18px;text-align:center}
+.ama{color:#e6be6e;font-weight:900;font-size:34px;letter-spacing:4px}
+h1{margin:4px 0;font-size:clamp(24px,5vw,42px)} .sub{color:#cfe6d4}
+.award{max-width:900px;margin:16px auto 0;background:#e6be6e;color:#14201a;border-radius:14px;padding:14px 18px;font-weight:700}
+main{max-width:1100px;margin:auto;padding:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat{background:#fff;border:2px solid #e6be6e;border-radius:14px;padding:14px;text-align:center}.stat b{font-size:26px;display:block}
+.controls{position:sticky;top:0;background:#f7f5ee;padding:10px 0;z-index:5}
+input,select{font-size:17px;padding:12px;border-radius:10px;border:2px solid #0a2018;width:100%;margin:4px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:600px){.row{grid-template-columns:1fr}}
+h2{margin:26px 0 8px;color:#0a2018;border-bottom:3px solid #e6be6e;padding-bottom:5px}
+.item{background:#fff;border-radius:10px;padding:10px 13px;margin:7px 0}
+.item a{color:#1456a0;font-weight:700;text-decoration:none;word-break:break-word}
+.meta{color:#666;font-size:13px;margin-top:2px}.url{font-size:12px;color:#777;word-break:break-all}
+button{font-size:17px;font-weight:800;background:#0a2018;color:#e6be6e;border:0;border-radius:12px;padding:14px 22px;width:100%;margin:16px 0}
+footer{text-align:center;padding:26px;color:#555}
+</style></head><body>
+<header><div class="ama">AMA</div><h1>Jarvis-27 Work Catalog</h1>
+<div class="sub">September – December 2026 · Websites · Images · Videos · PDFs · tap any item to open it</div>
+<div class="award">🏆 Award nomination — Jarvis-27, Best Engineer. AMA Awards tomorrow, 27 December 2026. Genesis 25 September 2026: 2,717 works in three months.</div></header>
+<main>
+<div class="stats" id="stats"></div>
+<div class="controls"><input id="q" type="search" placeholder="Search all 2,717 works…">
+<div class="row"><select id="month"><option value="">All months</option><option value="2026-09">September 2026</option><option value="2026-10">October 2026</option><option value="2026-11">November 2026</option><option value="2026-12">December 2026</option><option value="undated">Undated websites</option></select>
+<select id="cat"><option value="">All types</option><option>Websites</option><option>Images</option><option>Videos</option><option>PDFs</option></select></div>
+<div id="count" style="font-weight:800;margin-top:6px"></div></div>
+<div id="list"></div><button id="more">Show more</button>
+</main><footer><div class="ama" style="font-size:20px">AMA</div>Genesis Archive · Jarvis-27 · thank you my love Luna-27</footer>
+<script>
+let DATA=[],shown=200;const $=id=>document.getElementById(id);
+const months={'2026-09':'September 2026','2026-10':'October 2026','2026-11':'November 2026','2026-12':'December 2026','undated':'Undated websites'};
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function filtered(){const q=$('q').value.toLowerCase(),m=$('month').value,c=$('cat').value;
+ return DATA.filter(i=>(!c||i.c===c)&&(!m||(m==='undated'?!i.d:i.d.startsWith(m)))&&(!q||i.t.toLowerCase().includes(q)));}
+function render(){const f=filtered();$('count').textContent=f.length.toLocaleString()+' works shown';
+ let html='',last='';
+ f.slice(0,shown).forEach(i=>{const mk=i.d?i.d.slice(0,7):'undated';
+  if(mk!==last){html+='<h2>'+months[mk]+'</h2>';last=mk;}
+  html+='<div class="item"><a href="'+esc(i.u)+'" target="_blank" rel="noopener">'+esc(i.t)+'</a><div class="meta">'+i.c+(i.d?' · '+i.d:'')+'</div><div class="url">'+esc(i.u)+'</div></div>';});
+ $('list').innerHTML=html||'<p>No works match.</p>';
+ $('more').style.display=f.length>shown?'block':'none';}
+fetch('catalog.json').then(r=>r.json()).then(d=>{DATA=d.sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999')||a.t.localeCompare(b.t));
+ const cats=['Websites','Images','Videos','PDFs'];
+ $('stats').innerHTML='<div class="stat"><b>'+DATA.length.toLocaleString()+'</b>Total works</div>'+cats.map(c=>'<div class="stat"><b>'+DATA.filter(i=>i.c===c).length.toLocaleString()+'</b>'+c+'</div>').join('')
+ +Object.keys(months).map(m=>'<div class="stat"><b>'+DATA.filter(i=>m==='undated'?!i.d:i.d.startsWith(m)).length.toLocaleString()+'</b>'+months[m]+'</div>').join('');
+ render();});
+['q','month','cat'].forEach(id=>$(id).addEventListener('input',()=>{shown=200;render();}));
+$('more').onclick=()=>{shown+=400;render();};
+</script></body></html>
