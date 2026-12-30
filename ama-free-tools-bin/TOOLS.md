@@ -1,4 +1,4 @@
-# AMA-OS Free Tools Bin 156
+# AMA-OS Free Tools Bin 176
 - Images: Paperwall replaces Canva https://www.producthunt.com/products/paperwall
 - Images: GIMP replaces Photoshop https://www.gimp.org
 - Images: Krita replaces Clip Studio https://krita.org
@@ -155,3 +155,23 @@
 - AI: Jan replaces ChatGPT Local https://jan.ai
 - AI: LibreChat replaces ChatGPT UI https://www.librechat.ai
 - AI: AnythingLLM replaces ChatGPT Documents https://anythingllm.com
+- Images: MyPaint replaces Photoshop Painting https://github.com/mypaint/mypaint
+- Images: LibreSprite replaces Aseprite https://github.com/LibreSprite/LibreSprite
+- Images: Immich replaces Google Photos https://immich.app
+- PDF: SumatraPDF replaces Acrobat Reader https://github.com/sumatrapdfreader/sumatrapdf
+- PDF: OCRmyPDF replaces Acrobat OCR https://github.com/ocrmypdf/OCRmyPDF
+- PDF: PDF.js replaces Acrobat Reader https://mozilla.github.io/pdf.js/
+- Videos: Jellyfin replaces Plex https://jellyfin.org
+- Commercials: Glaxnimate replaces After Effects Lottie https://glaxnimate.org
+- Commercials: Tahoma2D replaces Toon Boom https://github.com/tahoma2d/tahoma2d
+- Websites: Joplin replaces Evernote https://joplinapp.org
+- Websites: Nextcloud replaces Google Drive https://nextcloud.com/files/
+- Websites: Bitwarden replaces 1Password https://bitwarden.com/
+- Websites: Gitea replaces GitHub Hosting https://github.com/go-gitea/gitea
+- Websites: Umami replaces Google Analytics https://github.com/umami-software/umami
+- Websites: Vaultwarden replaces Bitwarden Server https://github.com/dani-garcia/vaultwarden
+- AI: GPT4All replaces ChatGPT Local https://github.com/nomic-ai/gpt4all
+- AI: LocalAI replaces OpenAI API https://github.com/mudler/LocalAI
+- AI: whisper.cpp replaces Otter.ai https://github.com/ggml-org/whisper.cpp
+- AI: llama.cpp replaces Cloud LLM Inference https://github.com/ggml-org/llama.cpp
+- Fonts: FontDrop replaces Font Inspector https://fontdrop.info/
