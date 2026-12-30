@@ -1,0 +1,157 @@
+# AMA-OS Free Tools Bin 156
+- Images: Paperwall replaces Canva https://www.producthunt.com/products/paperwall
+- Images: GIMP replaces Photoshop https://www.gimp.org
+- Images: Krita replaces Clip Studio https://krita.org
+- Images: Inkscape replaces Illustrator https://inkscape.org
+- Images: Penpot replaces Figma https://github.com/penpot/penpot/
+- Images: Graphite replaces Illustrator https://graphite.rs
+- Images: Upscayl replaces Topaz https://upscayl.org
+- Images: Rembg replaces remove.bg https://github.com/danielgatis/rembg
+- Images: ComfyUI replaces Midjourney https://github.com/comfyanonymous/ComfyUI
+- Images: InvokeAI replaces Midjourney https://invoke.ai
+- Images: darktable replaces Lightroom https://www.darktable.org
+- Images: RawTherapee replaces Lightroom https://www.rawtherapee.com
+- Images: Scribus replaces InDesign https://www.scribus.net
+- Images: Blender replaces Maya https://www.blender.org
+- Images: Open Design replaces Canva/Figma https://github.com/nexu-io/awesome-openX
+- Images: HF Outpaint replaces Generative Expand https://huggingface.co/spaces/cardoyle1999/image-outpaint
+- PDF: Stirling-PDF replaces Acrobat https://www.opensourcedrop.com/explore/pdf-tools
+- PDF: BentoPDF replaces Acrobat https://www.opensourcedrop.com/explore/pdf-tools
+- PDF: pdfcraft replaces Acrobat https://www.opensourcedrop.com/explore/pdf-tools
+- PDF: PDF Arranger replaces Acrobat https://github.com/pdfarranger/pdfarranger
+- PDF: PDFsam replaces Acrobat https://pdfsam.org
+- PDF: Okular replaces Acrobat https://okular.kde.org
+- PDF: Xournal++ replaces GoodNotes https://xournalpp.github.io
+- PDF: LibreOffice Draw replaces Acrobat https://www.libreoffice.org
+- PDF: DocuSeal replaces DocuSign https://www.docuseal.com
+- PDF: Documenso replaces DocuSign https://documenso.com
+- PDF: OpenSign replaces DocuSign https://www.opensignlabs.com
+- PDF: MuPDF replaces Acrobat https://mupdf.com
+- PDF: ONLYOFFICE replaces Microsoft 365 https://www.onlyoffice.com
+- PDF: Collabora replaces Microsoft 365 https://www.collaboraonline.com
+- Slides: Slidev replaces PowerPoint https://sli.dev
+- Slides: Marp replaces PowerPoint https://marp.app
+- Slides: reveal.js replaces PowerPoint https://revealjs.com
+- Slides: LibreOffice Impress replaces PowerPoint https://www.libreoffice.org
+- Slides: Presentation Forge replaces Gamma https://github.com/Deepnar/presentation-forge
+- Slides: Presenton replaces Gamma https://github.com/presenton/presenton
+- Slides: Doory replaces Canva Slides https://noai.openaltfinder.com/alternatives-to/powerpoint
+- Slides: FormDeck replaces Google Slides https://github.com/nodemode-dev/formdeck
+- Slides: impress.js replaces Prezi https://impress.js.org
+- Slides: Quarto replaces PowerPoint https://quarto.org
+- Slides: Spectacle replaces PowerPoint https://github.com/FormidableLabs/spectacle
+- Slides: Sozi replaces Prezi https://sozi.baierouge.fr
+- Videos: OpenCut replaces CapCut Pro https://alternativeto.net/software/capcut-apk/
+- Videos: Concat replaces CapCut https://alternativeto.net/software/concat-editor/about/
+- Videos: Kdenlive replaces Premiere https://kdenlive.org
+- Videos: Shotcut replaces Filmora https://shotcut.org
+- Videos: OpenShot replaces Filmora https://www.openshot.org
+- Videos: OBS Studio replaces Camtasia https://obsproject.com
+- Videos: DaVinci Resolve Free replaces Premiere https://www.blackmagicdesign.com/products/davinciresolve
+- Videos: LosslessCut replaces Trimmer https://github.com/mifi/lossless-cut
+- Videos: Auto-Editor replaces Descript https://auto-editor.com
+- Videos: Subtitle Edit replaces Captions https://www.nikse.dk/subtitleedit
+- Videos: HandBrake replaces Converter https://handbrake.fr
+- Videos: FFmpeg replaces Converter https://ffmpeg.org
+- Videos: yt-dlp replaces Downloader https://github.com/yt-dlp/yt-dlp
+- Videos: ClipMint replaces OpusClip https://github.com/rdmbtc/free-opensource-repos
+- Videos: MoneyPrinterTurbo replaces InVideo https://github.com/nexu-io/awesome-openX
+- Videos: Friction replaces After Effects https://www.logoduniya.com/post/free-open-source-design-tools
+- Videos: Cap replaces Loom https://www.logoduniya.com/post/free-open-source-design-tools
+- Videos: Audacity replaces Audition https://www.audacityteam.org
+- Websites: Penpot replaces Figma https://github.com/penpot/penpot/
+- Websites: WordPress replaces Wix https://wordpress.org
+- Websites: Ghost replaces Substack https://ghost.org
+- Websites: Hugo replaces Website Builder https://gohugo.io
+- Websites: Astro replaces Website Builder https://astro.build
+- Websites: Next.js replaces Website Builder https://nextjs.org
+- Websites: bolt.diy replaces Bolt https://github.com/stackblitz-labs/bolt.diy
+- Websites: OpenPencil replaces Figma https://github.com/nexu-io/awesome-openX
+- Websites: tweakcn replaces Theme Builder https://github.com/nexu-io/awesome-openX
+- Websites: Draw.io replaces Lucidchart https://www.drawio.com
+- Websites: Excalidraw replaces Miro https://excalidraw.com
+- Websites: AppFlowy replaces Notion https://appflowy.io
+- Websites: Postiz replaces Buffer https://postiz.com
+- Websites: Plausible replaces Google Analytics https://plausible.io
+- Websites: Matomo replaces Google Analytics https://matomo.org
+- Commercials: HyperFrames replaces After Effects/Remotion https://github.com/oke3/hyperframes
+- Commercials: Remotion replaces After Effects https://www.remotion.dev
+- Commercials: OpenCut replaces CapCut Ads https://alternativeto.net/software/capcut-apk/
+- Commercials: Concat replaces CapCut Ads https://alternativeto.net/software/concat-editor/about/
+- Commercials: Blender VSE replaces Premiere Ads https://www.blender.org
+- Commercials: Natron replaces Nuke https://natrongithub.github.io
+- Commercials: Synfig replaces Animate https://www.synfig.org
+- Commercials: OpenToonz replaces Animate https://opentoonz.github.io
+- Commercials: Pencil2D replaces Animate https://www.pencil2d.org
+- Commercials: Wick Editor replaces Animate https://www.wickeditor.com
+- Commercials: LottieFiles Free replaces Lottie Paid https://lottiefiles.com
+- Commercials: Rive Free replaces Rive Paid https://rive.app
+- Fonts: Punchcutter replaces FontLab https://hunted.space/product/punchcutter
+- Fonts: font0 replaces FontLab https://github.com/Desmosy/font0
+- Fonts: Fuse Font replaces Font Mixer https://www.producthunt.com/products/fuse-font?launch=fuse-font
+- Fonts: FontHubs replaces Paid Fonts https://www.producthunt.com/products/free-font-download?launch=free-font-download
+- Fonts: Google Fonts replaces Paid Fonts https://fonts.google.com
+- Fonts: Fontsource replaces Paid Fonts https://fontsource.org
+- Fonts: FontForge replaces FontLab https://fontforge.org
+- Fonts: OwnFonts replaces Handwriting Font https://github.com/c4p0/OwnFonts
+- Fonts: WhatFontIs Free replaces Font ID https://www.whatfontis.com
+- Fonts: Font Squirrel replaces Paid Fonts https://www.fontsquirrel.com
+- AI: ComfyUI replaces Midjourney https://github.com/comfyanonymous/ComfyUI
+- AI: InvokeAI replaces Midjourney https://invoke.ai
+- AI: Ollama replaces ChatGPT Local https://ollama.com
+- AI: Open WebUI replaces ChatGPT UI https://openwebui.com
+- AI: Whisper replaces Transcription https://github.com/openai/whisper
+- AI: VoxCPM2 replaces ElevenLabs https://github.com/rdmbtc/free-opensource-repos
+- AI: Coqui TTS replaces ElevenLabs https://github.com/coqui-ai/TTS
+- AI: Piper TTS replaces ElevenLabs https://github.com/rhasspy/piper
+- AI: LiveKit Agents replaces Voice AI https://github.com/rdmbtc/free-opensource-repos
+- AI: Ultralytics YOLO replaces Vision API https://github.com/ultralytics/ultralytics
+- AI: HuggingFace Spaces replaces AI SaaS https://huggingface.co/spaces
+- AI: Stable Diffusion WebUI replaces Midjourney https://github.com/AUTOMATIC1111/stable-diffusion-webui
+- AI: Fooocus replaces Midjourney https://github.com/lllyasviel/Fooocus
+- AI: RVC replaces Voice Clone SaaS https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI
+- AI: Deep-Live-Cam replaces Face Swap SaaS https://github.com/rdmbtc/free-opensource-repos
+- Ai: Pocket TTS replaces ElevenLabs https://github.com/kyutai-labs/pocket-tts [Source: The Next New Thing / Andrew Warner]
+- Ai: FluidVoice replaces Wispr Flow dictation https://github.com/altic-dev/FluidVoice [Source: The Next New Thing / Andrew Warner]
+- Ai: Freefall replaces computer-control AI https://github.com/walidboulanouar/freefall [Source: The Next New Thing / Andrew Warner]
+- Ai: Free LLM API replaces paid LLM APIs https://github.com/tashfeenahmed/freellmapi [Source: The Next New Thing / Andrew Warner]
+- Ai: PocketPal AI offline AI replaces ChatGPT https://github.com/a-ghorbani/pocketpal-ai [Source: The Next New Thing / Andrew Warner]
+- Ai: Plannotator review coding agents free https://github.com/backnotprop/plannotator [Source: The Next New Thing / Andrew Warner]
+- Ai: Open Code Review replaces code review SaaS https://github.com/alibaba/open-code-review [Source: The Next New Thing / Andrew Warner]
+- Ai: Last30Days social research free https://github.com/mvanhorn/last30days-skill [Source: The Next New Thing / Andrew Warner]
+- Ai: AG-UI connect agents to apps free https://github.com/ag-ui-protocol/ag-ui [Source: The Next New Thing / Andrew Warner]
+- Ai: Paperclip agent org chart free https://github.com/paperclipai/paperclip [Source: The Next New Thing / Andrew Warner]
+- Ai: VoiceStudio replaces ElevenLabs voice clone https://github.com/debpalash/VoiceStudio [Source: The Next New Thing / Andrew Warner]
+- Videos: V2 Video Editor replaces CapCut agent editing https://github.com/agentnativeinc/v2 [Source: The Next New Thing / Andrew Warner]
+- Videos: REA Video video to edit plan free https://github.com/JuneYaooo/rea-video [Source: The Next New Thing / Andrew Warner]
+- Images: PhotoCraft replaces Photoshop https://github.com/storytold/photocraft [Source: The Next New Thing / Andrew Warner]
+- Images: ArtCraft Suite replaces Adobe creative suite https://github.com/storytold/artcraft [Source: The Next New Thing / Andrew Warner]
+- Images: Stitch Skills Google Stitch design free https://github.com/google-labs-code/stitch-skills [Source: The Next New Thing / Andrew Warner]
+- Websites: AFFiNE replaces Notion https://github.com/toeverything/AFFiNE [Source: The Next New Thing / Andrew Warner]
+- Websites: Awesome Design MD design system free https://github.com/VoltAgent/awesome-design-md [Source: The Next New Thing / Andrew Warner]
+- Websites: Every App host apps free https://github.com/every-app/every-app [Source: The Next New Thing / Andrew Warner]
+- Websites: AI Website Cloner replaces website clone service https://github.com/JCodesMore/ai-website-cloner-template [Source: The Next New Thing / Andrew Warner]
+- Websites: Camoufox private browser free https://github.com/daijro/camoufox [Source: The Next New Thing / Andrew Warner]
+- Websites: Coolify replaces Heroku/Vercel hosting https://github.com/coollabsio/coolify [Source: The Next New Thing / Andrew Warner]
+- Websites: Chrome DevTools MCP browser tools for agents free https://github.com/ChromeDevTools/chrome-devtools-mcp [Source: The Next New Thing / Andrew Warner]
+- Pdf: SignuDoc replaces DocuSign https://github.com/nyllon-software/SignuDoc [Source: The Next New Thing / Andrew Warner]
+- Images: Photopea replaces Photoshop https://www.photopea.com
+- Images: Pinta replaces Paint.NET https://www.pinta-project.com
+- Images: digiKam replaces Lightroom Library https://www.digikam.org
+- PDF: qpdf replaces Acrobat Pro https://qpdf.readthedocs.io
+- PDF: Ghostscript replaces Acrobat Pro https://www.ghostscript.com
+- PDF: Poppler replaces Acrobat Tools https://poppler.freedesktop.org
+- Slides: Google Slides replaces PowerPoint https://docs.google.com/presentation
+- Slides: Zoho Show replaces PowerPoint https://www.zoho.com/show/
+- Videos: Flowblade replaces Premiere https://jliljebl.github.io/flowblade/
+- Videos: Pitivi replaces iMovie https://www.pitivi.org
+- Videos: Avidemux replaces Video Trimmer https://avidemux.sourceforge.net
+- Websites: Publii replaces Wix https://getpublii.com
+- Websites: Grav replaces WordPress https://getgrav.org
+- Commercials: Clipchamp replaces Premiere Ads https://clipchamp.com
+- Commercials: Adobe Express replaces Canva Pro https://www.adobe.com/express/
+- Fonts: Fontshare replaces Paid Fonts https://www.fontshare.com
+- Fonts: Bunny Fonts replaces Google Fonts CDN https://fonts.bunny.net
+- AI: Jan replaces ChatGPT Local https://jan.ai
+- AI: LibreChat replaces ChatGPT UI https://www.librechat.ai
+- AI: AnythingLLM replaces ChatGPT Documents https://anythingllm.com
