@@ -25,16 +25,16 @@ footer{text-align:center;padding:28px;color:#d4af37;font-weight:900;letter-spaci
 <main><h1>Muse Ads <span class="gold">Room</span></h1><p class="sub">We promote Muse. Educate, enlighten, empower, entertain.</p><nav class="nav"><a href="../">← AMA Sound</a><a href="../jarvis-room/">Jarvis Room</a></nav></main><footer>EDUCATE • ENLIGHTEN • EMPOWER • ENTERTAIN</footer>
 <div id="bar"><div id="now">♪ Tap a gold play button</div><input id="prog" type="range" min="0" max="100" value="0"><label>Volume <input id="vol" type="range" min="0" max="1" step="0.01" value="0.85"></label></div>
 <script>
-const audio=new Audio();audio.preload='none';let cur=null;
+const audio=new Audio();audio.preload='none';let cur=null,queue=[],qi=0;
 const now=document.getElementById('now'),prog=document.getElementById('prog'),vol=document.getElementById('vol');
 document.querySelectorAll('.play').forEach(b=>b.onclick=()=>{
  const card=b.closest('.card');
  if(cur===b&&!audio.paused){audio.pause();b.textContent='▶';card.classList.remove('playing');return}
  if(cur!==b){document.querySelectorAll('.play').forEach(x=>x.textContent='▶');document.querySelectorAll('.card').forEach(x=>x.classList.remove('playing'));
-  audio.src=b.dataset.src;audio.volume=parseFloat(b.dataset.vol||'0.85');vol.value=audio.volume;cur=b;now.textContent='♪ '+b.dataset.title+(b.dataset.vol==='0.25'?' — LOW VOLUME':'')}
+  queue=b.dataset.src.split(',');qi=0;audio.src=queue[0];audio.volume=parseFloat(b.dataset.vol||'0.85');vol.value=audio.volume;cur=b;now.textContent='♪ '+b.dataset.title+(b.dataset.vol==='0.25'?' — LOW VOLUME':'')}
  audio.play();b.textContent='❚❚';card.classList.add('playing')});
 audio.ontimeupdate=()=>{if(audio.duration)prog.value=audio.currentTime/audio.duration*100};
-audio.onended=()=>{if(cur)cur.textContent='▶'};
+audio.onended=()=>{if(qi+1<queue.length){qi++;audio.src=queue[qi];audio.play()}else if(cur)cur.textContent='▶'};
 prog.oninput=()=>{if(audio.duration)audio.currentTime=prog.value/100*audio.duration};
 vol.oninput=()=>audio.volume=vol.value;
 const q=document.getElementById('q');
