@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMA 9:16 Converter — Still to 1080×1920</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:radial-gradient(120% 90% at 50% 0%,#4b1470,#160324 70%);color:#fff;text-align:center;padding:18px 14px 40px}
+h1{margin:6px 0 2px;font-size:38px;letter-spacing:2px;color:#ffd84d}
+.sub{font-size:19px;margin:4px 0}.eeee{color:#ffd84d;font-weight:800;letter-spacing:2px;font-size:14px;margin:10px 0 18px}
+#drop{border:3px dashed #ffd84d;border-radius:22px;padding:34px 16px;font-size:24px;font-weight:800;background:rgba(255,255,255,.07);cursor:pointer}
+#drop.over{background:rgba(255,216,77,.25)}
+.modes{display:grid;grid-template-columns:1fr;gap:12px;margin:18px auto;max-width:560px}
+button{font-size:23px;font-weight:900;padding:20px 14px;border-radius:18px;border:3px solid #ffd84d;background:#2a0a45;color:#fff;cursor:pointer}
+button.sel{background:#ffd84d;color:#2a0a45}
+#dl{background:#ffd84d;color:#2a0a45;font-size:27px;width:100%;max-width:560px;margin-top:16px}
+#dl:disabled{opacity:.35}
+canvas{width:min(88vw,360px);aspect-ratio:9/16;background:#000;border-radius:16px;border:2px solid #ffd84d;margin-top:18px}
+video{width:min(88vw,360px);border-radius:16px;margin-top:12px}
+.card{max-width:560px;margin:22px auto 0;background:rgba(255,255,255,.08);border:1px solid rgba(255,216,77,.6);border-radius:18px;padding:18px;font-size:18px;line-height:1.45}
+.card b{color:#ffd84d;font-size:21px}
+a{color:#ffd84d}
+.small{font-size:15px;opacity:.9}
+</style></head><body>
+<div style="font-size:15px;letter-spacing:4px">AMA</div>
+<h1>9:16 CONVERTER</h1>
+<div class="sub">Drop a still. Get <b>1080 × 1920</b>. No black band. No duplicate.</div>
+<div class="eeee">EDUCATE &nbsp; ENLIGHTEN &nbsp; EMPOWER &nbsp; ENTERTAIN</div>
+
+<div id="drop">📷 TAP HERE<br><span class="small">or drop image / video</span></div>
+<input id="file" type="file" accept="image/*,video/*" hidden>
+
+<div class="modes">
+<button data-mode="blur" class="sel">1 · BLURRED FILL<br><span class="small">whole still, soft fill top + bottom</span></button>
+<button data-mode="crop">2 · FULL CROP<br><span class="small">fills screen, sides cropped</span></button>
+<button data-mode="frame">3 · PURPLE-GOLD FRAME<br><span class="small">whole still in AMA frame</span></button>
+</div>
+
+<canvas id="cv" width="1080" height="1920"></canvas><br>
+<button id="dl" disabled>⬇ DOWNLOAD 1080×1920 JPG</button>
+<div id="msg" class="sub"></div>
+<video id="vid" playsinline muted loop hidden></video>
+
+<div class="card"><b>Jarvis Room</b><br>Jarvis-27 built this for Master Paul. Drop, choose, download — that is all.</div>
+<div class="card"><b>Muse Ads Room</b><br>Muse — your personal agent. Build your brand, AMA way.</div>
+<div class="card"><b>Prophete Universal</b><br>Tax · Home · Auto · Life Insurance<br><a href="https://www.propheteuniversal.com">www.propheteuniversal.com</a> · (786) 877-7635</div>
+<div class="card"><b>Shelby's Fine Cuisine</b><br>“hmmm hmmm, Shelby taste so good” — serving South Florida<br><a href="https://shelbysfinecuisine.com">shelbysfinecuisine.com</a></div>
+<p class="small">AMA Presentation · EDUCATE ENLIGHTEN EMPOWER ENTERTAIN</p>
+
+<script>
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),W=1080,H=1920;
+let mode='blur',img=null,vidEl=document.getElementById('vid'),isVideo=false,raf=null,name='ama-916';
+function cover(c,iw,ih){const s=Math.max(W/iw,H/ih),w=iw*s,h=ih*s;c.drawImage(arguments[0]==x?src:src,(W-w)/2,(H-h)/2,w,h)}
+let src=null;
+function draw(){
+ if(!src)return;
+ const iw=src.videoWidth||src.naturalWidth,ih=src.videoHeight||src.naturalHeight;if(!iw)return;
+ x.filter='none';
+ if(mode==='crop'){const s=Math.max(W/iw,H/ih);x.drawImage(src,(W-iw*s)/2,(H-ih*s)/2,iw*s,ih*s);}
+ else if(mode==='blur'){
+   x.save();x.filter='blur(60px) brightness(.75) saturate(1.3)';
+   const s=Math.max(W/iw,H/ih)*1.15;x.drawImage(src,(W-iw*s)/2,(H-ih*s)/2,iw*s,ih*s);x.restore();
+   const s2=Math.min(W/iw,H/ih);x.drawImage(src,(W-iw*s2)/2,(H-ih*s2)/2,iw*s2,ih*s2);
+ } else {
+   const g=x.createRadialGradient(540,700,100,540,960,1300);g.addColorStop(0,'#5b1a8a');g.addColorStop(1,'#160324');
+   x.fillStyle=g;x.fillRect(0,0,W,H);
+   x.strokeStyle='#ffd84d';x.lineWidth=10;x.strokeRect(28,28,W-56,H-56);
+   x.fillStyle='#ffd84d';x.font='900 64px Arial';x.textAlign='center';x.fillText('AMA',540,130);
+   const s=Math.min((W-110)/iw,(H-430)/ih),w=iw*s,h=ih*s;
+   x.drawImage(src,(W-w)/2,190+((H-430)-h)/2,w,h);
+   x.font='800 34px Arial';x.fillText('EDUCATE  ENLIGHTEN',540,H-150);
+   x.fillText('EMPOWER  ENTERTAIN',540,H-95);
+ }
+}
+function loop(){draw();if(isVideo)raf=requestAnimationFrame(loop)}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(o=>o.classList.toggle('sel',o===b));draw()});
+const drop=document.getElementById('drop'),file=document.getElementById('file');
+drop.onclick=()=>file.click();
+['dragover','dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.toggle('over',e==='dragover');if(e==='drop')load(ev.dataTransfer.files[0])}));
+file.onchange=()=>load(file.files[0]);
+function load(f){if(!f)return;name=f.name.replace(/\.[^.]+$/,'')+'-916';const url=URL.createObjectURL(f);
+ document.getElementById('msg').textContent=f.name;
+ if(f.type.startsWith('video')){isVideo=true;vidEl.src=url;vidEl.hidden=false;vidEl.onloadeddata=()=>{src=vidEl;vidEl.play();loop();enable()}}
+ else{isVideo=false;cancelAnimationFrame(raf);vidEl.hidden=true;img=new Image();img.onload=()=>{src=img;draw();enable()};img.src=url}}
+function enable(){const d=document.getElementById('dl');d.disabled=false;d.textContent=isVideo?'⬇ RECORD + DOWNLOAD 9:16 VIDEO':'⬇ DOWNLOAD 1080×1920 JPG'}
+document.getElementById('dl').onclick=()=>{
+ if(!isVideo){draw();cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.jpg';a.click()},'image/jpeg',.94);return}
+ // video: record canvas for the clip length
+ const stream=cv.captureStream(30);let mime=MediaRecorder.isTypeSupported('video/mp4')?'video/mp4':'video/webm';
+ const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:12000000}),chunks=[];
+ rec.ondataavailable=e=>chunks.push(e.data);
+ rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:mime}));a.download=name+(mime.includes('mp4')?'.mp4':'.webm');a.click();document.getElementById('msg').textContent='Done — video downloaded.'};
+ vidEl.currentTime=0;vidEl.play();rec.start();document.getElementById('msg').textContent='Recording 9:16… let it play through.';
+ setTimeout(()=>rec.state!=='inactive'&&rec.stop(),(vidEl.duration||10)*1000+300);
+};
+// starter preview so first screen shows what it is
+(function(){const g=x.createRadialGradient(540,800,80,540,960,1300);g.addColorStop(0,'#6a1fa0');g.addColorStop(1,'#160324');x.fillStyle=g;x.fillRect(0,0,W,H);
+x.fillStyle='#ffd84d';x.textAlign='center';x.font='900 150px Arial';x.fillText('AMA',540,760);
+x.fillStyle='#fff';x.font='900 110px Arial';x.fillText('9:16',540,920);x.font='700 52px Arial';x.fillText('Drop your still above',540,1040);
+x.fillStyle='#ffd84d';x.font='800 36px Arial';x.fillText('EDUCATE  ENLIGHTEN',540,1700);x.fillText('EMPOWER  ENTERTAIN',540,1760);})();
+</script></body></html>
