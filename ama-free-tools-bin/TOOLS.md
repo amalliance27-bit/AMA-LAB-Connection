@@ -1,4 +1,4 @@
-# AMA-OS Free Tools Bin 176
+# AMA-OS Free Tools Bin 196
 - Images: Paperwall replaces Canva https://www.producthunt.com/products/paperwall
 - Images: GIMP replaces Photoshop https://www.gimp.org
 - Images: Krita replaces Clip Studio https://krita.org
@@ -175,3 +175,23 @@
 - AI: whisper.cpp replaces Otter.ai https://github.com/ggml-org/whisper.cpp
 - AI: llama.cpp replaces Cloud LLM Inference https://github.com/ggml-org/llama.cpp
 - Fonts: FontDrop replaces Font Inspector https://fontdrop.info/
+- Images: Pixelorama replaces Aseprite https://github.com/Orama-Interactive/Pixelorama
+- Images: Material Maker replaces Substance Designer https://www.materialmaker.org/
+- Images: Piskel replaces Aseprite https://www.piskelapp.com/
+- PDF: Paperless-ngx replaces Evernote Scanning https://docs.paperless-ngx.com/
+- PDF: PDF4QT replaces Acrobat Pro https://github.com/JakubMelka/PDF4QT
+- Slides: WebSlides replaces PowerPoint https://webslides.tv/
+- Videos: Olive Video Editor replaces Premiere https://www.olivevideoeditor.org/
+- Videos: Shutter Encoder replaces Media Encoder https://www.shutterencoder.com/
+- Videos: ScreenToGif replaces GIF Recorder https://www.screentogif.com/
+- Commercials: Aegisub replaces Subtitle SaaS https://aegisub.org/
+- Commercials: Blockbench replaces Maya Low-Poly https://www.blockbench.net/
+- Commercials: Rhubarb Lip Sync replaces Lip Sync SaaS https://github.com/DanielSWolf/rhubarb-lip-sync
+- Websites: PocketBase replaces Firebase https://pocketbase.io/
+- Websites: Supabase replaces Firebase https://supabase.com/
+- Websites: NocoDB replaces Airtable https://nocodb.com/
+- Websites: Baserow replaces Airtable https://baserow.io/
+- Fonts: Glyphr Studio replaces FontLab https://www.glyphrstudio.com/
+- Fonts: BirdFont replaces FontLab https://birdfont.org/
+- AI: Kokoro TTS replaces ElevenLabs https://github.com/hexgrad/kokoro
+- AI: LM Studio replaces ChatGPT Local https://lmstudio.ai/
