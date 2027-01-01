@@ -1,4 +1,4 @@
-# AMA-OS Free Tools Bin 196
+# AMA-OS Free Tools Bin 217
 - Images: Paperwall replaces Canva https://www.producthunt.com/products/paperwall
 - Images: GIMP replaces Photoshop https://www.gimp.org
 - Images: Krita replaces Clip Studio https://krita.org
@@ -195,3 +195,24 @@
 - Fonts: BirdFont replaces FontLab https://birdfont.org/
 - AI: Kokoro TTS replaces ElevenLabs https://github.com/hexgrad/kokoro
 - AI: LM Studio replaces ChatGPT Local https://lmstudio.ai/
+- AI: ACE-Step 1.5 replaces Suno https://github.com/ACE-Step/ACE-Step-1.5
+- Images: BeeRef replaces PureRef https://github.com/rbreu/beeref
+- Images: PixiEditor replaces Photoshop https://pixieditor.net/
+- Images: G'MIC replaces Photoshop Filters https://gmic.eu/
+- PDF: pdfcpu replaces Acrobat Pro https://pdfcpu.io/
+- PDF: PyMuPDF replaces Acrobat Tools https://pymupdf.readthedocs.io/
+- Slides: mdx-deck replaces PowerPoint https://github.com/jxnblk/mdx-deck
+- Videos: VLC replaces Media Player Pro https://www.videolan.org/vlc/
+- Videos: QPrompt replaces Teleprompter Pro https://qprompt.app/
+- Websites: Rarvon replaces Online Tools Suite https://www.producthunt.com/products/rarvon
+- Websites: BOXA Toolbox replaces Online Tools Suite https://www.producthunt.com/products/boxa-toolbox?launch=boxa-toolbox
+- Websites: Godot Engine replaces Unity https://godotengine.org/
+- Websites: Cal.com replaces Calendly https://cal.com/
+- Websites: Listmonk replaces Mailchimp https://listmonk.app/
+- Commercials: Ardour replaces Pro Tools https://ardour.org/
+- Commercials: LMMS replaces FL Studio https://lmms.io/
+- Commercials: Editly replaces After Effects Templates https://github.com/mifi/editly
+- Fonts: OpenDyslexic replaces Paid Fonts https://opendyslexic.org/
+- AI: Demucs replaces Stem Splitter SaaS https://github.com/facebookresearch/demucs
+- AI: Real-ESRGAN replaces Topaz Gigapixel https://github.com/xinntao/Real-ESRGAN
+- AI: AnimateDiff replaces Runway Animation https://github.com/guoyww/AnimateDiff
