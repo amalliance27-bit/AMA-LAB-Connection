@@ -1,4 +1,4 @@
-# AMA-OS Free Tools Bin 217
+# AMA-OS Free Tools Bin 237
 - Images: Paperwall replaces Canva https://www.producthunt.com/products/paperwall
 - Images: GIMP replaces Photoshop https://www.gimp.org
 - Images: Krita replaces Clip Studio https://krita.org
@@ -216,3 +216,23 @@
 - AI: Demucs replaces Stem Splitter SaaS https://github.com/facebookresearch/demucs
 - AI: Real-ESRGAN replaces Topaz Gigapixel https://github.com/xinntao/Real-ESRGAN
 - AI: AnimateDiff replaces Runway Animation https://github.com/guoyww/AnimateDiff
+- Images: ImageMagick replaces Photoshop Batch https://imagemagick.org/
+- Images: ExifTool replaces Photo Metadata Pro https://exiftool.org/
+- Images: LazPaint replaces Paint.NET https://bgrabitmap.github.io/lazpaint/
+- PDF: PDFtk replaces Acrobat Pro https://www.pdflabs.com/tools/pdftk-server/
+- PDF: iLovePDF replaces Acrobat Pro https://www.ilovepdf.com/
+- PDF: PDF24 replaces Acrobat Pro https://tools.pdf24.org/en/
+- Slides: Canva Presentations replaces PowerPoint https://www.canva.com/presentations/
+- Slides: Pitch replaces PowerPoint https://pitch.com/
+- Videos: Cinelerra-GG replaces Premiere https://www.cinelerra-gg.org/
+- Videos: Lightworks replaces Premiere https://lwks.com/
+- Websites: Jekyll replaces Website Builder https://jekyllrb.com/
+- Websites: Eleventy replaces Website Builder https://www.11ty.dev/
+- Websites: Docusaurus replaces GitBook https://docusaurus.io/
+- Websites: Jitsi Meet replaces Zoom https://jitsi.org/jitsi-meet/
+- Websites: Vikunja replaces Todoist https://vikunja.io/
+- Commercials: MuseScore replaces Finale https://musescore.org/
+- Commercials: Mixxx replaces Serato DJ Pro https://mixxx.org/
+- Fonts: FontBase replaces FontExpert https://fontba.se/
+- AI: Bark replaces ElevenLabs https://github.com/suno-ai/bark
+- AI: F5-TTS replaces ElevenLabs https://github.com/SWivid/F5-TTS
